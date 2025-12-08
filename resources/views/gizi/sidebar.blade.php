@@ -28,7 +28,7 @@
                         <i class="nav-icon fas fa-pen"></i>
 
                         <p>
-                            Assesmen Gizi
+                            Assesmen Gizi Pasien
                         </p>
                     </a>
                 </li>
