@@ -4707,6 +4707,8 @@
                                         </form>
                                         <table class="table">
                                             <thead>
+                                                <th>TGL</th>
+
                                                 <th>WAKTU</th>
                                                 <th>TINDAKAN</th>
                                                 <th>Action</th>
@@ -4714,6 +4716,8 @@
                                             <tbody>
                                                 @foreach($tindakan as $ti => $t)
                                                 <tr>
+                                                    <td >{{$t->tgl_plan}} </td>
+
                                                     <td class="wtt">{{$t->waktu_tindakan}} </td>
                                                     <td class="tindakan"> {{$t->tindakan_keperawatan}} </td>
                                                     <td class="idtindakan" hidden> {{$t->id}}</td>
@@ -7442,6 +7446,8 @@
                                         </form>
                                         <table class="table">
                                             <thead>
+                                                <th>TGL</th>
+
                                                 <th>WAKTU</th>
                                                 <th>TINDAKAN</th>
                                                 <th>Action</th>
@@ -7449,6 +7455,8 @@
                                             <tbody>
                                                 @foreach($tindakan as $ti => $t)
                                                 <tr>
+                                                    <td >{{$t->tgl_plan}} </td>
+
                                                     <td class="wtt">{{$t->waktu_tindakan}} </td>
                                                     <td class="tindakan"> {{$t->tindakan_keperawatan}} </td>
                                                     <td class="idtindakan" hidden> {{$t->id}}</td>

@@ -37,7 +37,7 @@
         @foreach($hasilp as $lap => $l)
         <tr>
             <td class="idttv">{{ $l->id }}</td>
-
+            <td>{{$l->tgl_input}}</td>
             <td>
                 <select class="form-control selectjp dj">
                     <option value="{{ $l->dokter_jaga }}" selected>
@@ -116,15 +116,15 @@
             </td>
 
             <td>
-                <input type="text" name="pupil" id="pupil" value="{{$l->pupil}}" class=" form-control">
+                <input type="text" class="form-control pupil" value="{{ $l->pupil }}">
 
             </td>
             <td>
-                <input type="text" name="nyeri" id="nyeri" value="{{$l->nyeri}}" class=" form-control">
+                <input type="text" class="form-control nyeri" value="{{ $l->nyeri }}">
 
             </td>
             <td>
-                <textarea class="form-control" rows="3" id="keterangan" name="keterangan" placeholder="">{{$l->keterangan}}</textarea>
+                <textarea class="form-control keterangan" rows="3">{{ $l->keterangan }}</textarea>
 
             </td>
             <td>@if ($l->link_tte != NULL)
@@ -387,119 +387,228 @@
         })
         return false;
     });
-    $(".editpemantauan").click(function() {
+
+    $(document).on("click", ".editpemantauan", function(e) {
+        e.preventDefault();
+
+        // Ambil baris yang tombol Edit-nya diklik
         var $row = $(this).closest("tr");
-        var idttv = $row.find(".idttv").text();
-        var wdj = $("#wdj").val();
-        var dj = $("#dj").val();
-        var wpj = $("#wpj").val();
-        var pj = $("#pj").val();
-        var kapa = $("#kapa").val();
-        var dk = $("#dk").val();
 
+        // Ambil nilai dari baris tersebut
+        var idttv = $row.find(".idttv").text().trim();
 
-        var ttd = $("#ttd").val();
-        var kj = $("#kj").val();
-        var norm = $("#norm").val();
-        var rr = $("#rr").val();
-        var nadi = $("#nadi").val();
-        var suhu = $("#suhu").val();
-        var gcs = $("#gcs").val();
-        var pupil = $("#pupil").val();
-        var urine = $("#urine").val();
-        var spo2 = $("#spo2").val();
+        var dj = $row.find(".dj").val();
+        var wdj = $row.find(".wdj").val();
 
-        var nyeri = $("#nyeri").val();
+        var pj = $row.find(".pj").val();
+        var wpj = $row.find(".wpj").val();
 
+        var kapa = $row.find(".kapa").val();
+        var dk = $row.find(".dk").val();
 
-        var keterangan = $("#keterangan").val();
+        var ttd = $row.find(".ttd").val();
+        var rr = $row.find(".rr").val();
+        var nadi = $row.find(".nadi").val();
+        var suhu = $row.find(".suhu").val();
+        var gcs = $row.find(".gcs").val();
+        var pupil = $row.find(".pupil").val();
+        var spo2 = $row.find(".spo2").val();
 
-
-
-
-
-
+        var nyeri = $row.find(".nyeri").val();
+        var keterangan = $row.find(".keterangan").val();
 
         Swal.fire({
             title: "Yakin Edit Pemantauan?",
-            icon: 'warning',
+            icon: "warning",
             showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            confirmButtonText: 'Ya',
-            cancelButtonColor: '#d33',
-            cancelButtonText: "Batal"
+            confirmButtonColor: "#3085d6",
+            confirmButtonText: "Ya",
+            cancelButtonText: "Batal",
+            cancelButtonColor: "#d33"
 
         }).then(result => {
-            //jika klik ya maka arahkan ke proses.php
+
             if (result.isConfirmed) {
+
                 $.ajax({
-                    async: true,
-                    type: 'post',
-                    dataType: 'json',
+                    type: "POST",
+                    dataType: "json",
+
+                    url: "{{ route('editpemantauan') }}",
+
                     data: {
                         _token: "{{ csrf_token() }}",
-                        idttv,
-                        wdj: $("#wdj").val(),
-                        dj: $("#dj").val(),
-                        wpj: $("#wpj").val(),
-                        pj: $("#pj").val(),
-                        kapa: $("#kapa").val(),
-                        dk: $("#dk").val(),
-                        ttd: $("#ttd").val(),
-                        kj: $("#kj").val(),
-                        norm: $("#norm").val(),
-                        rr: $("#rr").val(),
-                        nadi: $("#nadi").val(),
-                        suhu: $("#suhu").val(),
-                        gcs: $("#gcs").val(),
-                        pupil: $("#pupil").val(),
-                        urine: $("#urine").val(),
-                        spo2: $("#spo2").val(),
 
-                        nyeri: $("#nyeri").val(),
-                        keterangan: $("#keterangan").val(),
+                        idttv: idttv,
 
+                        dj: dj,
+                        wdj: wdj,
 
+                        pj: pj,
+                        wpj: wpj,
 
+                        kapa: kapa,
+                        dk: dk,
+
+                        ttd: ttd,
+                        rr: rr,
+                        nadi: nadi,
+                        suhu: suhu,
+                        gcs: gcs,
+                        pupil: pupil,
+                        spo2: spo2,
+
+                        nyeri: nyeri,
+                        keterangan: keterangan
                     },
-                    url: '<?= route('editpemantauan') ?>',
 
-                    error: function(data) {
+                    error: function(xhr) {
+                        console.log(xhr.responseText);
+
                         Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Sepertinya ada masalah ...',
-                            footer: ''
-                        })
+                            icon: "error",
+                            title: "Oops...",
+                            text: "Gagal memperbarui data"
+                        });
                     },
+
                     success: function(data) {
-                        console.log(data)
+
                         if (data.kode == 500) {
                             Swal.fire({
-                                icon: 'error',
-                                title: 'Oops...',
-                                text: data.message,
-                                footer: ''
-                            })
+                                icon: "error",
+                                title: "Oops...",
+                                text: data.message
+                            });
+
                         } else {
                             Swal.fire({
-                                icon: 'success',
-                                title: 'OK',
-                                text: 'data berhasil disimpan',
-                                footer: ''
-                            })
-                            pemantauanview()
+                                icon: "success",
+                                title: "Berhasil",
+                                text: "Data berhasil diperbarui"
+                            });
 
-
+                            pemantauanview();
                         }
-
                     }
                 });
-
             }
-        })
-        return false;
+        });
     });
+
+    // $(".editpemantauan").click(function() {
+    //     var $row = $(this).closest("tr");
+    //     var idttv = $row.find(".idttv").text();
+    //     var wdj = $("#wdj").val();
+    //     var dj = $("#dj").val();
+    //     var wpj = $("#wpj").val();
+    //     var pj = $("#pj").val();
+    //     var kapa = $("#kapa").val();
+    //     var dk = $("#dk").val();
+
+
+    //     var ttd = $("#ttd").val();
+    //     var kj = $("#kj").val();
+    //     var norm = $("#norm").val();
+    //     var rr = $("#rr").val();
+    //     var nadi = $("#nadi").val();
+    //     var suhu = $("#suhu").val();
+    //     var gcs = $("#gcs").val();
+    //     var pupil = $("#pupil").val();
+    //     var urine = $("#urine").val();
+    //     var spo2 = $("#spo2").val();
+
+    //     var nyeri = $("#nyeri").val();
+
+
+    //     var keterangan = $("#keterangan").val();
+
+
+
+
+
+
+
+    //     Swal.fire({
+    //         title: "Yakin Edit Pemantauan?",
+    //         icon: 'warning',
+    //         showCancelButton: true,
+    //         confirmButtonColor: '#3085d6',
+    //         confirmButtonText: 'Ya',
+    //         cancelButtonColor: '#d33',
+    //         cancelButtonText: "Batal"
+
+    //     }).then(result => {
+    //         //jika klik ya maka arahkan ke proses.php
+    //         if (result.isConfirmed) {
+    //             $.ajax({
+    //                 async: true,
+    //                 type: 'post',
+    //                 dataType: 'json',
+    //                 data: {
+    //                     _token: "{{ csrf_token() }}",
+    //                     idttv,
+    //                     wdj: $("#wdj").val(),
+    //                     dj: $("#dj").val(),
+    //                     wpj: $("#wpj").val(),
+    //                     pj: $("#pj").val(),
+    //                     kapa: $("#kapa").val(),
+    //                     dk: $("#dk").val(),
+    //                     ttd: $("#ttd").val(),
+    //                     kj: $("#kj").val(),
+    //                     norm: $("#norm").val(),
+    //                     rr: $("#rr").val(),
+    //                     nadi: $("#nadi").val(),
+    //                     suhu: $("#suhu").val(),
+    //                     gcs: $("#gcs").val(),
+    //                     pupil: $("#pupil").val(),
+    //                     urine: $("#urine").val(),
+    //                     spo2: $("#spo2").val(),
+
+    //                     nyeri: $("#nyeri").val(),
+    //                     keterangan: $("#keterangan").val(),
+
+
+
+    //                 },
+    //                 url: '<?= route('editpemantauan') ?>',
+
+    //                 error: function(data) {
+    //                     Swal.fire({
+    //                         icon: 'error',
+    //                         title: 'Oops...',
+    //                         text: 'Sepertinya ada masalah ...',
+    //                         footer: ''
+    //                     })
+    //                 },
+    //                 success: function(data) {
+    //                     console.log(data)
+    //                     if (data.kode == 500) {
+    //                         Swal.fire({
+    //                             icon: 'error',
+    //                             title: 'Oops...',
+    //                             text: data.message,
+    //                             footer: ''
+    //                         })
+    //                     } else {
+    //                         Swal.fire({
+    //                             icon: 'success',
+    //                             title: 'OK',
+    //                             text: 'data berhasil disimpan',
+    //                             footer: ''
+    //                         })
+    //                         pemantauanview()
+
+
+    //                     }
+
+    //                 }
+    //             });
+
+    //         }
+    //     })
+    //     return false;
+    // });
 
     function pemantauanview() {
         var kj = $("#kj").val();

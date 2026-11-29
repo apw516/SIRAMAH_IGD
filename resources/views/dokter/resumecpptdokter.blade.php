@@ -12240,7 +12240,7 @@
 
 
             Swal.fire({
-                title: "Apakah ingin print rencana pulang?",
+                title: "Apakah ingin print Catatan Transfer?",
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',

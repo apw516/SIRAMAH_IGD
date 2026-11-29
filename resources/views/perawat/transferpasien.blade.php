@@ -427,7 +427,7 @@
 
                                     </table>
                                     <form id="dynamic-form" class="formobatplg">
-                                        <h5>Klik Tombol Tambah untuk menambahkan obat pulang</h5>
+                                        <h5>Klik Tombol Tambah untuk menambahkan obat yang dibawa ke ruangan</h5>
 
                                         <div class="field_wrapperrr">
                                             <div class="row mt-2">
@@ -767,51 +767,99 @@
                     </table>
                     <table class="table">
                         <tbody>
-                            <tr>
+                              <tr>
                                 <td class="text-bold font-italic">Barang - barang yang diserahkan :
 
                                 </td>
                                 <td>
                                     <div class="form-check">
-
+                                        @if($tf[0]->barang_diserahkan_1 != NULL)
+                                        <input class="form-check-input" type="checkbox" name="brg" id="brg" checked value="Rekam Medis Lengkap">
+                                        <label class="form-check-label">Rekam Medis Lengkap</label>
+                                        @else
                                         <input class="form-check-input" type="checkbox" name="brg" id="brg" value="Rekam Medis Lengkap">
                                         <label class="form-check-label">Rekam Medis Lengkap</label>
+
+                                        @endif
+
                                     </div>
                                 </td>
                                 <td>
                                     <div class="form-check">
+                                        @if($tf[0]->barang_diserahkan_2 != NULL)
+                                        <input class="form-check-input" type="checkbox" checked name="brg1" id="brg1" value="Thorax Foto">
+                                        <label class="form-check-label">Thorax Foto</label>
+                                        @else
                                         <input class="form-check-input" type="checkbox" name="brg1" id="brg1" value="Thorax Foto">
                                         <label class="form-check-label">Thorax Foto</label>
+
+                                        @endif
+
                                     </div>
                                 </td>
                                 <td>
                                     <div class="form-check">
+                                        @if($tf[0]->barang_diserahkan_3 != NULL)
+                                        <input class="form-check-input" type="checkbox" checked name="brg2" id="brg2" value="USG">
+                                        <label class="form-check-label">USG</label>
+                                        @else
                                         <input class="form-check-input" type="checkbox" name="brg2" id="brg2" value="USG">
                                         <label class="form-check-label">USG</label>
+
+                                        @endif
+
                                     </div>
                                 </td>
                                 <td>
                                     <div class="form-check">
+                                        @if($tf[0]->barang_diserahkan_4 != NULL)
+                                        <input class="form-check-input" type="checkbox" checked name="brg3" id="brg3" value="CT Scan">
+                                        <label class="form-check-label">CT Scan</label>
+                                        @else
                                         <input class="form-check-input" type="checkbox" name="brg3" id="brg3" value="CT Scan">
                                         <label class="form-check-label">CT Scan</label>
+
+                                        @endif
+
                                     </div>
                                 </td>
                                 <td>
                                     <div class="form-check">
+                                        @if($tf[0]->barang_diserahkan_5 != NULL)
+                                        <input class="form-check-input" type="checkbox" checked name="brg4" id="brg4" value="Echo">
+                                        <label class="form-check-label">Echo</label>
+                                        @else
                                         <input class="form-check-input" type="checkbox" name="brg4" id="brg4" value="Echo">
                                         <label class="form-check-label">Echo</label>
+
+                                        @endif
+
                                     </div>
                                 </td>
                                 <td>
                                     <div class="form-check">
+                                        @if($tf[0]->barang_diserahkan_6 != NULL)
+                                        <input class="form-check-input" type="checkbox" checked name="brg5" id="brg5" value="EKG">
+                                        <label class="form-check-label">EKG</label>
+                                        @else
                                         <input class="form-check-input" type="checkbox" name="brg5" id="brg5" value="EKG">
                                         <label class="form-check-label">EKG</label>
+
+                                        @endif
+
                                     </div>
                                 </td>
                                 <td>
                                     <div class="form-check">
+                                        @if($tf[0]->barang_diserahkan_7 != NULL)
+                                        <input class="form-check-input" type="checkbox" checked name="brg6" id="brg6" value="LAB">
+                                        <label class="form-check-label">LAB</label>
+                                        @else
                                         <input class="form-check-input" type="checkbox" name="brg6" id="brg6" value="LAB">
                                         <label class="form-check-label">LAB</label>
+
+                                        @endif
+
                                     </div>
                                 </td>
                                 <td>
@@ -1280,7 +1328,7 @@
                             <tr>
                                 <td>
                                     <form id="dynamic-form" class="formobatplg">
-                                        <h5>Klik Tombol Tambah untuk menambahkan obat pulang</h5>
+                                        <h5>Klik Tombol Tambah untuk menambahkan obat  yang dibawa ke ruangan</h5>
 
                                         <div class="field_wrapperrr">
                                             <div class="row mt-2">
@@ -1469,12 +1517,14 @@
                     </table>
                     <table class="table">
                         <tbody>
-                            <tr>
+                          
+                                <tr>
                                 <td class="text-bold font-italic">Barang - barang yang diserahkan :
 
                                 </td>
                                 <td>
                                     <div class="form-check">
+
                                         <input class="form-check-input" type="checkbox" name="brg" id="brg" value="Rekam Medis Lengkap">
                                         <label class="form-check-label">Rekam Medis Lengkap</label>
                                     </div>
@@ -1747,7 +1797,7 @@
         var ria = $('#ria').val()
         var rinye = $('#rinye').val()
         var peng = $('#peng:checked').val()
-        var pend = $('#cateter:checked').val()
+        var pend = $('#pend:checked').val()
         var kom = $('#kom:checked').val()
         var kf = $('#kf:checked').val()
         var M_B = $('#M_B:checked').val()
@@ -1768,6 +1818,8 @@
         var TME = $('#TME:checked').val()
 
         var TMT = $('#TMT:checked').val()
+        var brg = $('#brg:checked').val()
+
         var brg1 = $('#brg1:checked').val()
         var brg2 = $('#brg2:checked').val()
         var brg3 = $('#brg3:checked').val()
@@ -1843,7 +1895,7 @@
                         ria: $('#ria').val(),
                         rinye: $('#rinye').val(),
                         peng: $('#peng:checked').val(),
-                        pend: $('#cateter:checked').val(),
+                        pend: $('#pend:checked').val(),
                         kom: $('#kom:checked').val(),
                         kf: $('#kf:checked').val(),
                         M_B: $('#M_B:checked').val(),
@@ -1863,6 +1915,7 @@
                         TMD: $('#TMD:checked').val(),
                         TME: $('#TME:checked').val(),
                         TMT: $('#TMT:checked').val(),
+                        brg: $('#brg:checked').val(),
 
                         brg1: $('#brg1:checked').val(),
                         brg2: $('#brg2:checked').val(),
@@ -1961,7 +2014,7 @@
         var ria = $('#ria').val()
         var rinye = $('#rinye').val()
         var peng = $('#peng:checked').val()
-        var pend = $('#cateter:checked').val()
+        var pend = $('#pend:checked').val()
         var kom = $('#kom:checked').val()
         var kf = $('#kf:checked').val()
         var M_B = $('#M_B:checked').val()
@@ -1982,6 +2035,8 @@
         var TME = $('#TME:checked').val()
 
         var TMT = $('#TMT:checked').val()
+        var brg = $('#brg:checked').val()
+
         var brg1 = $('#brg1:checked').val()
         var brg2 = $('#brg2:checked').val()
         var brg3 = $('#brg3:checked').val()
@@ -2057,7 +2112,7 @@
                         ria: $('#ria').val(),
                         rinye: $('#rinye').val(),
                         peng: $('#peng:checked').val(),
-                        pend: $('#cateter:checked').val(),
+                        pend: $('#pend:checked').val(),
                         kom: $('#kom:checked').val(),
                         kf: $('#kf:checked').val(),
                         M_B: $('#M_B:checked').val(),
@@ -2077,6 +2132,7 @@
                         TMD: $('#TMD:checked').val(),
                         TME: $('#TME:checked').val(),
                         TMT: $('#TMT:checked').val(),
+                        brg: $('#brg:checked').val(),
 
                         brg1: $('#brg1:checked').val(),
                         brg2: $('#brg2:checked').val(),
@@ -2222,7 +2278,7 @@
     function cttntf() {
         spinner = $('#loader2');
         spinner.show();
-          var kj = $('#kj').val()
+        var kj = $('#kj').val()
         var norm = $('#norm').val()
 
         counter = $('#counter').val()

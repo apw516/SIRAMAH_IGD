@@ -1265,10 +1265,12 @@ class PerawatController extends Controller
         WHERE a.kode_kunjungan = ?', [$kj]);
         $assesdok = DB::select('SELECT * FROM erm_cppt_dokter
         WHERE no_rm = ? AND kode_kunjungan = ?', [$request->norm, $request->kj]);
+        // $assesper = DB::select('SELECT * FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
         $assesper = DB::select('SELECT * FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
+
         // dd($assesper);
-        $tindakan = DB::select('SELECT * FROM erm_tindakan_keperawatan WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1 ORDER BY waktu_tindakan ASC;', [$norm, $kj]);
-        // dd($tindakan);
+        $tindakan = DB::select('SELECT a.*,
+    DATE_FORMAT(a.tgl_input, "%Y-%m-%d") AS tgl_plan  FROM erm_tindakan_keperawatan a WHERE a.no_rm = ? AND a.kode_kunjungan = ? AND a.status = 1 ORDER BY waktu_tindakan ASC;', [$norm, $kj]);
         $trp = DB::select('SELECT anamnesa_triase, diagnosa_triase, rekomendasi FROM erm_cppt_kebidanan_lanjutan WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
         $trb = DB::select('SELECT anamnesa_triase, diagnosa_triase FROM erm_cppt_kebidanan_bayi WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
 
@@ -2177,6 +2179,18 @@ class PerawatController extends Controller
                 'tm_transfer' => $request->TMT,
 
                 //banyak yang belum
+
+                'barang_diserahkan_1' => $request->brg,
+                'barang_diserahkan_2' => $request->brg1,
+                'barang_diserahkan_3' => $request->brg2,
+                'barang_diserahkan_4' => $request->brg3,
+                'barang_diserahkan_5' => $request->brg4,
+                'barang_diserahkan_6' => $request->brg5,
+                'barang_diserahkan_7' => $request->brg6,
+
+
+
+
                 'catatan_khusus' => $request->ck,
                 'kriteria_transfer' => $request->kri,
                 'kriteria_masuk_icu' => $request->kricu,
@@ -2302,7 +2316,7 @@ class PerawatController extends Controller
                     'gcs_m' => $request->M,
                     'gcs_v' => $request->V,
                     'tekanan_darah' => $request->tekanandarah,
-                    'nadi' => $request->frekuensinado,
+                    'nadi' => $request->frekuensinadi,
                     'pernafasan' => $request->frekuensinafas,
                     'suhu' => $request->suhutubuh,
                     'penggunaan_oksigen' => $request->oksigen,
@@ -2341,7 +2355,13 @@ class PerawatController extends Controller
                     'pp_transfer' => $request->PPT,
                     'tm_transfer' => $request->TMT,
 
-                    //banyak yang belum
+                    'barang_diserahkan_1' => $request->brg,
+                    'barang_diserahkan_2' => $request->brg1,
+                    'barang_diserahkan_3' => $request->brg2,
+                    'barang_diserahkan_4' => $request->brg3,
+                    'barang_diserahkan_5' => $request->brg4,
+                    'barang_diserahkan_6' => $request->brg5,
+                    'barang_diserahkan_7' => $request->brg6,
                     'catatan_khusus' => $request->ck,
                     'kriteria_transfer' => $request->kri,
                     'kriteria_masuk_icu' => $request->kricu,
@@ -3091,6 +3111,8 @@ class PerawatController extends Controller
                         'tindakan_keperawatan' => $arr['tindakan_kebidanan'],
                         'waktu_tindakan' => $arr['jam_tindakan'],
                         'tgl_input' => $now,
+                        'user' => $name,
+
                         'status' => 1
 
                     ];
@@ -3252,57 +3274,42 @@ class PerawatController extends Controller
     // }
     public function editpemantauan(Request $request)
     {
-        $now = Carbon::now();
-        $user = auth()->user()->id_simrs;
-        $kp = auth()->user()->kode_paramedis;
-        $name = auth()->user()->nama;
-        $unit = auth()->user()->unit;
-        $idttv = $request->idttv;
+        try {
 
+            $input = pemantauan_ttv::findOrFail($request->idttv);
 
-        $norm = $request->norm;
-        $dk = $request->dk;
+            $input->update([
+                'dokter_jaga' => $request->dj,
+                'perawat_jaga' => $request->pj,
 
-        $kj = $request->kj;
-        $a = $request->all();
-        dd($a);
+                'kategori_pasien' => $request->kapa,
+                'diagnosa_kerja' => $request->dk,
 
+                'td' => $request->ttd,
+                'nadi' => $request->nadi,
+                'rr' => $request->rr,
+                'suhu' => $request->suhu,
+                'gcs' => $request->gcs,
+                'pupil' => $request->pupil,
+                'spo2' => $request->spo2,
 
-        $input = pemantauan_ttv::findOrFail($idttv);
+                'nyeri' => $request->nyeri,
+                'keterangan' => $request->keterangan,
+            ]);
 
-        $input->update([
-            'dokter_jaga' => $request->dj,
+            return response()->json([
+                'kode' => 200,
+                'message' => 'Data berhasil diperbarui'
+            ]);
+        } catch (\Throwable $e) {
 
-            'perawat_jaga' => $request->pj,
-            'kategori_pasien' => $request->kapa,
-            'diagnosa_kerja' => $request->dk,
-            'td' => $request->ttd,
-            'nadi' => $request->nadi,
-            'rr' => $request->rr,
-            'suhu' => $request->suhu,
-            'gcs' => $request->gcs,
-            'pupil' => $request->pupil,
-            'urine' => $request->urine,
-            'spo2' => $request->spo2,
-            'nyeri' => $request->nyeri,
-            'keterangan' => $request->keterangan,
-
-
-        ]);
-        dd($input);
-
-
-
-
-
-
-
-        $back = [
-            'kode' => 200,
-            'message' => 'Berhasil'
-        ];
-        echo json_encode($back);
-        die;
+            return response()->json([
+                'kode' => 500,
+                'message' => $e->getMessage(),
+                'line' => $e->getLine(),
+                'file' => $e->getFile()
+            ], 500);
+        }
     }
     public function simpanpemantauan(Request $request)
     {
@@ -4351,6 +4358,8 @@ class PerawatController extends Controller
                         'tindakan_keperawatan' => $arr['tindakankeperawatan'],
                         'waktu_tindakan' => $arr['waktu'],
                         'tgl_input' => $now,
+                        'user' => $name,
+
                         'status' => 1
 
                     ];
