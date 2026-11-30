@@ -432,6 +432,13 @@
                                                 <label class="form-check-label">Yellow Fever</label>
                                             </div>
                                         </div>
+                                        <div class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" checked name="imunisasi19"
+                                                    id="imunisasi19" value="Tidak Ada">
+                                                <label class="form-check-label">Tidak Ada</label>
+                                            </div>
+                                        </div>
 
                                     </div>
 
@@ -491,6 +498,18 @@
                                                 <label class="form-check-label">AKDR</label>
                                             </div>
                                         </div>
+                                        <div class="col-md-3">
+
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" checked name="kberencana6"
+                                                    id="kberencana6" value="Tidak Ada">
+                                                <label class="form-check-label">Tidak Ada</label>
+                                            </div>
+                                        </div>
+
+
 
                                     </div>
                                 </td>
@@ -587,6 +606,13 @@
                                                 <input class="form-check-input" type="checkbox" name="rpenyakit7"
                                                     id="rpenyakit7" value="Keganasan">
                                                 <label class="form-check-label">Keganasan</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" checked name="rpenyakit8"
+                                                    id="rpenyakit8" value="Tidak Ada">
+                                                <label class="form-check-label">Tidak Ada</label>
                                             </div>
                                         </div>
 
@@ -704,7 +730,7 @@
                                         <div class="col-md-2">
                                             <div class="form-check">
                                                 <input class="form-check-input" type="checkbox" name="ginekologi11"
-                                                    id="ginekologi11" value="Tidak Ada">
+                                                    id="ginekologi11" value="Tidak Ada" checked>
                                                 <label class="form-check-label">Tidak Ada</label>
                                             </div>
                                         </div>
@@ -789,7 +815,7 @@
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="rpk9" id="rpk9"
+                                                <input class="form-check-input" type="checkbox" checked name="rpk9" id="rpk9"
                                                     value="Tidak Ada">
                                                 <label class="form-check-label">Tidak Ada</label>
                                             </div>
@@ -869,7 +895,7 @@
                                         <div class="col-md-2">
                                             <div class="form-check">
                                                 <input class="form-check-input" type="checkbox" name="terapi3"
-                                                    id="terapi3" value="Tidak Ada">
+                                                    id="terapi3" value="Tidak Ada" checked>
                                                 <label class="form-check-label">Tidak Ada</label>
                                             </div>
                                         </div>
@@ -1009,15 +1035,15 @@
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="Olahraga"
-                                                    id="Olahraga" value="tidak">
+                                                <input class="form-check-input" type="checkbox" name="olahraga"
+                                                    id="olahraga" value="tidak">
                                                 <label class="form-check-label">tidak</label>
                                             </div>
                                         </div>
                                         <div class="col-md-2">
                                             <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="Olahraga1"
-                                                    id="Olahraga1" value="ya">
+                                                <input class="form-check-input" type="checkbox" name="olahraga1"
+                                                    id="olahraga1" value="ya">
                                                 <label class="form-check-label">ya</label>
                                             </div>
                                         </div>
@@ -1131,6 +1157,13 @@
                                                 <input class="form-check-input" type="checkbox" name="Dismonore3"
                                                     id="Dismonore3" value="Pre Menstrual Syndrome">
                                                 <label class="form-check-label">Pre Menstrual Syndrome </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="Dismonore4"
+                                                    id="Dismonore4" value="Tidak Ada" checked>
+                                                <label class="form-check-label">Tidak Ada</label>
                                             </div>
                                         </div>
 
@@ -1293,6 +1326,13 @@
                                                 <label class="form-check-label">Pendarahan </label>
                                             </div>
                                         </div>
+                                        <div class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="hamud3"
+                                                    id="hamud3" value="Tidak Ada" checked>
+                                                <label class="form-check-label">Tidak Ada</label>
+                                            </div>
+                                        </div>
 
                                     </div>
                                 </td>
@@ -1324,6 +1364,13 @@
                                                 <input class="form-check-input" type="checkbox" name="hatu2" id="hatu2"
                                                     value="Pendarahan">
                                                 <label class="form-check-label">Pendarahan </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="hatu2"
+                                                    id="hatu2" value="Tidak Ada" checked>
+                                                <label class="form-check-label">Tidak Ada</label>
                                             </div>
                                         </div>
 
@@ -1449,6 +1496,13 @@
                                                             <label class="form-check-label">Konjungtiva Pusat </label>
                                                         </div>
                                                     </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" name="mata4"
+                                                                id="mata4" value="Tidak Ada" checked>
+                                                            <label class="form-check-label">Tidak Ada</label>
+                                                        </div>
+                                                    </div>
 
 
                                                 </div>
@@ -1503,6 +1557,13 @@
                                                             <label class="form-check-label">Kolostrum (+) </label>
                                                         </div>
                                                     </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" name="dadak6"
+                                                                id="dadak6" value="Tidak Ada" checked>
+                                                            <label class="form-check-label">Tidak Ada</label>
+                                                        </div>
+                                                    </div>
 
 
                                                 </div>
@@ -1542,6 +1603,13 @@
                                                                 name="Ekstremitas3" id="Ekstremitas3"
                                                                 value="Refleks : +/-">
                                                             <label class="form-check-label">Refleks : +/- </label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" name="Ekstremitas4"
+                                                                id="Ekstremitas4" value="Tidak Ada" checked>
+                                                            <label class="form-check-label">Tidak Ada</label>
                                                         </div>
                                                     </div>
 
@@ -1614,11 +1682,20 @@
                                                     <div class="col-md-2">
                                                         <div class="form-check">
                                                             <input class="form-check-input" type="checkbox"
-                                                                name="sistemnafas8 " id="sistemnafas8 "
+                                                                name="sistemnafas8" id="sistemnafas8"
                                                                 value="Keringat Malam">
                                                             <label class="form-check-label">Keringat Malam </label>
                                                         </div>
                                                     </div>
+                                                    <div class="col-md-2">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" name="sistemnafas9"
+                                                                id="sistemnafas9" value="Tidak Ada" checked>
+                                                            <label class="form-check-label">Tidak Ada</label>
+                                                        </div>
+                                                    </div>
+
+
 
                                                 </div>
                                             </td>
@@ -1783,6 +1860,13 @@
                                                             <input class="form-check-input" type="checkbox"
                                                                 name="dapsi12" id="dapsi12" value="Merasa Bersalah">
                                                             <label class="form-check-label">Merasa Bersalah </label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="checkbox" name="dapsi13"
+                                                                id="dapsi13" value="Tidak Ada" checked>
+                                                            <label class="form-check-label">Tidak Ada</label>
                                                         </div>
                                                     </div>
 
@@ -3350,7 +3434,7 @@
             <td>
                 <input type="text" class="form-control"
                     placeholder="Asal Rujukan ..." id="asal_rujukan"
-                    name="asal_rujukan" value="">
+                    name="asal_rujukan" value="{{$assesper[0]->asal_rujukan}}">
             </td>
         </tr>
         <tr>
@@ -3608,7 +3692,7 @@
                                                     <input type="text" class="form-control"
                                                         placeholder="Tinggi Badan pasien ..."
                                                         aria-label="Tinggi tubuh pasien" name="tb" id="tb"
-                                                        aria-describedby="basic-addon2" value="">
+                                                        aria-describedby="basic-addon2" value="{{$assesper[0]->tinggi_badan}}">
                                                     <div class="input-group-append">
                                                         <span class="input-group-text" id="basic-addon2">CM</span>
                                                     </div>
@@ -3916,6 +4000,13 @@
 
                                             </div>
                                         </div>
+                                        <div class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" checked name="imunisasi19"
+                                                    id="imunisasi19" value="Tidak Ada">
+                                                <label class="form-check-label">Tidak Ada</label>
+                                            </div>
+                                        </div>
 
                                     </div>
 
@@ -3961,7 +4052,7 @@
                                             <div class="form-check">
                                                 @if($assesper[0]->kberencana2 == 'AKD')
                                                 <input class="form-check-input" type="checkbox" name="kberencana2"
-                                                    id="kberencana2" value="AKD">
+                                                    id="kberencana2" value="AKD" checked>
                                                 <label class="form-check-label">AKD</label>
                                                 @else
                                                 <input class="form-check-input" type="checkbox" name="kberencana2"
@@ -4015,6 +4106,16 @@
                                                 <label class="form-check-label">AKDR</label>
                                                 @endif
 
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" checked name="kberencana6"
+                                                    id="kberencana6" value="Tidak Ada">
+                                                <label class="form-check-label">Tidak Ada</label>
                                             </div>
                                         </div>
 
@@ -4191,6 +4292,13 @@
 
                                             </div>
                                         </div>
+                                        <div class="col-md-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" checked name="rpenyakit8"
+                                                    id="rpenyakit8" value="Tidak Ada">
+                                                <label class="form-check-label">Tidak Ada</label>
+                                            </div>
+                                        </div>
 
                                     </div>
                                 </td>
@@ -4356,7 +4464,7 @@
                                             <div class="form-check">
                                                 @if($assesper[0]->ginekologi8 == 'Kanker Kandungan')
                                                 <input class="form-check-input" type="checkbox" name="ginekologi8"
-                                                    id="ginekologi8" value="Kanker Kandungan">
+                                                    id="ginekologi8" value="Kanker Kandungan" checked>
                                                 <label class="form-check-label">Kanker Kandungan</label>
                                                 @else
                                                 <input class="form-check-input" type="checkbox" name="ginekologi8"
@@ -4906,12 +5014,12 @@
                                         <div class="col-md-2">
                                             <div class="form-check">
                                                 @if($assesper[0]->olahraga == 'tidak')
-                                                <input class="form-check-input" type="checkbox" name="Olahraga"
-                                                    id="Olahraga" checked value="tidak">
+                                                <input class="form-check-input" type="checkbox" name="olahraga"
+                                                    id="olahraga" checked value="tidak">
                                                 <label class="form-check-label">tidak</label>
                                                 @else
-                                                <input class="form-check-input" type="checkbox" name="Olahraga"
-                                                    id="Olahraga" value="tidak">
+                                                <input class="form-check-input" type="checkbox" name="olahraga"
+                                                    id="olahraga" value="tidak">
                                                 <label class="form-check-label">tidak</label>
                                                 @endif
 
@@ -4920,12 +5028,12 @@
                                         <div class="col-md-2">
                                             <div class="form-check">
                                                 @if($assesper[0]->olahraga1 == 'ya')
-                                                <input class="form-check-input" type="checkbox" name="Olahraga1" checked
-                                                    id="Olahraga1" value="ya">
+                                                <input class="form-check-input" type="checkbox" name="olahraga1" checked
+                                                    id="olahraga1" value="ya">
                                                 <label class="form-check-label">ya</label>
                                                 @else
-                                                <input class="form-check-input" type="checkbox" name="Olahraga1"
-                                                    id="Olahraga1" value="ya">
+                                                <input class="form-check-input" type="checkbox" name="olahraga1"
+                                                    id="olahraga1" value="ya">
                                                 <label class="form-check-label">ya</label>
                                                 @endif
 
@@ -5069,6 +5177,13 @@
                                                 <label class="form-check-label">Pre Menstrual Syndrome </label>
                                                 @endif
 
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="Dismonore4"
+                                                    id="Dismonore4" value="Tidak Ada" checked>
+                                                <label class="form-check-label">Tidak Ada</label>
                                             </div>
                                         </div>
 
@@ -5451,7 +5566,7 @@
                                             <div class="form-check">
                                                 @if($assesper[0]->imunisasii2 == '3')
                                                 <input class="form-check-input" size="5" type="checkbox"
-                                                    name="imunisasii2" cheked id="imunisasii2" value="3">
+                                                    name="imunisasii2" checked id="imunisasii2" value="3">
                                                 <label class="form-check-label">3 </label>
                                                 @else
                                                 <input class="form-check-input" size="5" type="checkbox"
@@ -5525,7 +5640,7 @@
                                                         <div class="form-check">
                                                             @if($assesper[0]->mata2 == 'Sklera Icterik')
                                                             <input class="form-check-input" type="checkbox" name="mata2"
-                                                                cheked id="mata2" value="Sklera Icterik">
+                                                                checked id="mata2" value="Sklera Icterik">
                                                             <label class="form-check-label">Sklera Icterik </label>
                                                             @else
                                                             <input class="form-check-input" type="checkbox" name="mata2"
@@ -5680,7 +5795,7 @@
                                                         <div class="form-check">
                                                             @if($assesper[0]->Ektremitas1 == 'Tungkai Asimetris')
                                                             <input class="form-check-input" type="checkbox"
-                                                                name="Ekstremitas1" cheked id="Ekstremitas1"
+                                                                name="Ekstremitas1" checked id="Ekstremitas1"
                                                                 value="Tungkai Asimetris">
                                                             <label class="form-check-label">Tungkai Asimetris </label>
                                                             @else
@@ -5859,12 +5974,12 @@
                                                         <div class="form-check">
                                                             @if($assesper[0]->sistemnafas8 == 'Keringat Malam')
                                                             <input class="form-check-input" type="checkbox"
-                                                                name="sistemnafas8 " checked id="sistemnafas8 "
+                                                                name="sistemnafas8" checked id="sistemnafas8"
                                                                 value="Keringat Malam">
                                                             <label class="form-check-label">Keringat Malam </label>
                                                             @else
                                                             <input class="form-check-input" type="checkbox"
-                                                                name="sistemnafas8 " id="sistemnafas8 "
+                                                                name="sistemnafas8" id="sistemnafas8"
                                                                 value="Keringat Malam">
                                                             <label class="form-check-label">Keringat Malam </label>
                                                             @endif
@@ -6043,7 +6158,7 @@
                                                             @if($assesper[0]->data_psikologi_3 != NULL)
 
                                                             <input class="form-check-input" type="checkbox"
-                                                                name="dapsi3" id="dapsi3" value="Depresi checked">
+                                                                name="dapsi3" id="dapsi3" checked value="Depresi checked">
                                                             <label class="form-check-label">Depresi </label>
                                                             @else
                                                             <input class="form-check-input" type="checkbox"
@@ -6100,7 +6215,7 @@
                                                         <div class="form-check">
                                                             @if($assesper[0]->data_psikologi_7 != NULL)
                                                             <input class="form-check-input" type="checkbox"
-                                                                name="dapsi7" id="dapsi7" value="Sulit Tidur">
+                                                                name="dapsi7" id="dapsi7" checked value="Sulit Tidur">
                                                             <label class="form-check-label">Sulit Tidur </label>
                                                             @else
                                                             <input class="form-check-input" type="checkbox"
@@ -6143,7 +6258,7 @@
                                                         <div class="form-check">
                                                             @if($assesper[0]->data_psikologi_11 != NULL)
                                                             <input class="form-check-input" type="checkbox"
-                                                                name="dapsi11" id="dapsi11" value="Sulit Konsentrasi">
+                                                                name="dapsi11" id="dapsi11" checked value="Sulit Konsentrasi">
                                                             <label class="form-check-label">Sulit Konsentrasi </label>
                                                             @else
                                                             <input class="form-check-input" type="checkbox"
@@ -7234,49 +7349,111 @@
                                         <tr>
                                             <td colspan="4" class="text-bold">Pasien Dewasa menggunakan numeric rating scale <br> <img src="public/img/numericcc.jpg" /><br>
                                                 <div class="row mt-4" style="margin-left: 30px;">
+
                                                     <div class="form-check" style="margin-left: 35px;">
+                                                        @if($lanjutan[0]->skala_nyeri == '0')
+                                                        <input class="form-check-input" checked type="radio" name="scalenyeri1" id="scalenyeri1" value="0.0">
+                                                        <label class="form-check-label">0 </label>
+                                                        @else
                                                         <input class="form-check-input" type="radio" name="scalenyeri1" id="scalenyeri1" value="0.0">
                                                         <label class="form-check-label">0 </label>
+                                                        @endif
+
                                                     </div>
                                                     <div class="form-check" style="margin-left: 50px;">
+                                                        @if($lanjutan[0]->skala_nyeri == '1')
+                                                        <input class="form-check-input" checked type="radio" name="scalenyeri1" id="scalenyeri1" value="1.0">
+                                                        <label class="form-check-label">1 </label>
+                                                        @else
                                                         <input class="form-check-input" type="radio" name="scalenyeri1" id="scalenyeri1" value="1.0">
                                                         <label class="form-check-label">1 </label>
+                                                        @endif
+
                                                     </div>
                                                     <div class="form-check" style="margin-left: 50px;">
+                                                        @if($lanjutan[0]->skala_nyeri == '2')
+                                                        <input class="form-check-input" checked type="radio" name="scalenyeri1" id="scalenyeri1" value="2.0">
+                                                        <label class="form-check-label">2 </label>
+                                                        @else
                                                         <input class="form-check-input" type="radio" name="scalenyeri1" id="scalenyeri1" value="2.0">
                                                         <label class="form-check-label">2 </label>
+                                                        @endif
+
                                                     </div>
                                                     <div class="form-check" style="margin-left: 50px;">
+                                                        @if($lanjutan[0]->skala_nyeri == '3')
+                                                        <input class="form-check-input" checked type="radio" name="scalenyeri1" id="scalenyeri1" value="3.0">
+                                                        <label class="form-check-label">3 </label>
+                                                        @else
                                                         <input class="form-check-input" type="radio" name="scalenyeri1" id="scalenyeri1" value="3.0">
                                                         <label class="form-check-label">3 </label>
+                                                        @endif
+
                                                     </div>
                                                     <div class="form-check" style="margin-left: 50px;">
+                                                        @if($lanjutan[0]->skala_nyeri == '4')
+                                                        <input class="form-check-input" checked type="radio" name="scalenyeri1" id="scalenyeri1" value="4.0">
+                                                        <label class="form-check-label">4 </label>
+                                                        @else
                                                         <input class="form-check-input" type="radio" name="scalenyeri1" id="scalenyeri1" value="4.0">
                                                         <label class="form-check-label">4 </label>
+                                                        @endif
                                                     </div>
                                                     <div class="form-check" style="margin-left: 50px;">
+                                                        @if($lanjutan[0]->skala_nyeri == '5')
+                                                        <input class="form-check-input" checked type="radio" name="scalenyeri1" id="scalenyeri1" value="5.0">
+                                                        <label class="form-check-label">5 </label>
+                                                        @else
                                                         <input class="form-check-input" type="radio" name="scalenyeri1" id="scalenyeri1" value="5.0">
                                                         <label class="form-check-label">5 </label>
+                                                        @endif
+
                                                     </div>
                                                     <div class="form-check" style="margin-left: 50px;">
+                                                        @if($lanjutan[0]->skala_nyeri == '6')
+                                                        <input class="form-check-input" checked type="radio" name="scalenyeri1" id="scalenyeri1" value="6.0">
+                                                        <label class="form-check-label">6 </label>
+                                                        @else
                                                         <input class="form-check-input" type="radio" name="scalenyeri1" id="scalenyeri1" value="6.0">
                                                         <label class="form-check-label">6 </label>
+                                                        @endif
                                                     </div>
                                                     <div class="form-check" style="margin-left: 50px;">
+                                                        @if($lanjutan[0]->skala_nyeri == '7')
+                                                        <input class="form-check-input" checked type="radio" name="scalenyeri1" id="scalenyeri1" value="7.0">
+                                                        <label class="form-check-label">7 </label>
+                                                        @else
                                                         <input class="form-check-input" type="radio" name="scalenyeri1" id="scalenyeri1" value="7.0">
                                                         <label class="form-check-label">7 </label>
+                                                        @endif
                                                     </div>
                                                     <div class="form-check" style="margin-left: 50px;">
+                                                        @if($lanjutan[0]->skala_nyeri == '8')
+                                                        <input class="form-check-input" checked type="radio" name="scalenyeri1" id="scalenyeri1" value="8.0">
+                                                        <label class="form-check-label">8 </label>
+                                                        @else
                                                         <input class="form-check-input" type="radio" name="scalenyeri1" id="scalenyeri1" value="8.0">
                                                         <label class="form-check-label">8 </label>
+                                                        @endif
+                                                  
                                                     </div>
                                                     <div class="form-check" style="margin-left: 50px;">
+                                                       @if($lanjutan[0]->skala_nyeri == '9')
+                                                        <input class="form-check-input" checked type="radio" name="scalenyeri1" id="scalenyeri1" value="9.0">
+                                                        <label class="form-check-label">9 </label>
+                                                        @else
                                                         <input class="form-check-input" type="radio" name="scalenyeri1" id="scalenyeri1" value="9.0">
                                                         <label class="form-check-label">9 </label>
+                                                        @endif
                                                     </div>
                                                     <div class="form-check" style="margin-left: 45px;">
+                                                     @if($lanjutan[0]->skala_nyeri == '10')
+                                                        <input class="form-check-input" checked type="radio" name="scalenyeri1" id="scalenyeri1" value="10.0">
+                                                        <label class="form-check-label">10 </label>
+                                                        @else
                                                         <input class="form-check-input" type="radio" name="scalenyeri1" id="scalenyeri1" value="10.0">
                                                         <label class="form-check-label">10 </label>
+                                                        @endif
                                                     </div>
                                                 </div>
                                             </td>
@@ -7658,7 +7835,7 @@
                                                         <div class="form-check">
                                                             @if($lanjutan[0]->rasanyeri4 != NULL)
                                                             <input class="form-check-input" type="checkbox"
-                                                                name="rasanyeri4" id="rasanyeri4"
+                                                                name="rasanyeri4" id="rasanyeri4" checked
                                                                 value="Seperti Dipukul">
                                                             <label class="form-check-label">Seperti Dipukul </label>
                                                             @else
@@ -7722,7 +7899,7 @@
                                                         <div class="form-check">
                                                             @if($lanjutan[0]->rasanyeri8 != NULL)
                                                             <input class="form-check-input" type="checkbox"
-                                                                name="rasanyeri8" id="rasanyeri8" value="Seperti Kram">
+                                                                name="rasanyeri8" id="rasanyeri8" checked value="Seperti Kram">
                                                             <label class="form-check-label">Seperi Kram </label>
                                                             @else
                                                             <input class="form-check-input" type="checkbox"
@@ -8702,10 +8879,10 @@
         var dadak3 = $('#dadak3:checked').val()
         var dadak4 = $('#dadak4:checked').val()
         var dadak5 = $('#dadak5:checked').val()
-        var Ektremitas = $('#Ektremitas:checked').val()
-        var Ektremitas1 = $('#Ektremitas1:checked').val()
-        var Ektremitas2 = $('#Ektremitas2:checked').val()
-        var Ektremitas3 = $('#Ektremitas3:checked').val()
+        var Ekstremitas = $('#Ekstremitas:checked').val()
+        var Ekstremitas1 = $('#Ekstremitas1:checked').val()
+        var Ekstremitas2 = $('#Ekstremitas2:checked').val()
+        var Ekstremitas3 = $('#Ekstremitas3:checked').val()
         var sistemnafas = $('#sistemnafas:checked').val()
         var sistemnafas1 = $('#sistemnafas1:checked').val()
         var sistemnafas2 = $('#sistemnafas2:checked').val()
@@ -8804,6 +8981,10 @@
         var total_nutrisi = $('#total_nutrisi').val()
 
         var sakit_berat = $('#sakit_berat:checked').val()
+        var scalenyeri1 = $('#scalenyeri1:checked').val()
+
+        var nyeri = $('#nyeri:checked').val()
+
         var nyeri_pindah = $('#nyeri_pindah:checked').val()
         var lamanyeri = $('#lamanyeri:checked').val()
 
@@ -9016,10 +9197,10 @@
                         dadak3: $('#dadak3:checked').val(),
                         dadak4: $('#dadak4:checked').val(),
                         dadak5: $('#dadak5:checked').val(),
-                        Ektremitas: $('#Ektremitas:checked').val(),
-                        Ektremitas1: $('#Ektremitas1:checked').val(),
-                        Ektremitas2: $('#Ektremitas2:checked').val(),
-                        Ektremitas3: $('#Ektremitas3:checked').val(),
+                        Ekstremitas: $('#Ekstremitas:checked').val(),
+                        Ekstremitas1: $('#Ekstremitas1:checked').val(),
+                        Ekstremitas2: $('#Ekstremitas2:checked').val(),
+                        Ekstremitas3: $('#Ekstremitas3:checked').val(),
                         sistemnafas: $('#sistemnafas:checked').val(),
                         sistemnafas1: $('#sistemnafas1:checked').val(),
                         sistemnafas2: $('#sistemnafas2:checked').val(),
@@ -9116,6 +9297,10 @@
                         total_nutrisi: $('#total_nutrisi').val(),
 
                         sakit_berat: $('#sakit_berat:checked').val(),
+                        scalenyeri1: $('#scalenyeri1:checked').val(),
+
+                        nyeri: $('#nyeri:checked').val(),
+
                         nyeri_pindah: $('#nyeri_pindah:checked').val(),
                         lamanyeri: $('#lamanyeri:checked').val(),
 
@@ -9351,10 +9536,10 @@
         var dadak3 = $('#dadak3:checked').val()
         var dadak4 = $('#dadak4:checked').val()
         var dadak5 = $('#dadak5:checked').val()
-        var Ektremitas = $('#Ektremitas:checked').val()
-        var Ektremitas1 = $('#Ektremitas1:checked').val()
-        var Ektremitas2 = $('#Ektremitas2:checked').val()
-        var Ektremitas3 = $('#Ektremitas3:checked').val()
+        var Ekstremitas = $('#Ekstremitas:checked').val()
+        var Ekstremitas1 = $('#Ekstremitas1:checked').val()
+        var Ekstremitas2 = $('#Ekstremitas2:checked').val()
+        var Ekstremitas3 = $('#Ekstremitas3:checked').val()
         var sistemnafas = $('#sistemnafas:checked').val()
         var sistemnafas1 = $('#sistemnafas1:checked').val()
         var sistemnafas2 = $('#sistemnafas2:checked').val()
@@ -9453,6 +9638,10 @@
         var total_nutrisi = $('#total_nutrisi').val()
 
         var sakit_berat = $('#sakit_berat:checked').val()
+        var scalenyeri1 = $('#scalenyeri1:checked').val()
+
+        var nyeri = $('#nyeri:checked').val()
+
         var nyeri_pindah = $('#nyeri_pindah:checked').val()
         var lamanyeri = $('#lamanyeri:checked').val()
 
@@ -9664,10 +9853,10 @@
                         dadak3: $('#dadak3:checked').val(),
                         dadak4: $('#dadak4:checked').val(),
                         dadak5: $('#dadak5:checked').val(),
-                        Ektremitas: $('#Ektremitas:checked').val(),
-                        Ektremitas1: $('#Ektremitas1:checked').val(),
-                        Ektremitas2: $('#Ektremitas2:checked').val(),
-                        Ektremitas3: $('#Ektremitas3:checked').val(),
+                        Ekstremitas: $('#Ekstremitas:checked').val(),
+                        Ekstremitas1: $('#Ekstremitas1:checked').val(),
+                        Ekstremitas2: $('#Ekstremitas2:checked').val(),
+                        Ekstremitas3: $('#Ekstremitas3:checked').val(),
                         sistemnafas: $('#sistemnafas:checked').val(),
                         sistemnafas1: $('#sistemnafas1:checked').val(),
                         sistemnafas2: $('#sistemnafas2:checked').val(),
@@ -9764,7 +9953,12 @@
                         total_nutrisi: $('#total_nutrisi').val(),
 
                         sakit_berat: $('#sakit_berat:checked').val(),
+
+                        scalenyeri1: $('#scalenyeri1:checked').val(),
+                        nyeri: $('#nyeri:checked').val(),
+
                         nyeri_pindah: $('#nyeri_pindah:checked').val(),
+
                         lamanyeri: $('#lamanyeri:checked').val(),
 
                         rasanyeri: $('#rasanyeri:checked').val(),

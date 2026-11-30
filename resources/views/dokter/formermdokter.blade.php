@@ -1626,122 +1626,122 @@
                                         <div class="pemeriksaanfisik">
 
                                         </div>
-                                        
-                                <!-- disini dulu  -->
 
-                                <table class="table">
-                                    <tbody>
-                                         <tr>
-                                            <td class="text-bold font-italic">PEMERIKSAAN FISIK SISTEMIK& STATUS LOKALIS</td>
-                                            
-                                        </tr>
-                                        <tr>
-                                           <td>
-                                                <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder="">Kepala & Leher :  &#13;&#10; Catatan : </textarea>
+                                        <!-- disini dulu  -->
 
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder="">Toraks (Jantung & Paru) :  &#13;&#10; Catatan : </textarea>
+                                        <table class="table">
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-bold font-italic">PEMERIKSAAN FISIK SISTEMIK& STATUS LOKALIS </td>
 
-                                                </div>
-                                            </td>
-                                             <td>
-                                                <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder="">Abdomen & Ekster,otas :  &#13;&#10; Catatan : </textarea>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <textarea class="form-control" id="pemfis_sistemik_1" name="pemfis_sistemik_1" placeholder="">Kepala & Leher :  &#13;&#10; Catatan : </textarea>
 
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-bold font-italic">Status Lokalis / Catatan Trauma / Lokasi Luka :</td>
-                                          <td></td>
-                                        </tr>
-                                         <tr>
-                                            <td class="text-bold font-italic">Mata :</td>
-                                            <td>
-                                                <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <textarea class="form-control" id="pemfis_sistemik_2" name="pemfis_sistemik_2" placeholder="">Toraks (Jantung & Paru) :  &#13;&#10; Catatan : </textarea>
 
-                                                </div>
-                                            </td>
-                                        </tr>
-                                         <tr>
-                                            <td class="text-bold font-italic">Leher :</td>
-                                            <td>
-                                                <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <textarea class="form-control" id="pemfis_sistemik_3" name="pemfis_sistemik_3" placeholder="">Abdomen & Ekster,otas :  &#13;&#10; Catatan : </textarea>
 
-                                                </div>
-                                            </td>
-                                        </tr>
-                                         <tr>
-                                            <td class="text-bold font-italic">Bahu :</td>
-                                            <td>
-                                                <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-bold font-italic">Status Lokalis / Catatan Trauma / Lokasi Luka :</td>
+                                                    <td></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-bold font-italic">Mata :</td>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <textarea class="form-control" id="pemfis_mata" name="pemfis_mata" placeholder=""></textarea>
 
-                                                </div>
-                                            </td>
-                                        </tr>
-                                         <tr>
-                                            <td class="text-bold font-italic">Dada :</td>
-                                            <td>
-                                                <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-bold font-italic">Leher :</td>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <textarea class="form-control" id="pemfis_leher" name="pemfis_leher" placeholder=""></textarea>
 
-                                                </div>
-                                            </td>
-                                        </tr>
-                                         <tr>
-                                            <td class="text-bold font-italic">Perut :</td>
-                                            <td>
-                                                <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-bold font-italic">Bahu :</td>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <textarea class="form-control" id="pemfis_bahu" name="pemfis_bahu" placeholder=""></textarea>
 
-                                                </div>
-                                            </td>
-                                        </tr>
-                                         <tr>
-                                            <td class="text-bold font-italic">Punggung :</td>
-                                            <td>
-                                                <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-bold font-italic">Dada :</td>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <textarea class="form-control" id="pemfis_dada" name="pemfis_dada" placeholder=""></textarea>
 
-                                                </div>
-                                            </td>
-                                        </tr>
-                                         <tr>
-                                            <td class="text-bold font-italic">Lengan & Tangan :</td>
-                                            <td>
-                                                <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-bold font-italic">Perut :</td>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <textarea class="form-control" id="pemfis_perut" name="pemfis_perut" placeholder=""></textarea>
 
-                                                </div>
-                                            </td>
-                                        </tr>
-                                         <tr>
-                                            <td class="text-bold font-italic">Tungkai & kaki :</td>
-                                            <td>
-                                                <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-bold font-italic">Punggung :</td>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <textarea class="form-control" id="pemfis_punggung" name="pemfis_punggung" placeholder=""></textarea>
 
-                                                </div>
-                                            </td>
-                                        </tr>
-                                         <tr>
-                                            <td class="text-bold font-italic">Lokalis Lainya :</td>
-                                            <td>
-                                                <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-bold font-italic">Lengan & Tangan :</td>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <textarea class="form-control" id="pemfis_tangan" name="pemfis_tangan" placeholder=""></textarea>
 
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-bold font-italic">Tungkai & kaki :</td>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <textarea class="form-control" id="pemfis_kaki" name="pemfis_kaki" placeholder=""></textarea>
+
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-bold font-italic">Lokalis Lainya :</td>
+                                                    <td>
+                                                        <div class="input-group">
+                                                            <textarea class="form-control" id="pemfis_lainya" name="pemfis_lainya" placeholder=""></textarea>
+
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
 
                                     </div>
                                 </div>
@@ -13021,116 +13021,116 @@
                                         </tbody>
                                     </table>
                                 </div>
-                                
+
                                 <!-- disini dulu  -->
 
                                 <table class="table">
                                     <tbody>
-                                         <tr>
-                                            <td class="text-bold font-italic">PEMERIKSAAN FISIK SISTEMIK& STATUS LOKALIS</td>
-                                            
+                                        <tr>
+                                            <td class="text-bold font-italic">PEMERIKSAAN FISIK SISTEMIK& STATUS LOKALIS </td>
+
                                         </tr>
                                         <tr>
-                                           <td>
+                                            <td>
                                                 <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder="">Kepala & Leher :  &#13;&#10; Catatan : </textarea>
+                                                    <textarea class="form-control" id="pemfis_sistemik_1" name="pemfis_sistemik_1" placeholder="">{{$assesdok[0]->pemfis_sistemik_1}}</textarea>
 
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder="">Toraks (Jantung & Paru) :  &#13;&#10; Catatan : </textarea>
+                                                    <textarea class="form-control" id="pemfis_sistemik_2" name="pemfis_sistemik_2" placeholder="">{{$assesdok[0]->pemfis_sistemik_2}}</textarea>
 
                                                 </div>
                                             </td>
-                                             <td>
+                                            <td>
                                                 <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder="">Abdomen & Ekster,otas :  &#13;&#10; Catatan : </textarea>
+                                                    <textarea class="form-control" id="pemfis_sistemik_3" name="pemfis_sistemik_3" placeholder="">{{$assesdok[0]->pemfis_sistemik_3}}</textarea>
 
                                                 </div>
                                             </td>
                                         </tr>
                                         <tr>
                                             <td class="text-bold font-italic">Status Lokalis / Catatan Trauma / Lokasi Luka :</td>
-                                          <td></td>
+                                            <td></td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                             <td class="text-bold font-italic">Mata :</td>
                                             <td>
                                                 <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                    <textarea class="form-control" id="pemfis_mata" name="pemfis_mata" placeholder="">{{$assesdok[0]->pemfis_mata}}</textarea>
 
                                                 </div>
                                             </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                             <td class="text-bold font-italic">Leher :</td>
                                             <td>
                                                 <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                    <textarea class="form-control" id="pemfis_leher" name="pemfis_leher" placeholder="">{{$assesdok[0]->pemfis_leher}}</textarea>
 
                                                 </div>
                                             </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                             <td class="text-bold font-italic">Bahu :</td>
                                             <td>
                                                 <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                    <textarea class="form-control" id="pemfis_bahu" name="pemfis_bahu" placeholder="">{{$assesdok[0]->pemfis_bahu}}</textarea>
 
                                                 </div>
                                             </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                             <td class="text-bold font-italic">Dada :</td>
                                             <td>
                                                 <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                    <textarea class="form-control" id="pemfis_dada" name="pemfis_dada" placeholder="">{{$assesdok[0]->pemfis_dada}}</textarea>
 
                                                 </div>
                                             </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                             <td class="text-bold font-italic">Perut :</td>
                                             <td>
                                                 <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                    <textarea class="form-control" id="pemfis_perut" name="pemfis_perut" placeholder="">{{$assesdok[0]->pemfis_perut}}</textarea>
 
                                                 </div>
                                             </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                             <td class="text-bold font-italic">Punggung :</td>
                                             <td>
                                                 <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                    <textarea class="form-control" id="pemfis_punggung" name="pemfis_punggung" placeholder="">{{$assesdok[0]->pemfis_punggung}}</textarea>
 
                                                 </div>
                                             </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                             <td class="text-bold font-italic">Lengan & Tangan :</td>
                                             <td>
                                                 <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                    <textarea class="form-control" id="pemfis_tangan" name="pemfis_tangan" placeholder="">{{$assesdok[0]->pemfis_tangan}}</textarea>
 
                                                 </div>
                                             </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                             <td class="text-bold font-italic">Tungkai & kaki :</td>
                                             <td>
                                                 <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                    <textarea class="form-control" id="pemfis_kaki" name="pemfis_kaki" placeholder="">{{$assesdok[0]->pemfis_kaki}}</textarea>
 
                                                 </div>
                                             </td>
                                         </tr>
-                                         <tr>
+                                        <tr>
                                             <td class="text-bold font-italic">Lokalis Lainya :</td>
                                             <td>
                                                 <div class="input-group">
-                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+                                                    <textarea class="form-control" id="pemfis_lainya" name="pemfis_lainya" placeholder="">{{$assesdok[0]->pemfis_lainya}}</textarea>
 
                                                 </div>
                                             </td>
@@ -16207,6 +16207,17 @@
         var objek = $('#objek').val()
         var primary = $('#primary').val()
         var secondary = $('#secondary').val()
+        var pemfis_sistemik_1 = $("#pemfis_sistemik_1").val();
+        var pemfis_sistemik_2 = $("#pemfis_sistemik_2").val();
+        var pemfis_sistemik_3 = $("#pemfis_sistemik_3").val();
+        var pemfis_mata = $("#pemfis_mata").val();
+        var pemfis_leher = $("#pemfis_leher").val();
+        var pemfis_bahu = $("#pemfis_bahu").val();
+        var pemfis_dada = $("#pemfis_dada").val();
+        var pemfis_punggung = $("#pemfis_punggung").val();
+        var pemfis_tangan = $("#pemfis_tangan").val();
+        var pemfis_kaki = $("#pemfis_kaki").val();
+        var pemfis_lainya = $("#pemfis_lainya").val();
         var anamnesa = $('#anamnesa').val()
         var riwayatpenyakit = $('#riwayatpenyakit').val()
 
@@ -16474,6 +16485,17 @@
                         kp: $('#kp').val(),
                         primary: $('#primary').val(),
                         secondary: $('#secondary').val(),
+                        pemfis_sistemik_1: $("#pemfis_sistemik_1").val(),
+                        pemfis_sistemik_2: $("#pemfis_sistemik_2").val(),
+                        pemfis_sistemik_3: $("#pemfis_sistemik_3").val(),
+                        pemfis_mata: $("#pemfis_mata").val(),
+                        pemfis_leher: $("#pemfis_leher").val(),
+                        pemfis_bahu: $("#pemfis_bahu").val(),
+                        pemfis_dada: $("#pemfis_dada").val(),
+                        pemfis_punggung: $("#pemfis_punggung").val(),
+                        pemfis_tangan: $("#pemfis_tangan").val(),
+                        pemfis_kaki: $("#pemfis_kaki").val(),
+                        pemfis_lainya: $("#pemfis_lainya").val(),
                         tglmasuk: $('#tglmasuk').val(),
                         tinjutt: $('#tinjutt').val(),
                         jammasukk: $('#jammasukk').val(),
@@ -16719,6 +16741,21 @@
         var objek = $('#objek').val()
         var primary = $('#primary').val()
         var secondary = $('#secondary').val()
+        var pemfis_sistemik_1 = $("#pemfis_sistemik_1").val();
+        var pemfis_sistemik_2 = $("#pemfis_sistemik_2").val();
+        var pemfis_sistemik_3 = $("#pemfis_sistemik_3").val();
+        var pemfis_mata = $("#pemfis_mata").val();
+        var pemfis_leher = $("#pemfis_leher").val();
+        var pemfis_bahu = $("#pemfis_bahu").val();
+        var pemfis_dada = $("#pemfis_dada").val();
+        var pemfis_punggung = $("#pemfis_punggung").val();
+        var pemfis_tangan = $("#pemfis_tangan").val();
+        var pemfis_kaki = $("#pemfis_kaki").val();
+        var pemfis_lainya = $("#pemfis_lainya").val();
+
+
+
+
         var anamnesa = $('#anamnesa').val()
         var riwayatpenyakit = $('#riwayatpenyakit').val()
 
@@ -16999,6 +17036,17 @@
                         kp: $('#kp').val(),
                         primary: $('#primary').val(),
                         secondary: $('#secondary').val(),
+                        pemfis_sistemik_1: $("#pemfis_sistemik_1").val(),
+                        pemfis_sistemik_2: $("#pemfis_sistemik_2").val(),
+                        pemfis_sistemik_3: $("#pemfis_sistemik_3").val(),
+                        pemfis_mata: $("#pemfis_mata").val(),
+                        pemfis_leher: $("#pemfis_leher").val(),
+                        pemfis_bahu: $("#pemfis_bahu").val(),
+                        pemfis_dada: $("#pemfis_dada").val(),
+                        pemfis_punggung: $("#pemfis_punggung").val(),
+                        pemfis_tangan: $("#pemfis_tangan").val(),
+                        pemfis_kaki: $("#pemfis_kaki").val(),
+                        pemfis_lainya: $("#pemfis_lainya").val(),
                         tglmasuk: $('#tglmasuk').val(),
                         tinjutt: $('#tinjutt').val(),
                         jammasukk: $('#jammasukk').val(),

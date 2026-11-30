@@ -154,7 +154,7 @@
                                 <b>Berat badan</b> <a class="float-right">{{ $ttvb[0]->berat_badan }} Kg</a>
                             </li>
                             <li class="list-group-item">
-                                <b>Usia</b> <a class="float-right">{{ $ttvb[0]->umur }} Th</a>
+                                <b>Tinggi Badan</b> <a class="float-right">{{ $ttvb[0]->tinggi_badan }} cm</a>
                             </li>
                             <li class="list-group-item">
                                 <b>Keadaan Umum</b> <a class="float-right"> {{ $ttvb[0]->keadaan_umum }}</a>

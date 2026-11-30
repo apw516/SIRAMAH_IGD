@@ -932,7 +932,7 @@ class DokterController extends Controller
 
 
         $ttv = DB::select('SELECT tekanan_darah, keadaan_umum, kesadaran, frekuensi_nafas, frekuensi_nadi, suhu, berat_badan, umur, GCS, spo2 FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
-        $ttvb = DB::select('SELECT tekanan_darah, keadaan_umum, kesadaran, frekuensi_nafas, frekuensi_nadi, suhu, berat_badan, umur, GCS, SPO2 FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ? and status = 1', [$norm, $kj]);
+        $ttvb = DB::select('SELECT tekanan_darah, keadaan_umum, kesadaran, frekuensi_nafas, frekuensi_nadi, suhu, berat_badan, tinggi_badan, GCS, SPO2 FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ? and status = 1', [$norm, $kj]);
         $ttvc = DB::select('SELECT tekanan_darah, frekuensi_nafas, frekuensi_nadi, suhu, berat_badan, umur, keadaan_umum, kesadaran, gcs, spo2 FROM erm_cppt_kebidanan_bayi WHERE no_rm = ? AND kode_kunjungan = ? and status = 1', [$norm, $kj]);
 
         $cek = DB::select('SELECT
@@ -1771,8 +1771,8 @@ class DokterController extends Controller
          WHERE a.kode_kunjungan = ?', [$kj]);
 
         $assesdok = DB::select('SELECT * FROM erm_cppt_dokter
-        WHERE no_rm = ? AND kode_kunjungan = ?', [$request->norm, $request->kj]);
-        $assesdokbid = DB::select('SELECT * FROM erm_cppt_dokter_kebidanan WHERE no_rm = ? AND kode_kunjungan = ?', [$request->norm, $kj]);
+        WHERE no_rm = ? AND kode_kunjungan = ? and status = 1', [$request->norm, $request->kj]);
+        $assesdokbid = DB::select('SELECT * FROM erm_cppt_dokter_kebidanan WHERE no_rm = ? AND kode_kunjungan = ? and status = 1', [$request->norm, $kj]);
         // dd($assesdokbid);
         $riwayatorderrad = DB::select('SELECT
         a.no_rm,
@@ -1815,7 +1815,7 @@ class DokterController extends Controller
          AND b.kode_tarif_detail NOT LIKE "%tx%"
          AND a.kode_kunjungan = ?', [$request->kj]);
         $ttv = DB::select('SELECT tekanan_darah, frekuensi_nafas, keadaan_umum, kesadaran, frekuensi_nadi, suhu, berat_badan, umur FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ?', [$request->norm, $request->kj]);
-        $ttb = DB::select('SELECT tekanan_darah, frekuensi_nafas, keadaan_umum, kesadaran, frekuensi_nadi, suhu, berat_badan, GCS, SPO2, umur FROM erm_cppt_kebidanan WHERE kode_kunjungan = ?', [$kj]);
+        $ttb = DB::select('SELECT tekanan_darah, frekuensi_nafas, keadaan_umum, kesadaran, frekuensi_nadi, suhu, berat_badan, GCS, SPO2, tinggi_badan FROM erm_cppt_kebidanan WHERE kode_kunjungan = ?', [$kj]);
         $riwayatrekonobat = DB::select('SELECT * FROM rekonsiliasi_obat
         WHERE kode_kunjungan = ?', [$kj]);
         $tindakan = DB::select('SELECT * FROM erm_tindakan_kedokteran WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$request->norm, $request->kj]);
@@ -1823,10 +1823,10 @@ class DokterController extends Controller
         $tindakan1 = DB::select('SELECT * FROM erm_tindakan_keperawatan WHERE no_rm = ? AND kode_kunjungan = ?  AND status = 1', [$request->norm, $request->kj]);
         // dd($tindakan1); 
         $assesper = DB::select('SELECT * FROM erm_cppt_perawat
-          WHERE no_rm = ? AND kode_kunjungan = ?', [$request->norm, $request->kj]);
-        $assesbid = DB::select('SELECT * FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ?', [$request->norm, $kj]);
-        $assesbidbay = DB::select('SELECT * FROM erm_cppt_kebidanan_bayi WHERE no_rm = ? AND kode_kunjungan = ? AND status IN (1,2)', [$request->norm, $kj]);
-        $dpjp = DB::select('SELECT fc_NAMA_PARAMEDIS1(a.kode_paramedis) AS nama_dpjp,a.kode_paramedis,a.tindakan_kedokteran FROM erm_tindakan_kedokteran a WHERE kode_kunjungan = ?', [$kj]);
+          WHERE no_rm = ? AND kode_kunjungan = ? and status = 1', [$request->norm, $request->kj]);
+        $assesbid = DB::select('SELECT * FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ? and status = 1', [$request->norm, $kj]);
+        $assesbidbay = DB::select('SELECT * FROM erm_cppt_kebidanan_bayi WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$request->norm, $kj]);
+        $dpjp = DB::select('SELECT fc_NAMA_PARAMEDIS1(a.kode_paramedis) AS nama_dpjp,a.kode_paramedis,a.tindakan_kedokteran FROM erm_tindakan_kedokteran a WHERE kode_kunjungan = ? and status = 1', [$kj]);
 
         return view(
             'dokter.resumecpptdokter',
@@ -2499,6 +2499,23 @@ class DokterController extends Controller
                 'keadaan_pulang' => $request->kopul . ' ' . $request->kopul1,
                 'primary_survey' => $request->primary,
                 'secondary_survey' => $request->secondary,
+                'pemfis_sistemik_1' => $request->pemfis_sistemik_1,
+                'pemfis_sistemik_2' => $request->pemfis_sistemik_2,
+                'pemfis_sistemik_3' => $request->pemfis_sistemik_3,
+                'pemfis_mata' => $request->pemfis_mata,
+                'pemfis_bahu' => $request->pemfis_bahu,
+                'pemfis_leher' => $request->pemfis_leher,
+                'pemfis_dada' => $request->pemfis_dada,
+                'pemfis_perut' => $request->pemfis_perut,
+                'pemfis_punggung' => $request->pemfis_punggung,
+                'pemfis_tangan' => $request->pemfis_tangan,
+                'pemfis_kaki' => $request->pemfis_kaki,
+                'pemfis_lainya' => $request->pemfis_lainya,
+
+
+
+
+                
                 'kode_paramedis' => $kp,
                 'nama_paramedis' => $name,
                 'is_ranap' => $kondisi,
@@ -5217,6 +5234,19 @@ class DokterController extends Controller
                     'keadaan_pulang' => $request->kopul . ' ' . $request->kopul1,
                     'primary_survey' => $request->primary,
                     'secondary_survey' => $request->secondary,
+                    'pemfis_sistemik_1' => $request->pemfis_sistemik_1,
+                    'pemfis_sistemik_2' => $request->pemfis_sistemik_2,
+                    'pemfis_sistemik_3' => $request->pemfis_sistemik_3,
+                    'pemfis_mata' => $request->pemfis_mata,
+                    'pemfis_bahu' => $request->pemfis_bahu,
+                    'pemfis_leher' => $request->pemfis_leher,
+                    'pemfis_dada' => $request->pemfis_dada,
+                    'pemfis_perut' => $request->pemfis_perut,
+                    'pemfis_punggung' => $request->pemfis_punggung,
+                    'pemfis_tangan' => $request->pemfis_tangan,
+                    'pemfis_kaki' => $request->pemfis_kaki,
+                    'pemfis_lainya' => $request->pemfis_lainya,
+
                     'kode_paramedis2' => $kp,
                     'nama_paramedis2' => $name,
                     'is_ranap' => $kondisi,
@@ -7799,8 +7829,8 @@ class DokterController extends Controller
 
 
 
-        // $unit = auth()->user()->unit;
-        $unit = '1002';
+        $unit = auth()->user()->unit;
+        // $unit = '1002';
 
         $now = Carbon::now()->format('Y-m-d H:i:s');
         $pasien = DB::select('SELECT 
@@ -7817,25 +7847,9 @@ class DokterController extends Controller
         $dpjp = DB::select('SELECT fc_NAMA_PARAMEDIS1(a.kode_paramedis) AS nama_dpjp,a.kode_paramedis,a.tindakan_kedokteran FROM erm_tindakan_kedokteran a WHERE kode_kunjungan = ?', [$kj]);
         // dd($pasien);
         $tgllahir = Carbon::parse($pasien[0]->tgl_lahir)->format('d-m-Y');
-        $kunjungan = DB::select('SELECT
-            fc_NAMA_PARAMEDIS1(a.kode_paramedis) AS dokter,
-            fc_NAMA_PENJAMIN(a.no_rm) AS penjamin,
-            b.diag_00 AS diagnosa,
-            a.tgl_masuk,
-            a.tgl_keluar
-        FROM ts_kunjungan a
-        LEFT JOIN di_pasien_diagnosa_frunit b
-            ON b.kode_kunjungan = a.kode_kunjungan
-        WHERE a.no_rm = ?
-        AND a.kode_kunjungan = ?', [$norm, $kj]);
-        $tglmasuk = Carbon::parse($kunjungan[0]->tgl_masuk)->format('d-m-Y');
-        $jammasuk = Carbon::parse($kunjungan[0]->tgl_masuk)->format('H:i:s');
-        $tglklr = Carbon::parse($kunjungan[0]->tgl_keluar)->format('d-M-Y');
-        $jamklr = Carbon::parse($kunjungan[0]->tgl_keluar)->format('H:i:s');
+       
         // dd($tglmasuk, $tglklr, $kunjungan[0]);
-        $triase = DB::select('SELECT * FROM ts_triase
-           WHERE no_rm = ? AND kode_kunjungan = ? AND STATUS IN (1,2) ', [$norm, $kj]);
-
+        
         $tf = DB::connection('mysql4')->select('SELECT * FROM catatan_transfer_pasien WHERE kode_kunjungan = ? AND status = 1', [$kj]);
         // dd($tf);
         $tglkaji = Carbon::parse($tf[0]->created_at)->format('d-m-Y');
@@ -7867,7 +7881,7 @@ class DokterController extends Controller
         } else {
             $o = null;
         }
-        $tteperawat = $tte[0]->link_tte_perawat ?? null;
+        $tteperawat = $tf[0]->link_tte ?? null;
 
         if (!empty($tteperawat)) {
             $o = QrCode::size(300)

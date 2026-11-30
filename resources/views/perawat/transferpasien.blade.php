@@ -15,7 +15,7 @@
                 <div class="col-md-12">
                     <table class="table">
                         <tbody>
-                          
+
                             <tr>
                                 <td class="text-bold font-italic">Keputusan Ke Ruang</td>
 
@@ -44,7 +44,7 @@
 
                                 </td>
                             </tr>
-                              <tr>
+                            <tr>
                                 <td class="text-bold font-italic">Tanggal Penyerahan Transfer</td>
                                 <td>
                                     <input class="form-control" type="datetime-local" value="{{$tf[0]->tgl_pengkajian_transfer}}" name="tgl_input_transfer" id="tgl_input_transfer">
@@ -768,7 +768,7 @@
                     </table>
                     <table class="table">
                         <tbody>
-                              <tr>
+                            <tr>
                                 <td class="text-bold font-italic">Barang - barang yang diserahkan :
 
                                 </td>
@@ -967,6 +967,12 @@
                     <div type="button" class="btn float-left btn-success updatectttransfer" style="margin-top: 20px;">
                         UPDATE
                     </div>
+                    <div type="button" class="btn float-right btn-info ml-2 ttecttntf" style="margin-top: 20px;">
+                        TTE PROSES
+                    </div>
+                    <div type="button" class="btn float-right btn-info ml-2 singkronisasittetf" style="margin-top: 20px;">
+                        Sinkronisasi TTE
+                    </div>
                     <!-- <div type="button" class="btn float-left btn-success cekkpemantauan ml-2" style="margin-top: 20px;">
                             check
                         </div>
@@ -990,7 +996,7 @@
                 <div class="col-md-12">
                     <table class="table">
                         <tbody>
-                            
+
                             <tr>
                                 <td class="text-bold font-italic">Keputusan Ke Ruang</td>
 
@@ -1330,7 +1336,7 @@
                             <tr>
                                 <td>
                                     <form id="dynamic-form" class="formobatplg">
-                                        <h5>Klik Tombol Tambah untuk menambahkan obat  yang dibawa ke ruangan</h5>
+                                        <h5>Klik Tombol Tambah untuk menambahkan obat yang dibawa ke ruangan</h5>
 
                                         <div class="field_wrapperrr">
                                             <div class="row mt-2">
@@ -1519,8 +1525,8 @@
                     </table>
                     <table class="table">
                         <tbody>
-                          
-                                <tr>
+
+                            <tr>
                                 <td class="text-bold font-italic">Barang - barang yang diserahkan :
 
                                 </td>
@@ -2188,6 +2194,134 @@
                     }
                 });
 
+            }
+        })
+        return false;
+    });
+    $(".ttecttntf").click(function() {
+
+        var norm = $('#norm').val()
+        var kj = $('#kj').val()
+
+
+        // var sumberdata = $("#sumberdata:checked").val();
+        Swal.fire({
+            title: "Yakin TTE ?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Ya',
+            cancelButtonColor: '#d33',
+            cancelButtonText: "Batal"
+
+        }).then(result => {
+            //jika klik ya maka arahkan ke proses.php
+            if (result.isConfirmed) {
+                $.ajax({
+                    async: true,
+                    type: 'post',
+                    dataType: 'json',
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        norm: $('#norm').val(),
+                        kj: $('#kj').val(),
+
+
+                    },
+                    url: '<?= route('ttecttntf') ?>',
+
+                    error: function(data) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Sepertinya ada masalah ...',
+                            footer: ''
+                        })
+                    },
+                    success: function(data) {
+                        console.log(data)
+                        if (data.kode == 500) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Oops...',
+                                text: data.message,
+                                footer: ''
+                            })
+                        } else {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'OK',
+                                text: 'data berhasil disimpan',
+                                footer: ''
+                            })
+                            // cpptperawat()
+                        }
+                    }
+                });
+            }
+        })
+        return false;
+    });
+    $(".singkronisasittetf").click(function() {
+
+        var norm = $('#norm').val()
+        var kj = $('#kj').val()
+
+
+        // var sumberdata = $("#sumberdata:checked").val();
+        Swal.fire({
+            title: "Yakin Singkronisasi?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Ya',
+            cancelButtonColor: '#d33',
+            cancelButtonText: "Batal"
+
+        }).then(result => {
+            //jika klik ya maka arahkan ke proses.php
+            if (result.isConfirmed) {
+                $.ajax({
+                    async: true,
+                    type: 'post',
+                    dataType: 'json',
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        norm: $('#norm').val(),
+                        kj: $('#kj').val(),
+
+
+                    },
+                    url: '<?= route('singkronisasittetf') ?>',
+
+                    error: function(data) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Sepertinya ada masalah ...',
+                            footer: ''
+                        })
+                    },
+                    success: function(data) {
+                        console.log(data)
+                        if (data.kode == 500) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Oops...',
+                                text: data.message,
+                                footer: ''
+                            })
+                        } else {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'OK',
+                                text: 'data berhasil disimpan',
+                                footer: ''
+                            })
+                            // cpptperawat()
+                        }
+                    }
+                });
             }
         })
         return false;

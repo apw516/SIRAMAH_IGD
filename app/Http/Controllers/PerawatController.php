@@ -747,7 +747,7 @@ class PerawatController extends Controller
         $kj = $request->kj;
         $tglmasuk = $request->tglmasuk;
         $ttv = DB::select('SELECT tekanan_darah, frekuensi_nafas, frekuensi_nadi, suhu, berat_badan, umur, keadaan_umum, kesadaran, gcs, spo2 FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
-        $ttvb = DB::select('SELECT tekanan_darah, frekuensi_nafas, frekuensi_nadi, suhu, berat_badan, umur, keadaan_umum, kesadaran, gcs, spo2 FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ?  AND status = 1', [$norm, $kj]);
+        $ttvb = DB::select('SELECT tekanan_darah, frekuensi_nafas, frekuensi_nadi, suhu, berat_badan, tinggi_badan, keadaan_umum, kesadaran, gcs, spo2 FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ?  AND status = 1', [$norm, $kj]);
 
         $ttvc = DB::select('SELECT tekanan_darah, skor_afgar_1, frekuensi_nafas, frekuensi_nadi, suhu, berat_badan, umur, keadaan_umum, kesadaran, gcs, spo2 FROM erm_cppt_kebidanan_bayi WHERE no_rm = ? AND kode_kunjungan = ?  AND status = 1', [$norm, $kj]);
         // dd($ttvb);
@@ -3465,7 +3465,7 @@ class PerawatController extends Controller
                 'frekuensi_nafas' => $request->frekuensinafas,
                 'suhu' => $request->suhutubuh,
                 'berat_badan' => $request->beratbadan,
-                'umur' => $request->usia,
+                'tinggi_badan' => $request->tb,
                 'keadaan_umum' => $request->keadaanumum,
                 'kesadaran' => $request->kesadaran,
                 'GCS' => $request->gcs,
@@ -3590,10 +3590,10 @@ class PerawatController extends Controller
                 'dadak3' => $request->dadak3,
                 'dadak4' => $request->dadak4,
                 'dadak5' => $request->dadak5,
-                'Ektremitas' => $request->Ektremitas,
-                'Ektremitas1' => $request->Ektremitas1,
-                'Ektremitas2' => $request->Ektremitas2,
-                'Ektremitas3' => $request->Ektremitas3,
+                'Ektremitas' => $request->Ekstremitas,
+                'Ektremitas1' => $request->Ekstremitas1,
+                'Ektremitas2' => $request->Ekstremitas2,
+                'Ektremitas3' => $request->Ekstremitas3,
                 'sistemnafas' => $request->sistemnafas,
                 'sistemnafas1' => $request->sistemnafas1,
                 'sistemnafas2' => $request->sistemnafas2,
@@ -3633,16 +3633,16 @@ class PerawatController extends Controller
                 'pola_komunikasi_2' => $request->polkom1,
                 'pola_komunikasi_3' => $request->polkom2,
                 'pola_komunikasi_4' => $request->polkom5,
-                'pola_makan' => $request->polmak,
-                'pola_makan_1' => $request->polmak1,
-                'pola_makan_2' => $request->polmak2,
-                'pola_makan_3' => $request->polmak3,
+                'pola_makan_1' => $request->polmak,
+                'pola_makan_2' => $request->polmak1,
+                'pola_makan_3' => $request->polmak2,
+                'pola_makan_4' => $request->polmak3,
                 'pantangan_makan' => $request->panmak,
                 'pantangan_makan_1' => $request->panmak1,
                 'pantangan_makan_2' => $request->panmak2,
-                'kepercayaan_anut' => $request->penmak2,
-                'kepercayaan_anut_1' => $request->penmak21,
-                'kepercayaan_anut_2' => $request->penmak22,
+                'kepercayaan_anut' => $request->penmak,
+                'kepercayaan_anut_1' => $request->penmak1,
+                'kepercayaan_anut_2' => $request->penmak2,
 
                 'diagnosakebidanan' => $request->diagnosakebidanan,
                 'rencanaasuhan' => $request->rencanaasuhan,
@@ -3734,6 +3734,9 @@ class PerawatController extends Controller
                 'seringnyeri' => $request->seringnyeri,
                 'serringnyeri' => $request->serringnyeri,
                 'berkurangnyeri' => $request->berkurangnyeri,
+                'skala_nyeri' => $request->scalenyeri1,
+
+
                 'rekomendasi' => $request->rekomendasi
 
 
@@ -4435,7 +4438,7 @@ class PerawatController extends Controller
                     'frekuensi_nafas' => $request->frekuensinafas,
                     'suhu' => $request->suhutubuh,
                     'berat_badan' => $request->beratbadan,
-                    'umur' => $request->usia,
+                    'tinggi_badan' => $request->tb,
                     'keadaan_umum' => $request->keadaanumum,
                     'kesadaran' => $request->kesadaran,
                     'GCS' => $request->gcs,
@@ -4560,10 +4563,10 @@ class PerawatController extends Controller
                     'dadak3' => $request->dadak3,
                     'dadak4' => $request->dadak4,
                     'dadak5' => $request->dadak5,
-                    'Ektremitas' => $request->Ektremitas,
-                    'Ektremitas1' => $request->Ektremitas1,
-                    'Ektremitas2' => $request->Ektremitas2,
-                    'Ektremitas3' => $request->Ektremitas3,
+                    'Ektremitas' => $request->Ekstremitas,
+                    'Ektremitas1' => $request->Ekstremitas1,
+                    'Ektremitas2' => $request->Ekstremitas2,
+                    'Ektremitas3' => $request->Ekstremitas3,
                     'sistemnafas' => $request->sistemnafas,
                     'sistemnafas1' => $request->sistemnafas1,
                     'sistemnafas2' => $request->sistemnafas2,
@@ -4603,16 +4606,16 @@ class PerawatController extends Controller
                     'pola_komunikasi_2' => $request->polkom1,
                     'pola_komunikasi_3' => $request->polkom2,
                     'pola_komunikasi_4' => $request->polkom5,
-                    'pola_makan' => $request->polmak,
-                    'pola_makan_1' => $request->polmak1,
-                    'pola_makan_2' => $request->polmak2,
-                    'pola_makan_3' => $request->polmak3,
+                    'pola_makan_1' => $request->polmak,
+                    'pola_makan_2' => $request->polmak1,
+                    'pola_makan_3' => $request->polmak2,
+                    'pola_makan_4' => $request->polmak3,
                     'pantangan_makan' => $request->panmak,
                     'pantangan_makan_1' => $request->panmak1,
                     'pantangan_makan_2' => $request->panmak2,
-                    'kepercayaan_anut' => $request->penmak2,
-                    'kepercayaan_anut_1' => $request->penmak21,
-                    'kepercayaan_anut_2' => $request->penmak22,
+                    'kepercayaan_anut' => $request->penmak,
+                    'kepercayaan_anut_1' => $request->penmak1,
+                    'kepercayaan_anut_2' => $request->penmak2,
 
                     'diagnosakebidanan' => $request->diagnosakebidanan,
                     'rencanaasuhan' => $request->rencanaasuhan,
@@ -4705,6 +4708,8 @@ class PerawatController extends Controller
                     'seringnyeri' => $request->seringnyeri,
                     'serringnyeri' => $request->serringnyeri,
                     'berkurangnyeri' => $request->berkurangnyeri,
+                    'skala_nyeri' => $request->scalenyeri1,
+
                     'rekomendasi' => $request->rekomendasi
 
 
@@ -5296,6 +5301,51 @@ class PerawatController extends Controller
         die;
     }
 
+    public function singkronisasittetf(Request $request)
+    {
+        $now = Carbon::now()->format('Y-m-d H:i:s');
+        // $now = Carbon::parse($assesdok[0]->tgl_asses)->format('d-M-Y');
+
+        $user = auth()->user()->nama;
+        $kp = auth()->user()->kode_paramedis;
+        $kj = $request->kj;
+        $norm = $request->norm;
+
+        try {
+            $cekcpp = DB::connection('mysql4')->select(
+                'SELECT status, link_tte, no_berkas
+            FROM catatan_transfer_pasien
+            WHERE rm = ?
+            AND kode_kunjungan = ?
+            AND status = 3
+            AND link_tte IS NOT NULL
+            AND link_tte != ""
+            AND no_berkas IS NOT NULL
+            AND no_berkas != ""',
+                [$norm, $kj]
+            );
+            // dd($cekcpp);
+            $tte = $cekcpp[0]->link_tte;
+            $iddokumen = $cekcpp[0]->no_berkas;
+
+            DB::connection('mysql4')->update(
+                'UPDATE catatan_transfer_pasien
+                 SET no_berkas = ?, link_tte = ?
+                 WHERE rm = ?
+                 AND kode_kunjungan = ?
+                 AND status = 1',
+                [$iddokumen, $tte, $norm, $kj]
+            );
+        } catch (\Throwable $e) {
+            dd($e->getMessage());
+        }
+        $back = [
+            'kode' => 200,
+            'message' => 'Singkronisasi Berhasil'
+        ];
+        echo json_encode($back);
+        die;
+    }
     public function singkronisasitteperawat(Request $request)
     {
         $now = Carbon::now()->format('Y-m-d H:i:s');
@@ -5490,6 +5540,88 @@ class PerawatController extends Controller
     }
 
 
+    public function ttecttntf(Request $request)
+    {
+
+        $now = Carbon::now()->format('Y-m-d H:i:s');
+        // $now = Carbon::parse($assesdok[0]->tgl_asses)->format('d-M-Y');
+        $kj = $request->kj;
+        $norm = $request->norm;
+
+        $user = auth()->user()->nama;
+        $kp = auth()->user()->kode_paramedis;
+
+        $iddokumen = 'cttntf-' . $kj . $norm;
+        // dd($iddokumen);
+
+        $url = 'https://siramah.rsudwaled.com/api/simpanfilette';
+
+        $data = [
+            'id_dokumen'  => $iddokumen,
+            'nama_user' => $user,
+            'tanggal_verifikasi' => $now,
+            'jabatan' => 'PERAWAT',
+
+        ];
+
+        $response = Http::post($url, $data);
+        // dd(json_decode($response->body()));
+        $res = json_decode($response->body());
+        if ($res->metadata->code == 200) {
+            $link = $res->response->link;
+            // dd($link);
+            $update = DB::connection('mysql4')->select('UPDATE catatan_transfer_pasien
+        SET no_berkas = ? , link_tte = ? WHERE rm = ? AND kode_kunjungan = ? AND status = 1', [$iddokumen, $link, $norm, $kj]);
+            return response()->json([
+                'status' => $response->status(),
+                'success' => $response->successful(),
+                'response' => $response->json(),
+            ], $response->successful() ? 200 : 502);
+        } else {
+
+            return response()->json([
+                'status' => $response->status(),
+                'success' => $response->successful(),
+                'response' => $response->json(),
+            ], $response->successful() ? 200 : 502);
+        }
+
+        // $kj = $request->kj;
+        // $norm = $request->norm;
+
+
+        // $now = Carbon::now();
+        // $user = auth()->user()->id_simrs;
+        // $kp = auth()->user()->kode_paramedis;
+        // try {
+        //     $update = DB::select('UPDATE erm_cppt_perawat SET status = 2
+        // WHERE no_rm = ? AND kode_kunjungan = ? AND STATUS = 1 ', [$norm, $kj]);
+        // } catch (\Exception $e) {
+        //     $back = [
+        //         'kode' => 200,
+        //         'message' => $e->getMessage()
+        //     ];
+        //     echo json_encode($back);
+        //     die;
+        // }
+        // try {
+        //     $delete = DB::select('DELETE FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ? AND STATUS = "3" ', [$norm, $kj]);
+        // } catch (\Exception $e) {
+        //     $back = [
+        //         'kode' => 200,
+        //         'message' => $e->getMessage()
+        //     ];
+        //     echo json_encode($back);
+        //     die;
+        // }
+
+        $back = [
+            'kode' => 200,
+            'message' => 'Berhasil'
+        ];
+        echo json_encode($back);
+        die;
+    }
     public function ttettv(Request $request)
     {
 

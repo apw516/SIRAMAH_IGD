@@ -361,9 +361,16 @@ Route::group(['middleware' => ['hak_akses:4', 'auth']], function () {
 
     
     Route::post('ttettv', [PerawatController::class, 'ttettv'])->name('ttettv');
+    Route::post('ttecttntf', [PerawatController::class, 'ttecttntf'])->name('ttecttntf');
+
+    
 
 
     Route::post('singkronisasitteperawat', [PerawatController::class, 'singkronisasitteperawat'])->name('singkronisasitteperawat');
+    Route::post('singkronisasittetf', [PerawatController::class, 'singkronisasittetf'])->name('singkronisasittetf');
+
+    
+
     Route::post('singkronisasittekebidanan', [PerawatController::class, 'singkronisasittekebidanan'])->name('singkronisasittekebidanan');
     Route::post('singkronisasittekebidananbayi', [PerawatController::class, 'singkronisasittekebidananbayi'])->name('singkronisasittekebidananbayi');
 
