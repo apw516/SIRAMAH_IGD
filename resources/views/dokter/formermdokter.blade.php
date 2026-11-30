@@ -1626,6 +1626,122 @@
                                         <div class="pemeriksaanfisik">
 
                                         </div>
+                                        
+                                <!-- disini dulu  -->
+
+                                <table class="table">
+                                    <tbody>
+                                         <tr>
+                                            <td class="text-bold font-italic">PEMERIKSAAN FISIK SISTEMIK& STATUS LOKALIS</td>
+                                            
+                                        </tr>
+                                        <tr>
+                                           <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder="">Kepala & Leher :  &#13;&#10; Catatan : </textarea>
+
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder="">Toraks (Jantung & Paru) :  &#13;&#10; Catatan : </textarea>
+
+                                                </div>
+                                            </td>
+                                             <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder="">Abdomen & Ekster,otas :  &#13;&#10; Catatan : </textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-bold font-italic">Status Lokalis / Catatan Trauma / Lokasi Luka :</td>
+                                          <td></td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Mata :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Leher :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Bahu :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Dada :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Perut :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Punggung :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Lengan & Tangan :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Tungkai & kaki :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Lokalis Lainya :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
 
                                     </div>
                                 </div>
@@ -7119,6 +7235,7 @@
                                         </tbody>
                                     </table>
                                 </div>
+
 
                             </div>
                         </div>
@@ -12904,6 +13021,122 @@
                                         </tbody>
                                     </table>
                                 </div>
+                                
+                                <!-- disini dulu  -->
+
+                                <table class="table">
+                                    <tbody>
+                                         <tr>
+                                            <td class="text-bold font-italic">PEMERIKSAAN FISIK SISTEMIK& STATUS LOKALIS</td>
+                                            
+                                        </tr>
+                                        <tr>
+                                           <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder="">Kepala & Leher :  &#13;&#10; Catatan : </textarea>
+
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder="">Toraks (Jantung & Paru) :  &#13;&#10; Catatan : </textarea>
+
+                                                </div>
+                                            </td>
+                                             <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder="">Abdomen & Ekster,otas :  &#13;&#10; Catatan : </textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-bold font-italic">Status Lokalis / Catatan Trauma / Lokasi Luka :</td>
+                                          <td></td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Mata :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Leher :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Bahu :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Dada :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Perut :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Punggung :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Lengan & Tangan :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Tungkai & kaki :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                         <tr>
+                                            <td class="text-bold font-italic">Lokalis Lainya :</td>
+                                            <td>
+                                                <div class="input-group">
+                                                    <textarea class="form-control" id="" name="" placeholder=""></textarea>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
 
                             </div>
                         </div>
@@ -16009,7 +16242,7 @@
         var indikasiklinisrad = $('#indikasiklinisrad').val()
         var informasi_tambahan_radiologi = $('#informasi_tambahan_radiologi').val()
         var informasi_tambahan_lab = $('#informasi_tambahan_lab').val()
-        
+
         // var sumberdata = $("#sumberdata:checked").val();
         Swal.fire({
             title: "Yakin Edit Assesmen?",

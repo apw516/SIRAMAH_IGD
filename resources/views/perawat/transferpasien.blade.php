@@ -15,22 +15,7 @@
                 <div class="col-md-12">
                     <table class="table">
                         <tbody>
-                            <tr>
-                                <td class="text-bold font-italic">Tanggal Penyerahan Transfer</td>
-                                <td>
-                                    <input class="form-control" type="datetime-local" value="{{$tf[0]->tgl_pengkajian_transfer}}" name="tgl_input_transfer" id="tgl_input_transfer">
-                                    <input hidden type="text" class="form-control" placeholder="Tekanan darah pasien ..." aria-label="Recipient's username" id="norm" name="norm" aria-describedby="basic-addon2" value="{{$norm}}">
-                                    <input hidden type="text" class="form-control" placeholder="Tekanan darah pasien ..." aria-label="Recipient's username" id="kj" name="kj" aria-describedby="basic-addon2" value="{{$kj}}">
-
-
-                                </td>
-                                <!-- <td class="text-bold font-italic">Tanggal Selesai Transfer</td>
-                                <td>
-                                    <input class="form-control" type="datetime-local" value="{{$tf[0]->tgl_selesai_transfer}}" name="tgl_selesai_transfer" id="tgl_selesai_transfer">
-
-
-                                </td> -->
-                            </tr>
+                          
                             <tr>
                                 <td class="text-bold font-italic">Keputusan Ke Ruang</td>
 
@@ -58,6 +43,22 @@
 
 
                                 </td>
+                            </tr>
+                              <tr>
+                                <td class="text-bold font-italic">Tanggal Penyerahan Transfer</td>
+                                <td>
+                                    <input class="form-control" type="datetime-local" value="{{$tf[0]->tgl_pengkajian_transfer}}" name="tgl_input_transfer" id="tgl_input_transfer">
+                                    <input hidden type="text" class="form-control" placeholder="Tekanan darah pasien ..." aria-label="Recipient's username" id="norm" name="norm" aria-describedby="basic-addon2" value="{{$norm}}">
+                                    <input hidden type="text" class="form-control" placeholder="Tekanan darah pasien ..." aria-label="Recipient's username" id="kj" name="kj" aria-describedby="basic-addon2" value="{{$kj}}">
+
+
+                                </td>
+                                <!-- <td class="text-bold font-italic">Tanggal Selesai Transfer</td>
+                                <td>
+                                    <input class="form-control" type="datetime-local" value="{{$tf[0]->tgl_selesai_transfer}}" name="tgl_selesai_transfer" id="tgl_selesai_transfer">
+
+
+                                </td> -->
                             </tr>
                             <tr>
                                 <td class="text-bold font-italic">Dokter yang merawat</td>
@@ -989,22 +990,7 @@
                 <div class="col-md-12">
                     <table class="table">
                         <tbody>
-                            <tr>
-                                <td class="text-bold font-italic">Tanggal Penyerahan Transfer</td>
-                                <td>
-                                    <input class="form-control" type="datetime-local" value="" name="tgl_input_transfer" id="tgl_input_transfer">
-                                    <input hidden type="text" class="form-control" placeholder="Tekanan darah pasien ..." aria-label="Recipient's username" id="norm" name="norm" aria-describedby="basic-addon2" value="{{$norm}}">
-                                    <input hidden type="text" class="form-control" placeholder="Tekanan darah pasien ..." aria-label="Recipient's username" id="kj" name="kj" aria-describedby="basic-addon2" value="{{$kj}}">
-
-
-                                </td>
-                                <!-- <td class="text-bold font-italic">Tanggal Selesai Transfer</td>
-                                <td>
-                                    <input class="form-control" type="datetime-local" value="" name="tgl_selesai_transfer" id="tgl_selesai_transfer">
-
-
-                                </td> -->
-                            </tr>
+                            
                             <tr>
                                 <td class="text-bold font-italic">Keputusan Ke Ruang</td>
 
@@ -1031,6 +1017,22 @@
 
 
                                 </td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold font-italic">Tanggal Penyerahan Transfer</td>
+                                <td>
+                                    <input class="form-control" type="datetime-local" value="" name="tgl_input_transfer" id="tgl_input_transfer">
+                                    <input hidden type="text" class="form-control" placeholder="Tekanan darah pasien ..." aria-label="Recipient's username" id="norm" name="norm" aria-describedby="basic-addon2" value="{{$norm}}">
+                                    <input hidden type="text" class="form-control" placeholder="Tekanan darah pasien ..." aria-label="Recipient's username" id="kj" name="kj" aria-describedby="basic-addon2" value="{{$kj}}">
+
+
+                                </td>
+                                <!-- <td class="text-bold font-italic">Tanggal Selesai Transfer</td>
+                                <td>
+                                    <input class="form-control" type="datetime-local" value="" name="tgl_selesai_transfer" id="tgl_selesai_transfer">
+
+
+                                </td> -->
                             </tr>
                             <tr>
                                 <td class="text-bold font-italic">Dokter yang merawat</td>
