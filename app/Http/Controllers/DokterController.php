@@ -9175,7 +9175,7 @@ class DokterController extends Controller
                 $pdf::SetX(8);
                 $pdf::Cell(66, 5, 'Yang membuat,', 0, 0, "C");
                 $pdf::Cell(66, 5, 'Tanggal............. ' . 'Jam...........', 0, 0, "C");
-                $pdf::Cell(66, 5, 'Tanggal ' . $tglpindah . ' Jam ' . $jampindah, 0, 0, "C");
+                $pdf::Cell(66, 5, 'Tanggal ' . $tglkaji . ' Jam ' . $jamkaji, 0, 0, "C");
                 $pdf::ln();
                 $pdf::SetFont('Times', '', 10);
                 $pdf::SetX(8);
@@ -9305,7 +9305,7 @@ class DokterController extends Controller
                 $pdf::SetX(8);
                 $pdf::Cell(66, 3.5, 'Yang membuat,', 0, 0, "C");
                 $pdf::Cell(66, 3.5, 'Tanggal............. ' . 'Jam...........', 0, 0, "C");
-                $pdf::Cell(66, 3.5, 'Tanggal ' . $tglpindah . ' Jam ' . $jampindah, 0, 0, "C");
+                $pdf::Cell(66, 3.5, 'Tanggal ' . $tglkaji . ' Jam ' . $jamkaji, 0, 0, "C");
                 $pdf::ln();
                 $pdf::SetFont('Times', '', 10);
                 $pdf::SetX(8);
