@@ -1214,9 +1214,9 @@ class DokterController extends Controller
             AND b.kelas_tarif = 1');
         $diagnosa = DB::select('SELECT * FROM mt_jenis_diagnosa_medis');
         $alasanplg  = DB::select('SELECT * FROM mt_alasan_pulang');
-        $ttb = DB::select('SELECT subyek, tekanan_darah, frekuensi_nafas, keadaan_umum, kesadaran, frekuensi_nadi, suhu, berat_badan, GCS, SPO2, umur FROM erm_cppt_kebidanan WHERE kode_kunjungan = ? and status = 1', [$kj]);
+        $ttb = DB::select('SELECT subyek, tekanan_darah, frekuensi_nafas, keadaan_umum, kesadaran, frekuensi_nadi, suhu, berat_badan, GCS, SPO2, tinggi_badan FROM erm_cppt_kebidanan WHERE kode_kunjungan = ? and status = 1', [$kj]);
     
-        $assesdok = DB::select('SELECT * FROM erm_cppt_dokter_kebidanan WHERE  kode_kunjungan = ? AND status IN (1,2)', [$kj]);
+        $assesdok = DB::select('SELECT * FROM erm_cppt_dokter_kebidanan WHERE  kode_kunjungan = ? AND status = 1', [$kj]);
         $dpjp = DB::select('SELECT 
         a.kode_paramedis,
         a.nama_paramedis
@@ -11374,8 +11374,13 @@ foreach ($kriteriaTransfer as $nilai => $label) {
         $tglklr = Carbon::parse($kunjungan[0]->tgl_keluar)->format('d-M-Y');
         $jamklr = Carbon::parse($kunjungan[0]->tgl_keluar)->format('H:i:s');
         // dd($tglmasuk, $tglklr, $kunjungan[0]);
-        $triase = DB::select('SELECT * FROM ts_triase
-           WHERE no_rm = ? AND kode_kunjungan = ? AND STATUS IN (1,2) ', [$norm, $kj]);
+        $triase = DB::select('SELECT upaya2 FROM ts_triase
+           WHERE no_rm = ? AND kode_kunjungan = ? AND STATUS = 1  ', [$norm, $kj]);
+           if($triase  == NULL){
+            $upaya = 'NULL';
+           }else{
+           $upaya = $triase[0]->upaya2;
+           }
 
         $rencanaplg = DB::select('SELECT * FROM rencana_plg WHERE kode_kunjungan = ? AND status = 1
         ', [$kj]);
@@ -11829,14 +11834,14 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(108, $y + 3);
 
                 checkbox($pdf, False);
             } else {
                 $pdf::SetXY(108, $y + 3);
 
-                checkbox($pdf, True);
+                checkbox($pdf, false);
             }
             $pdf::ln();
 
@@ -11884,7 +11889,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 1.5);
             $pdf::Cell(89, 10, '     Hindari mengangkat berat', 1, 0, "L");
             $pdf::SetXY(97, $y + 1.5);
-            $pdf::MultiCell(109, 5, '     Batasi pekerjaan rumah tangga dan kegiatan sosial melakukan aktifitas secara bertahap sampai kesehatan pulih kembali', 1, 0, "L");
+            $pdf::MultiCell(109, 5, '     Batasi pekerjaan rumah tangga dan kegiatan sosial melakukan aktifitas secara bertahap sampai kesehatan pulih kembali', 1, 0);
 
             if ($rencanaplg[0]->pendidikan_kesehatan3 == NULL) {
                 $pdf::SetXY(9, $y + 2.5);
@@ -11916,7 +11921,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 7);
             $pdf::Cell(89, 10, '     Jangan mengendarai kendaraan sendiri atau menyupir', 1, 0, "L");
             $pdf::SetXY(97, $y + 7);
-            $pdf::MultiCell(109, 5, '     Jika muncul keluhan nyeri / rasa sakit tidak berkurang dengan obat anda atau menjadi lebih buruk, segera datang ke RS.', 1, 0, "L");
+            $pdf::MultiCell(109, 5, '     Jika muncul keluhan nyeri / rasa sakit tidak berkurang dengan obat anda atau menjadi lebih buruk, segera datang ke RS.', 1, 0);
 
             if ($rencanaplg[0]->pendidikan_kesehatan5 == NULL) {
                 $pdf::SetXY(9, $y + 8.5);
@@ -11947,7 +11952,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 6.5);
             $pdf::Cell(89, 5, '     Cek Laboratorium sebelum kontrol', 1, 0, "L");
             $pdf::SetXY(97, $y + 6.5);
-            $pdf::MultiCell(109, 5, '     perlu perawatan lanjutan ke puskesmas / Rumah Sakit', 1, 0, "L");
+            $pdf::MultiCell(109, 5, '     perlu perawatan lanjutan ke puskesmas / Rumah Sakit', 1, 0);
 
             if ($rencanaplg[0]->pendidikan_kesehatan7 == NULL) {
                 $pdf::SetXY(9, $y + 8);
@@ -11979,7 +11984,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 1.5);
             $pdf::Cell(89, 5, '     ', 1, 0, "L");
             $pdf::SetXY(97, $y + 1.5);
-            $pdf::MultiCell(109, 5, '     ', 1, 0, "L");
+            $pdf::MultiCell(109, 5, '     ', 1, 0);
 
             if ($rencanaplg[0]->pendidikan_kesehatan == NULL) {
                 $pdf::SetXY(9, $y + 2.5);
@@ -12011,7 +12016,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 1.75);
             $pdf::Cell(89, 5, 'Diberikan Kepada pasien / Keluarga', 1, 0, "L");
             $pdf::SetXY(97, $y + 1.75);
-            $pdf::MultiCell(109, 5, 'Jadwal Kontrol Berikutnya', 1, 0, "L");
+            $pdf::MultiCell(109, 5, 'Jadwal Kontrol Berikutnya', 1, 0);
 
             $y = $pdf::GetY();
             $pdf::SetFont('Times', '', 10);
@@ -12019,7 +12024,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y);
             $pdf::Cell(89, 5, '     Obat-obatan', 1, 0, "L");
             $pdf::SetXY(97, $y);
-            $pdf::MultiCell(109, 5, 'Poli Klinik : ' . $rencanaplg[0]->poli_tuju, 1, 0, "L");
+            $pdf::MultiCell(109, 5, 'Poli Klinik : ' . $rencanaplg[0]->poli_tuju, 1, 0);
             if ($rencanaplg[0]->diberikan1 == NULL) {
                 $pdf::SetXY(9, $y + 1.5);
 
@@ -12036,7 +12041,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 1.5);
             $pdf::Cell(89, 5, '     Peralatan / barang pribadi', 1, 0, "L");
             $pdf::SetXY(97, $y + 1.5);
-            $pdf::MultiCell(109, 5, 'Tanggal : ' . $rencanaplg[0]->tgl_kontrol, 1, 0, "L");
+            $pdf::MultiCell(109, 5, 'Tanggal : ' . $rencanaplg[0]->tgl_kontrol, 1, 0);
             if ($rencanaplg[0]->diberikan2 == NULL) {
                 $pdf::SetXY(9, $y + 2.5);
 
@@ -12151,7 +12156,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(134.5, $y);
             $pdf::Cell(71.5, 5, 'DPJP : ', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 1);
 
                 checkbox($pdf, False);
@@ -12171,7 +12176,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(134.5, $y + 2);
             $pdf::Cell(71.5, 15, '', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 3);
 
                 checkbox($pdf, False);
@@ -12188,7 +12193,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 2);
             $pdf::Cell(55, 5, '     Orang Terdekat', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 3);
 
                 checkbox($pdf, False);
@@ -12205,7 +12210,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 2);
             $pdf::Cell(55, 5, '     Lain - lain, Sebutkan', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 3);
 
                 checkbox($pdf, False);
@@ -12232,7 +12237,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetFont('Times', '', 10);
 
             $pdf::Cell(33, 5, '   Ya     ' . '  Tidak', 1);
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(75, $y + 1);
 
                 checkbox($pdf, False);
@@ -12243,7 +12248,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(85, $y + 1);
 
                 checkbox($pdf, False);
@@ -12266,7 +12271,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetFont('Times', '', 10);
 
             $pdf::Cell(33, 5, '   Ya     ' . '  Tidak', 1);
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(75, $y + 1);
 
                 checkbox($pdf, False);
@@ -12277,7 +12282,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(85, $y + 1);
 
                 checkbox($pdf, False);
@@ -12299,7 +12304,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetFont('Times', '', 10);
 
             $pdf::Cell(33, 10, '   Ya     ' . '  Tidak', 1);
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(75, $y + 3);
 
                 checkbox($pdf, False);
@@ -12310,7 +12315,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(85, $y + 3);
 
                 checkbox($pdf, False);
@@ -12335,7 +12340,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetFont('Times', '', 10);
 
             $pdf::Cell(33, 10, '   Ya     ' . '  Tidak', 1);
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(75, $y + 3);
 
                 checkbox($pdf, False);
@@ -12346,7 +12351,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(85, $y + 3);
 
                 checkbox($pdf, False);
@@ -12450,7 +12455,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(107, $y);
             $pdf::Cell(99, 5, '     Kursi Roda', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 1.5);
 
                 checkbox($pdf, False);
@@ -12461,7 +12466,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(108, $y + 1.5);
 
                 checkbox($pdf, False);
@@ -12482,7 +12487,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(107, $y + 1.5);
             $pdf::Cell(99, 5, '     Tongkat', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 2.5);
 
                 checkbox($pdf, False);
@@ -12493,7 +12498,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(108, $y + 2.5);
 
                 checkbox($pdf, False);
@@ -12513,7 +12518,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(107, $y + 2);
             $pdf::Cell(99, 5, '     ', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 3);
 
                 checkbox($pdf, False);
@@ -12524,7 +12529,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(108, $y + 3);
 
                 checkbox($pdf, False);
@@ -12544,7 +12549,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(107, $y + 2);
             $pdf::Cell(99, 5, '     ', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 3);
 
                 checkbox($pdf, False);
@@ -12555,7 +12560,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(108, $y + 3);
 
                 checkbox($pdf, False);
@@ -12581,7 +12586,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(97, $y);
             $pdf::Cell(109, 5, '     Jangan menaiki tangga lebih darri dua atau tiga kali sehari', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 1.5);
 
                 checkbox($pdf, False);
@@ -12592,7 +12597,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(98, $y + 1.5);
 
                 checkbox($pdf, False);
@@ -12612,7 +12617,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(97, $y + 1.5);
             $pdf::MultiCell(109, 5, '     Batasi pekerjaan rumah tangga dan kegiatan sosial melakukan aktifitas secara bertahap sampai kesehatan pulih kembali', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 2.5);
 
                 checkbox($pdf, False);
@@ -12623,7 +12628,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(98, $y + 2.5);
 
                 checkbox($pdf, False);
@@ -12644,7 +12649,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(97, $y + 7);
             $pdf::MultiCell(109, 5, '     Jika muncul keluhan nyeri / rasa sakit tidak berkurang dengan obat anda atau menjadi lebih buruk, segera datang ke RS.', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 8.5);
 
                 checkbox($pdf, False);
@@ -12655,7 +12660,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(98, $y + 8.5);
 
                 checkbox($pdf, False);
@@ -12676,7 +12681,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(97, $y + 6.5);
             $pdf::MultiCell(109, 5, '     perlu perawatan lanjutan ke puskesmas / Rumah Sakit', 1, 0, "L");
             //cek disini
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 8);
 
                 checkbox($pdf, False);
@@ -12687,7 +12692,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(98, $y + 8);
 
                 checkbox($pdf, False);
@@ -12708,7 +12713,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(97, $y + 1.5);
             $pdf::MultiCell(109, 5, '     ', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 2.5);
 
                 checkbox($pdf, False);
@@ -12719,7 +12724,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             }
 
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(98, $y + 2.5);
 
                 checkbox($pdf, False);
@@ -12749,7 +12754,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::Cell(89, 5, '     Obat-obatan', 1, 0, "L");
             $pdf::SetXY(97, $y);
             $pdf::MultiCell(109, 5, 'Poli Klinik : ', 1, 0, "L");
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 1.5);
 
                 checkbox($pdf, False);
@@ -12767,7 +12772,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::Cell(89, 5, '     Peralatan / barang pribadi', 1, 0, "L");
             $pdf::SetXY(97, $y + 1.5);
             $pdf::MultiCell(109, 5, 'Tanggal : ', 1, 0, "L");
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 2.5);
 
                 checkbox($pdf, False);
@@ -12787,7 +12792,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(97, $y + 1.5);
             $pdf::MultiCell(109, 25.5, 'TTD PPA Perawat ', 1, "C");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 3);
 
                 checkbox($pdf, False);
@@ -12804,7 +12809,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 2);
             $pdf::Cell(89, 5, '               Laboratorium', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(15, $y + 3);
 
                 checkbox($pdf, False);
@@ -12820,7 +12825,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 2);
             $pdf::Cell(89, 5, '               Radiologi', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(15, $y + 3);
 
                 checkbox($pdf, False);
@@ -12836,7 +12841,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 2);
             $pdf::Cell(89, 5, '               EKG', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(15, $y + 3);
 
                 checkbox($pdf, False);
@@ -12852,7 +12857,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 2);
             $pdf::Cell(89, 5, '     Lain - lain', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 3);
 
                 checkbox($pdf, False);
@@ -12881,7 +12886,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(134.5, $y);
             $pdf::Cell(71.5, 5, 'DPJP : ', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 1);
 
                 checkbox($pdf, False);
@@ -12901,7 +12906,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(134.5, $y + 2);
             $pdf::Cell(71.5, 15, '', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 3);
 
                 checkbox($pdf, False);
@@ -12918,7 +12923,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 2);
             $pdf::Cell(55, 5, '     Orang Terdekat', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 3);
 
                 checkbox($pdf, False);
@@ -12935,7 +12940,7 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             $pdf::SetXY(8, $y + 2);
             $pdf::Cell(55, 5, '     Lain - lain, Sebutkan', 1, 0, "L");
 
-            if ($triase[0]->upaya2 == NULL) {
+            if ($upaya == NULL) {
                 $pdf::SetXY(9, $y + 3);
 
                 checkbox($pdf, False);
@@ -12993,6 +12998,14 @@ foreach ($kriteriaTransfer as $nilai => $label) {
             a.urine,
             a.spo2,
             a.pupil,
+            a.his,
+            a.lama,
+            a.djj,
+            a.obatcairan,
+            a.tetesan,
+
+
+
             a.rr,
             a.suhu,
             a.td,
@@ -13044,9 +13057,20 @@ foreach ($kriteriaTransfer as $nilai => $label) {
         $tglklr = Carbon::parse($kunjungan[0]->tgl_keluar)->format('d-M-Y');
         $jamklr = Carbon::parse($kunjungan[0]->tgl_keluar)->format('H:i:s');
          $assesper = DB::select('SELECT tgl_input FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
-
-        $tglassp = Carbon::parse($assesper[0]->tgl_input)->format('d-M-Y');
+         if($assesper == NULL){
+         $assesper = DB::select('SELECT tgl_pengkajian as tgl_input FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
+          $tglassp = Carbon::parse($assesper[0]->tgl_input)->format('d-M-Y');
         $jamassp = Carbon::parse($assesper[0]->tgl_input)->format('H:i:s');
+
+         }else{
+         $assesper = DB::select('SELECT tgl_input FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
+         $tglassp = Carbon::parse($assesper[0]->tgl_input)->format('d-M-Y');
+        $jamassp = Carbon::parse($assesper[0]->tgl_input)->format('H:i:s');
+
+         }
+
+        
+        
 
       $pdf = new FPDF('P', 'mm', array(210, 330));
 
@@ -13131,96 +13155,217 @@ foreach ($kriteriaTransfer as $nilai => $label) {
         //tgl masuk
         $y = $pdf::GetY();
         if ($hasilp != NULL) {
-            $pdf::SetFont('Times', '', 10);
-            $pdf::SetXY(10,  $y - 2);
-            $pdf::Cell(240, 10, 'Tanggal Pemeriksaan : ' . $tglassp . '  Jam Pemeriksaan : ' . $jamassp . ' WIB  ' . '                             Kategori Pasien : ' . $hasilp[0]->kategori_pasien);
+        
             if($unit == '1023'){
             // hasil observasi
+        $pdf::SetFont('Times', '', 10);
+
+              $y = $pdf::GetY();
+
+            $pdf::SetXY(8, $y);
+            $pdf::Cell(198, 5, 'Diagnosa Kerja: (Assessmen) : ' . $hasilp[0]->diagnosa_kerja, 1);
+
+              $pdf::ln();
+            $y = $pdf::GetY();
+
+            //tabel pemantauan
+            $pdf::SetXY(8, $y);
+
+            $pdf::SetFont('Times', 'B', 7);
+            $pdf::cell(15, 5, "Tgl", 1, "", "C");
+            $pdf::cell(10, 5, "Jam", 1, "", "C");
+            $pdf::cell(15, 5, "TD (mmhg)", 1, "", "C");
+            $pdf::cell(16, 5, "Nadi X/menit", 1, "", "C");
+            $pdf::cell(15, 5, "RR X/menit", 1, "", "C");
+            $cel = iconv('UTF-8', 'ISO-8859-1//TRANSLIT', '°C');
+
+            $pdf::cell(15, 5, "Suhu (" . $cel . ")", 1, "", "C");
+            $pdf::cell(5, 5, "10", 1, "", "C");
+            $pdf::cell(9, 5, "LAMA", 1, "", "C");
+
+            $pdf::cell(5, 5, "DJJ", 1, "", "C");
+            $pdf::cell(19, 5, "Obat/Cairan", 1, "", "C");
+            $pdf::cell(10, 5, "Tetesan", 1, "", "C");
+            $pdf::cell(33, 5, "Keterangan", 1, "", "C");
+
+            $pdf::cell(31, 5, "Nama & Paraf", 1, "", "C");
+            $pdf::Ln();
+
+            //hasil observasi
+            foreach ($hasilp as $k) {
+
+                $pdf::SetX(8);
+
+                $ket = trim($k->keterangan);
+
+                $lineHeight = 5;
+                $maxChar = 20; // sesuaikan dengan lebar kolom
+
+                // hitung jumlah baris TANPA multicell dummy
+                $lines = ceil(strlen($ket) / $maxChar);
+
+                // minimal 1 baris
+                if ($lines < 1) {
+                    $lines = 1;
+                }
+
+                // tinggi row
+                $rowHeight = $lines * $lineHeight;
+
+                // posisi awal
+                $startX = $pdf::GetX();
+                $startY = $pdf::GetY();
+
+                /*
+    |--------------------------------------------------------------------------
+    | CELL BIASA
+    |--------------------------------------------------------------------------
+    */
+$pdf::SetFont('Times', '', 7);
+
+                $pdf::Rect($startX, $startY, 15, 15);
+
+                $pdf::MultiCell(15, 5, $k->tgl_obs, 0, 0);
 $pdf::SetFont('Times', '', 8);
 
-foreach ($hasilp as $k) {
+                $pdf::Rect($startX + 15, $startY, 10, 15);
+                $pdf::SetXY($startX + 15, $startY);
 
-    $ket = trim($k->keterangan ?? '');
 
-    $lineHeight = 5;
+                $pdf::MultiCell(10, 5, $k->jam_obs, 0, 0);
+                $pdf::Rect($startX + 25, $startY, 15, 15);
+                $pdf::SetXY($startX + 25, $startY);
+                $pdf::MultiCell(15, 5, $k->td, 0, 0);
+                 $pdf::Rect($startX + 40, $startY, 16, 15);
+                $pdf::SetXY($startX + 40, $startY);
+                $pdf::MultiCell(15, 5, $k->nadi, 0, 0);
+                $pdf::Rect($startX + 56, $startY, 15, 15);
+                $pdf::SetXY($startX + 56, $startY);
+                $pdf::MultiCell(15, 5, $k->rr, 0, 0);
+                $pdf::Rect($startX + 71, $startY, 15, 15);
+                $pdf::SetXY($startX + 71, $startY);
+                $pdf::MultiCell(15, 5, $k->suhu, 0, 0);
+                $pdf::Rect($startX + 86, $startY, 5, 15);
+                $pdf::SetXY($startX + 86, $startY);
+                $pdf::MultiCell(5, 5, $k->his, 0, 0);
+                  $pdf::Rect($startX + 91, $startY, 9, 15);
+                $pdf::SetXY($startX + 91, $startY);
+                $pdf::MultiCell(9, 5, $k->lama, 0, 0);
+                $pdf::Rect($startX + 100, $startY, 5, 15);
+                $pdf::SetXY($startX + 100, $startY);
+                $pdf::MultiCell(5, 5, $k->djj, 0, 0);
+                $pdf::Rect($startX + 105, $startY, 19, 15);
+                $pdf::SetXY($startX + 105, $startY);
+                $pdf::MultiCell(19, 5, $k->obatcairan, 0, 0);
+                $pdf::Rect($startX + 124, $startY, 10, 15);
+                $pdf::SetXY($startX + 124, $startY);
+                $pdf::MultiCell(10, 5, $k->tetesan, 0, 0);
+                // if (!empty($tteperawat) && file_exists($path)) {
+                //     $pdf::Image($path, $startX + 155, $startY, 15, 15, 'PNG');
+                // }
+                /*
+    |--------------------------------------------------------------------------
+    | KETERANGAN
+    |--------------------------------------------------------------------------
+    */
 
-    // Posisi awal baris
-    $startX = 8;
-    $startY = $pdf::GetY();
+                $xKet = $pdf::GetX();
+                $yKet = $pdf::GetY();
+            $pdf::SetFont('Times', '', 8);
 
-    // Lebar kolom sesuai tabel
-    $wTgl    = 15;
-    $wJam    = 10;
-    $wTD     = 15;
-    $wNadi   = 18;
-    $wRR     = 18;
-    $wSuhu   = 15;
-    $wGcs    = 13;
-    $wPupil  = 10;
-    $wUrine  = 10;
-    $wNyeri  = 25;
-    $wKet    = 28;
-    $wNama   = 21;
+                $pdf::Rect($startX + 134, $startY, 33, 15);
+                $pdf::SetXY($startX + 134, $startY +1);
+                $pdf::MultiCell(33, 2.5, $ket, 0, "L");
 
-    // Hitung jumlah baris teks berdasarkan lebar kolom
-    // TCPDF mendukung getNumLines()
-    $lines = $pdf->getNumLines($ket, $wKet);
+            /*
+|--------------------------------------------------------------------------
+| NAMA & PARAF
+|--------------------------------------------------------------------------
+*/
 
-    if ($lines < 1) {
-        $lines = 1;
-    }
+$pdf::SetXY($xKet + 28, $yKet);
 
-    // Tinggi baris mengikuti teks terpanjang
-    $rowHeight = $lines * $lineHeight;
+// Ambil link TTE
+$tteperawat = trim($k->link_tte ?? '');
 
-    // Pastikan tinggi minimal satu baris
-    $rowHeight = max($rowHeight, $lineHeight);
+if (!empty($tteperawat)) {
 
-    // Kolom biasa
-    $pdf::SetXY($startX, $startY);
-    $pdf::Cell($wTgl, $rowHeight, $k->tgl_obs, 1, 0, 'C');
-    $pdf::Cell($wJam, $rowHeight, $k->jam_obs, 1, 0, 'C');
-    $pdf::Cell($wTD, $rowHeight, $k->td, 1, 0, 'C');
-    $pdf::Cell($wNadi, $rowHeight, $k->nadi, 1, 0, 'C');
-    $pdf::Cell($wRR, $rowHeight, $k->rr, 1, 0, 'C');
-    $pdf::Cell($wSuhu, $rowHeight, $k->suhu, 1, 0, 'C');
-    $pdf::Cell($wGcs, $rowHeight, $k->gcs, 1, 0, 'C');
-    $pdf::Cell($wPupil, $rowHeight, $k->pupil, 1, 0, 'C');
-    $pdf::Cell($wUrine, $rowHeight, $k->urine, 1, 0, 'C');
-    $pdf::Cell($wNyeri, $rowHeight, $k->nyeri, 1, 0, 'C');
-
-    // Kolom keterangan
-    $xKet = $pdf::GetX();
-
-    $pdf::SetXY($xKet, $startY);
-    $pdf::MultiCell(
-        $wKet,
-        $lineHeight,
-        $ket,
-        1,
-        'L',
-        false,
-        0,
-        '',
-        '',
-        true,
-        0,
-        false,
-        true,
-        $rowHeight,
-        'T'
+    // Nama file QR unik setiap ROW
+    $path = public_path(
+        'qrcoderad/qr_' . uniqid() . '.png'
     );
 
-    // Kolom nama & paraf
-    $xNama = $xKet + $wKet;
+    // Generate QR Code
+    QrCode::size(300)
+        ->format('png')
+        ->generate($tteperawat, $path);
 
-    $pdf::SetXY($xNama, $startY);
-    $pdf::Cell($wNama, $rowHeight, '', 1, 0, 'C');
-
-    // Pindah ke baris selanjutnya
-    $pdf::SetXY($startX, $startY + $rowHeight);
+    // Tampilkan QR Code jika berhasil dibuat
+    if (file_exists($path)) {
+        $pdf::Image(
+            $path,
+            $startX + 182,
+            $startY + 1 ,
+            7,
+            7,
+            'PNG'
+        );
+    }
 }
+
+// / Tetap tampilkan kotak Nama & Paraf
+$pdf::SetFont('Times', '', 7);
+
+// Ukuran kertas F4: 210 x 330 mm
+$pageHeight = 330;
+$bottomMargin = 10;
+
+// Posisi kotak
+$boxWidth  = 31;
+$boxHeight = 15;
+$boxX = $startX + 167;
+
+// Pastikan kotak tidak terpotong halaman
+if ($startY + $boxHeight > ($pageHeight - $bottomMargin)) {
+    $pdf::AddPage('P');
+    $startY = 15;
+}
+
+// Gambar kotak
+$pdf::Rect($boxX, $startY, $boxWidth, $boxHeight);
+
+// Tampilkan nama perawat
+$pdf::SetXY($boxX + 1, $startY + 9);
+$pdf::MultiCell(
+    $boxWidth - 2,
+    3,
+    $k->perawat_jaga,
+    0,
+    'L'
+);
+
+// NEXT ROW
+$pdf::SetXY($startX, $startY + 15);
+// // Tetap tampilkan kotak Nama & Paraf
+//     $pdf::SetFont('Times', '', 7);
+
+//       $pdf::Rect($startX + 167, $startY, 31, 17);
+//                 $pdf::SetXY($startX + 167, $startY +9);
+//     $pdf::MultiCell(28,2, $k->perawat_jaga, 0, 0);                /*
+//     |--------------------------------------------------------------------------
+//     | NEXT ROW
+//     |--------------------------------------------------------------------------
+//     */
+
+//                 // $pdf::SetXY($startX, $startY + 17);
+//                 $pdf::ln(4);
+            }
+
+
             }else{
+                    $pdf::SetFont('Times', '', 10);
+            $pdf::SetXY(10,  $y - 2);
+            $pdf::Cell(240, 10, 'Tanggal Pemeriksaan : ' . $tglassp . '  Jam Pemeriksaan : ' . $jamassp . ' WIB  ' . '                             Kategori Pasien : ' . $hasilp[0]->kategori_pasien);
             $pdf::ln();
             $y = $pdf::GetY();
 
@@ -19255,7 +19400,7 @@ $pdf::SetXY($startX, $startY + 15);
         $pdf::Cell(40, 10, ':');
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(133, 15);
-        $pdf::MultiCell(70, 10,$pasien[0]->nama_px );
+        $pdf::MultiCell(70, 10,$pasien[0]->no_rm );
 
 
         $pdf::SetFont('Times', '', 10);
@@ -20067,7 +20212,7 @@ $pdf::SetXY($startX, $startY + 15);
          AND a.kode_kunjungan = ?
          AND a.status_order ="1"', ['3002', $kj]);
 
-        $ttv = DB::select('SELECT tekanan_darah, tinggi_badan, sumber_data, SPO2, frekuensi_nafas, keadaan_umum, kesadaran, frekuensi_nadi, suhu, berat_badan, umur FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ? AND status = 2', [$norm, $kj]);
+        $ttv = DB::select('SELECT tekanan_darah, tinggi_badan, sumber_data, SPO2, frekuensi_nafas, keadaan_umum, kesadaran, frekuensi_nadi, suhu, berat_badan, tinggi_badan FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
         $riwayatrekonobat = DB::select('SELECT * FROM rekonsiliasi_obat
         WHERE kode_kunjungan = ?', [$kj]);
         $tindakanp = DB::select('SELECT * FROM erm_tindakan_keperawatan WHERE no_rm = ? AND kode_kunjungan = ? AND kode_unit = "1023" AND status = 1', [$norm, $kj]);
@@ -20530,7 +20675,7 @@ $pdf::SetXY($startX, $startY + 15);
                 $pdf::Cell(43, 10, 'DPT');
             }
 
-            if ($assesper[0]->imunisasi2 == 'Polio') {
+            if ($assesper[0]->imunisasi2 == 'POLIO') {
                 $pdf::SetXY(76, $y + 2);
 
                 checkbox($pdf, True);
@@ -20547,7 +20692,7 @@ $pdf::SetXY($startX, $startY + 15);
                 $pdf::SetXY(79, $y - 2);
                 $pdf::Cell(43, 10, 'Polio');
             }
-            if ($assesper[0]->imunisasi3 == 'Campak') {
+            if ($assesper[0]->imunisasi3 == 'CAMPAK') {
                 $pdf::SetXY(109, $y + 2);
 
                 checkbox($pdf, True);
@@ -20861,7 +21006,7 @@ $pdf::SetXY($startX, $startY + 15);
                 $pdf::SetXY(46, $y - 3);
                 $pdf::Cell(43, 10, 'Suntik');
             }
-            if ($assesper[0]->kberencana1 == 'pil') {
+            if ($assesper[0]->kberencana1 == 'Pil') {
                 $pdf::SetXY(60, $y + 1);
 
                 checkbox($pdf, True);
@@ -21182,7 +21327,7 @@ $pdf::SetXY($startX, $startY + 15);
                 $pdf::SetXY(13, $y - 5);
                 $pdf::Cell(43, 10, 'Pernah Dirawat');
             }
-            if ($assesper[0]->operasi != NULL) {
+            if ($assesper[0]->operasi2 != NULL) {
                 $pdf::SetXY(43, $y - 1);
 
                 checkbox($pdf, True);
@@ -21199,7 +21344,7 @@ $pdf::SetXY($startX, $startY + 15);
                 $pdf::SetXY(46, $y - 5);
                 $pdf::Cell(43, 10, 'Ya');
             }
-            if ($assesper[0]->operasi != NULL) {
+            if ($assesper[0]->operasi1 != NULL) {
                 $pdf::SetXY(53, $y - 1);
 
                 checkbox($pdf, True);
@@ -24688,7 +24833,7 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
 
             $pdf::SetFont('Times', '', 10);
 
-            $pdf::Cell(98, 5, '  score = ', 1);
+            $pdf::Cell(98, 5, '  score = '.$lanjutan[0]->skala_nyeri, 1);
             $pdf::ln();
 
             $pdf::Cell(98, 5, '');
@@ -24697,13 +24842,14 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
             $text .= "Skor 1-3 Nyeri Ringan\n";
             $text .= "Skor 4-6 Nyeri Sedang\n";
             $text .= "Skor 7-10 Nyeri Berat";
+            $pdf::MultiCell(98, 5, $text, 1);
 
 
-            $pdf::ln();
+            // $pdf::ln();
             $x = $pdf::GetX();
             $y = $pdf::GetY();
             $pdf::SetFont('Times', 'B', 10);
-            $pdf::SetXY(8, $y + 20);
+            $pdf::SetXY(8, $y);
             $pdf::Cell(198, 5, 'DIAGNOSA KEBIDANAN ', 1);
             $pdf::ln();
             $pdf::SetFont('Times', '', 10);
@@ -24926,9 +25072,10 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
         }
 
         //keperawatan
-        $pdf = new FPDF('P', 'mm', 'F4');
+      $pdf = new FPDF('P', 'mm', array(210, 330));
 
-        $pdf::AddPage('P', 'letter');
+        //catatan tf
+        $pdf::AddPage();
         //Awal Header kertas
         $pdf::Rect(8, 10, 198, 260);
 
@@ -27024,7 +27171,9 @@ Aktivitas dikurangi / bertambah ' . $assesper[0]->berkurang_nyeri, 1);
 
             $pdf::Rect(8, 10, 198, 260);
 
-            $pdf::AddPage('P', 'letter');
+            //   $pdf = new FPDF('P', 'mm', array(210, 330));
+
+             $pdf::AddPage();
             //Awal Header kertas
             $pdf::Rect(8, 10, 198, 260);
 

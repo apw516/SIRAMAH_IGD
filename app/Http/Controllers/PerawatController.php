@@ -3289,6 +3289,12 @@ class PerawatController extends Controller
                 'nadi' => $request->nadi,
                 'rr' => $request->rr,
                 'suhu' => $request->suhu,
+                'lama' => $request->lama,
+                'his' => $request->his,
+                'djj' => $request->djj,
+                'obatcairan' => $request->obatcairan,
+                'tetesan' => $request->tetesan,
+
                 'gcs' => $request->gcs,
                 'pupil' => $request->pupil,
                 'spo2' => $request->spo2,

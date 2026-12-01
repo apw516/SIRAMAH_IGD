@@ -188,21 +188,57 @@
         <tr>
             <td class="idttv">{{$l->id}}</td>
             <td>{{$l->tgl_input}}</td>
-            <td>{{$l->diagnosa_kerja}}</td>
+            <td>
+                <input type="text" class="form-control dk" value="{{ $l->diagnosa_kerja }}">
+            </td>
 
-            <td>{{$l->td}}</td>
-            <td>{{$l->nadi}}</td>
-            <td>{{$l->rr}}</td>
-            <td>{{$l->suhu}}</td>
-            <td>{{$l->his}}</td>
-            <td>{{$l->lama}}</td>
-            <td>{{$l->djj}}</td>
-            <td>{{$l->obatcairan}}</td>
-            <td>{{$l->tetesan}}</td>
+            <td>
+                <input type="text" class="form-control ttd" value="{{ $l->td }}">
+            </td>
+            <td>
+                <input type="text" class="form-control nadi" value="{{ $l->nadi }}">
+
+            </td>
+            <td>
+                <input type="text" class="form-control rr" value="{{ $l->rr }}">
+            </td>
+
+            <td>
+                <input type="text" class="form-control suhu" value="{{ $l->suhu }}">
+            </td>
+            <td>
+                <input type="text" class="form-control his" value="{{ $l->his }}">
+
+            </td>
+            <td>
+                <input type="text" class="form-control lama" value="{{ $l->lama }}">
+
+            </td>
+            <td>
+                <input type="text" class="form-control djj" value="{{ $l->djj }}">
+
+            </td>
+            <td>
+                <input type="text" class="form-control obatcairan" value="{{ $l->obatcairan }}">
+
+            </td>
+            <td>
+                <input type="text" class="form-control tetesan" value="{{ $l->tetesan }}">
+
+            </td>
+            <td>
+                <textarea class="form-control keterangan" rows="3">{{ $l->keterangan }}</textarea>
+
+            </td>
+
 
             <td><a class="btn btn-danger btn-sm returttv" href="#">
                     batal
-                </a></td>
+                </a>
+                <a class=" btn btn-warning btn-sm editpemantauan" href="#">
+                    Edit
+                </a>
+            </td>
         </tr>
         @endforeach
 
@@ -410,6 +446,13 @@
         var rr = $row.find(".rr").val();
         var nadi = $row.find(".nadi").val();
         var suhu = $row.find(".suhu").val();
+        var his = $row.find(".his").val();
+        var lama = $row.find(".lama").val();
+        var djj = $row.find(".djj").val();
+        var obatcairan = $row.find(".obatcairan").val();
+        var tetesan = $row.find(".tetesan").val();
+
+
         var gcs = $row.find(".gcs").val();
         var pupil = $row.find(".pupil").val();
         var spo2 = $row.find(".spo2").val();
@@ -454,6 +497,12 @@
                         rr: rr,
                         nadi: nadi,
                         suhu: suhu,
+                        his: his,
+                        djj: djj,
+                        obatcairan: obatcairan,
+                        tetesan: tetesan,
+                        lama: lama,
+
                         gcs: gcs,
                         pupil: pupil,
                         spo2: spo2,

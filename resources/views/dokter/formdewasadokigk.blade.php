@@ -430,7 +430,7 @@
                                                     <td class="text-bold font-italic">Umur</td>
                                                     <td>
                                                         <div class="input-group">
-                                                            <input type="text" class="form-control" placeholder="Umur pasien ..." aria-label="Suhu tubuh pasien" name="usia" id="usia" aria-describedby="basic-addon2" value="{{ $ttb[0]->umur }}">
+                                                            <input type="text" class="form-control" placeholder="Umur pasien ..." aria-label="Suhu tubuh pasien" name="usia" id="usia" aria-describedby="basic-addon2" value="{{ $ttb[0]->tinggi_badan }}">
                                                             <div class="input-group-append">
                                                                 <span class="input-group-text" id="basic-addon2">th</span>
                                                             </div>
