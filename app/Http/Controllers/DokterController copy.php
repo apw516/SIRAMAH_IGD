@@ -7584,9 +7584,9 @@ class DokterController extends Controller
            WHERE no_rm = ? AND kode_kunjungan = ? AND STATUS IN (1,2) ', [$norm, $kj]);
 
         $tf = DB::connection('mysql4')->select('SELECT * FROM catatan_transfer_pasien WHERE kode_kunjungan = ? AND status = 1', [$kj]);
-        // dd($tf);
-        $tglkaji = Carbon::parse($tf[0]->created_at)->format('d-m-Y');
-        $jamkaji = Carbon::parse($tf[0]->created_at)->format('H:i:s');
+        dd($tf);
+        $tglkaji = Carbon::parse($tf[0]->tgl_pengkajian_transfer)->format('d-m-Y');
+        $jamkaji = Carbon::parse($tf[0]->tgl_pengkajian_transfer)->format('H:i:s');
         $tglpindah = Carbon::parse($tf[0]->tgl_pindah)->format('d-m-Y');
         $jampindah = Carbon::parse($tf[0]->tgl_pindah)->format('H:i:s');
         // $tte_dokter = DB::select('SELECT * FROM erm_cppt_dokter WHERE kode_kunjungan = ? AND STATUS = 4', [$kj]);
@@ -26709,9 +26709,12 @@ Aktivitas dikurangi / bertambah ' . $assesper[0]->berkurang_nyeri, 1);
             $pdf::MultiCell(20, 5, $assesper[0]->total_nutrisi_dws);
             $pdf::ln();
         } else {
+            $pdf::ln();
+
             $pdf::SetFont('Times', 'BI', 10);
             $pdf::SetX(8);
-            $pdf::MultiCell(198, 5, '*) Pasien Anak - anak Menggunakan Wong Baker Scale');
+            $pdf::MultiCell(198, 5, '*) Pasien Anak - anak Menggunakan Wong Baker Scale ');
+            $pdf::ln();
             $pdf::SetX(8);
 
             $x = $pdf::GetX();
@@ -36930,9 +36933,11 @@ Aktivitas dikurangi / bertambah ' . $assesper[0]->berkurang_nyeri, 1);
                 $pdf::MultiCell(20, 5, $assesper[0]->total_nutrisi_dws);
                 $pdf::ln();
             } else {
+                $pdf::ln();
+
                 $pdf::SetFont('Times', 'BI', 10);
                 $pdf::SetX(8);
-                $pdf::MultiCell(198, 5, '*) Pasien Anak - anak Menggunakan Wong Baker Scale');
+                $pdf::MultiCell(198, 5, '*) Pasien Anak - anak Menggunakan Wong Baker Scale ');
                 $pdf::SetX(8);
 
                 $x = $pdf::GetX();
@@ -47909,12 +47914,15 @@ Aktivitas dikurangi / bertambah ' . $assesper[0]->berkurang_nyeri, 1);
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(192.5, 142);
             $pdf::MultiCell(20, 5, $assesper[0]->total_nutrisi_dws);
+            $pdf::ln();
         } else {
             $pdf::SetFont('Times', 'BI', 10);
             $pdf::SetXY(8, 130);
             $pdf::Cell(40, 10, '*) Pasien Anak - anak Menggunakan Wong Baker Scale');
-
-            $pdf::Image('public/img/wongbaker.jpg', 12, 140, 100, 40);
+    $x = $pdf::GetX();
+            $y = $pdf::GetY();
+            $pdf::Cell(100, 30, '', 1);
+            $pdf::Image('public/img/wongbaker.jpg', $x, $y, 100, 30);
 
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(130, 130);

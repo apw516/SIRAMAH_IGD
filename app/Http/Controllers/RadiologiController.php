@@ -48,7 +48,7 @@ class RadiologiController extends Controller
     {
 
 
-
+        $clientIp = request()->ip();
 
         $unit = auth()->user()->unit;
         $user = auth()->user()->username;
@@ -148,6 +148,8 @@ class RadiologiController extends Controller
             'title' => 'SIRAMAH | RADIOLOGI',
             'unit' => $unit,
             'menu' => $menu,
+            'clientIp' => $clientIp,
+
 
             'pasienkunjunganrs' => $pasienkunjunganrs,
             'user' => $user
@@ -342,7 +344,7 @@ class RadiologiController extends Controller
                 'dokter_radiologi' => $dorad,
 
                 'tgl_input' => $now,
-               
+
 
             ]);
         } catch (\Exception $e) {
@@ -696,9 +698,9 @@ class RadiologiController extends Controller
 
         $tglbridging = Carbon::parse($request->tanggal_bridging)->format('Ymd');
         $pb = DB::connection('mysql3')->select('SELECT * from order_table a WHERE ACCESSIONNUMBER = ?', [$request->acc]);
-      
+
         $serah = DB::select('SELECT * FROM serah_terima_penunjang   WHERE   acc = ?', [$request->acc]);
-       
+
 
         return view('radiologi.serahterimaradiologi', [
             'title' => 'SIRAMAH | RADIOLOGI',
@@ -975,10 +977,14 @@ class RadiologiController extends Controller
         }
         // $update = DB::select('UPDATE ts_layanan_header_order SET status_order = 2
         // WHERE kode_kunjungan = ? AND no_rm = ?', [$request->kode_kunjungan, $norm]);
-        $iddet = DB::select('SELECT a.id FROM ts_layanan_detail a WHERE a.id_layanan_detail = ?', [$id_detail]);
+        // $iddet = DB::select('SELECT a.id FROM ts_layanan_detail a WHERE a.id_layanan_detail = ?', [$id_detail]);
+        $iddet = DB::table('ts_layanan_detail')
+            ->where('id_layanan_detail', $id_detail)
+            ->pluck('id')
+            ->toArray();
         try {
 
-            foreach ($arrayindex as $arr) {
+            foreach ($arrayindex as $key => $arr) {
                 $accnumber = $this->createAccNumber('ACC');
 
                 $inpacc = [
@@ -1026,7 +1032,7 @@ class RadiologiController extends Controller
                     // 'BODYPART' => NULL,
                     'MODALITY' => $arr['modality'],
                     'PHONENUMBER' => $pasien[0]->no_hp,
-                    // 'id_layanan_detail' => $iddet,
+                   'id_layanan_detail' => $iddet[$key] ?? null,
                     'STATUS' => 'NW'
 
 
@@ -1623,7 +1629,7 @@ class RadiologiController extends Controller
             $pdf::Cell(40, 10, 'Cetakan : ' . $now);
             $pdf::SetFont('Times', 'I', 7);
             $pdf::SetXY(10, 247);
-            $pdf::Cell(40, 10, '* Hasil Expertisi ini Dianggap Sah Jika Terdapat Tanda Tangan Dokter dan Stempel Unit !');
+            $pdf::Cell(40, 10, '* Hasil Expertisi ini Dianggap Sah Jika Terdapat Tanda Tangan  Elektronik Dokter !');
 
             $pdf::Output();
             exit;
@@ -1785,7 +1791,7 @@ class RadiologiController extends Controller
             $pdf::Cell(40, 10, 'Cetakan : ' . $now);
             $pdf::SetFont('Times', 'I', 7);
             $pdf::SetXY(10, 247);
-            $pdf::Cell(40, 10, '* Hasil Expertisi ini Dianggap Sah Jika Terdapat Tanda Tangan Dokter dan Stempel Unit !');
+            $pdf::Cell(40, 10, '* Hasil Expertisi ini Dianggap Sah Jika Terdapat Tanda Tangan  Elektronik Dokter !');
 
             $pdf::Output();
             exit;
@@ -2214,7 +2220,7 @@ class RadiologiController extends Controller
         $pdf::Cell(40, 10, 'Cetakan : ' . $now);
         $pdf::SetFont('Times', 'I', 7);
         $pdf::SetXY(10, 247);
-        $pdf::Cell(40, 10, '* Hasil Expertisi ini Dianggap Sah Jika Terdapat Tanda Tangan Dokter dan Stempel Unit !');
+        $pdf::Cell(40, 10, '* Hasil Expertisi ini Dianggap Sah Jika Terdapat Tanda Tangan  Elektronik Dokter !');
 
         $pdf::Output();
         exit;

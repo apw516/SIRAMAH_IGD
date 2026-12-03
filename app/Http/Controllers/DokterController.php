@@ -7852,8 +7852,8 @@ class DokterController extends Controller
         
         $tf = DB::connection('mysql4')->select('SELECT * FROM catatan_transfer_pasien WHERE kode_kunjungan = ? AND status = 1', [$kj]);
         // dd($tf);
-        $tglkaji = Carbon::parse($tf[0]->created_at)->format('d-m-Y');
-        $jamkaji = Carbon::parse($tf[0]->created_at)->format('H:i:s');
+        $tglkaji = Carbon::parse($tf[0]->tgl_pengkajian_transfer)->format('d-m-Y');
+        $jamkaji = Carbon::parse($tf[0]->tgl_pengkajian_transfer)->format('H:i:s');
         $tglpindah = Carbon::parse($tf[0]->tgl_pindah)->format('d-m-Y');
         $jampindah = Carbon::parse($tf[0]->tgl_pindah)->format('H:i:s');
         // $tte_dokter = DB::select('SELECT * FROM erm_cppt_dokter WHERE kode_kunjungan = ? AND STATUS = 4', [$kj]);
@@ -20300,48 +20300,48 @@ $pdf::SetXY($startX, $startY + 15);
         $pdf::Rect(109, 10, 97, 30);
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(110, 11);
-        $pdf::Cell(40, 10, 'NO. RM');
+        $pdf::Cell(40, 10, 'Nama');
         $pdf::SetXY(131, 11);
         $pdf::Cell(45, 10, ':');
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(133, 11);
-        $pdf::MultiCell(70, 10, $pasien[0]->no_rm);
+        $pdf::MultiCell(70, 10, $pasien[0]->nama_px);
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(110, 16);
-        $pdf::MultiCell(40, 10, 'Nama ');
+        $pdf::MultiCell(40, 10, 'Tgl. Lahir ');
         $pdf::SetXY(131, 16);
         $pdf::Cell(40, 10, ':');
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(133, 16);
-        $pdf::Cell(50, 10, $pasien[0]->nama_px);
+        $pdf::Cell(50, 10,$tgllahir);
 
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(110, 20);
-        $pdf::Cell(40, 10, 'Tgl. Lahir');
+        $pdf::Cell(40, 10, 'NO. RM');
         $pdf::SetXY(131, 20);
         $pdf::Cell(40, 10, ':');
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(133, 20);
-        $pdf::MultiCell(70, 10, $tgllahir);
+        $pdf::MultiCell(70, 10, $pasien[0]->no_rm);
 
 
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(110, 25);
-        $pdf::Cell(40, 10, 'Jenis Kelamin');
+        $pdf::Cell(40, 10, 'NIK');
         $pdf::SetXY(131, 25);
         $pdf::Cell(40, 10, ':');
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(133, 25);
-        $pdf::MultiCell(70, 10, $pasien[0]->jk);
-
-        $pdf::SetFont('Times', '', 10);
-        $pdf::SetXY(110, 30);
-        $pdf::Cell(40, 10, 'NIK');
-        $pdf::SetXY(131, 30);
-        $pdf::Cell(40, 10, ':');
-        $pdf::SetFont('Times', '', 10);
-        $pdf::SetXY(133, 30);
         $pdf::MultiCell(70, 10, $pasien[0]->nik_bpjs);
+
+        // $pdf::SetFont('Times', '', 10);
+        // $pdf::SetXY(110, 30);
+        // $pdf::Cell(40, 10, 'NIK');
+        // $pdf::SetXY(131, 30);
+        // $pdf::Cell(40, 10, ':');
+        // $pdf::SetFont('Times', '', 10);
+        // $pdf::SetXY(133, 30);
+        // $pdf::MultiCell(70, 10, $pasien[0]->nik_bpjs);
         //Skrining Pasien
 
         $pdf::Rect(8, 35, 101, 5);
@@ -24404,47 +24404,47 @@ $pdf::SetXY($startX, $startY + 15);
             $pdf::Rect(109, 10, 97, 30);
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(110, 11);
-            $pdf::Cell(40, 10, 'NO. RM');
+            $pdf::Cell(40, 10, 'Nama');
             $pdf::SetXY(131, 11);
             $pdf::Cell(45, 10, ':');
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(133, 11);
-            $pdf::MultiCell(70, 10, $pasien[0]->no_rm);
+            $pdf::MultiCell(70, 10, $pasien[0]->nama_px);
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(110, 16);
-            $pdf::MultiCell(40, 10, 'Nama ');
+            $pdf::MultiCell(40, 10, 'Tgl. Lahir ');
             $pdf::SetXY(131, 16);
             $pdf::Cell(40, 10, ':');
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(133, 16);
-            $pdf::Cell(50, 10, $pasien[0]->nama_px);
+            $pdf::Cell(50, 10, $tgllahir );
 
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(110, 20);
-            $pdf::Cell(40, 10, 'Tgl. Lahir');
+            $pdf::Cell(40, 10, 'NO. RM');
             $pdf::SetXY(131, 20);
             $pdf::Cell(40, 10, ':');
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(133, 20);
-            $pdf::MultiCell(70, 10, $tgllahir);
+            $pdf::MultiCell(70, 10, $pasien[0]->nama_px);
 
 
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(110, 25);
-            $pdf::Cell(40, 10, 'Jenis Kelamin');
+            $pdf::Cell(40, 10, 'NIK');
             $pdf::SetXY(131, 25);
             $pdf::Cell(40, 10, ':');
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(133, 25);
-            $pdf::MultiCell(70, 10, $pasien[0]->jk);
-            $pdf::SetFont('Times', '', 10);
-        $pdf::SetXY(110, 30);
-        $pdf::Cell(40, 10, 'NIK');
-        $pdf::SetXY(131, 30);
-        $pdf::Cell(40, 10, ':');
-        $pdf::SetFont('Times', '', 10);
-        $pdf::SetXY(133, 30);
-        $pdf::MultiCell(70, 10, $pasien[0]->nik_bpjs);
+            $pdf::MultiCell(70, 10, $pasien[0]->nik_bpjs);
+        //     $pdf::SetFont('Times', '', 10);
+        // $pdf::SetXY(110, 30);
+        // $pdf::Cell(40, 10, 'NIK');
+        // $pdf::SetXY(131, 30);
+        // $pdf::Cell(40, 10, ':');
+        // $pdf::SetFont('Times', '', 10);
+        // $pdf::SetXY(133, 30);
+        // $pdf::MultiCell(70, 10, $pasien[0]->nik_bpjs);
             //Skrining Pasien
 
             $pdf::Rect(8, 35, 101, 5);
@@ -25051,7 +25051,8 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
         $riwayatrekonobat = DB::select('SELECT * FROM rekonsiliasi_obat
         WHERE kode_kunjungan = ?', [$kj]);
         $tindakanp = DB::select('SELECT a.*,
-    DATE_FORMAT(a.tgl_input, "%Y-%m-%d") AS tgl_plan  FROM erm_tindakan_keperawatan a WHERE a.no_rm = ? AND a.kode_kunjungan = ? AND a.status = 1 ORDER BY waktu_tindakan ASC;', [$norm, $kj]);
+    DATE_FORMAT(a.tgl_input, "%Y-%m-%d") AS tgl_plan  FROM erm_tindakan_keperawatan a WHERE a.no_rm = ? AND a.kode_kunjungan = ? AND a.status = 1 ORDER BY    DATE(a.tgl_input) ASC,
+    a.waktu_tindakan ASC;', [$norm, $kj]);
 
         $imageURLi = $assesper[0]->penandaan_gambar;
         $image_contentt = base64_decode(str_replace("data:image/png;base64,", "", $imageURLi)); // remove "data:image/png;base64,"
@@ -26574,7 +26575,13 @@ Aktivitas dikurangi / bertambah ' . $assesper[0]->berkurang_nyeri, 1);
         $pdf::ln();
         $pdf::ln();
         $pdf::ln();
-
+ $pdf::ln();
+        $pdf::ln();
+        $pdf::ln();
+        $pdf::ln();
+        $pdf::ln();
+        $pdf::ln();
+        $pdf::ln();
 
 
 
@@ -27729,9 +27736,12 @@ Aktivitas dikurangi / bertambah ' . $assesper[0]->berkurang_nyeri, 1);
             $pdf::MultiCell(20, 5, $assesper[0]->total_nutrisi_dws);
             $pdf::ln();
         } else {
+
             $pdf::SetFont('Times', 'BI', 10);
             $pdf::SetX(8);
             $pdf::MultiCell(198, 5, '*) Pasien Anak - anak Menggunakan Wong Baker Scale');
+            $pdf::ln();
+
             $pdf::SetX(8);
 
             $x = $pdf::GetX();
