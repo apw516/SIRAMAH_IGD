@@ -1202,6 +1202,7 @@ class DokterController extends Controller
     }
     public function formermdokter(Request $request)
     {
+        // dd('ok');
         $kj = $request->kj;
         $norm = $request->norm;
         $kelas = $request->kelas;
@@ -1213,9 +1214,6 @@ class DokterController extends Controller
 
         $nama = auth()->user()->nama;
         $kgp = auth()->user()->kode_paramedis;
-
-
-
         $now = Carbon::now()->format('Y-m-d H:i:s');
         $time = Carbon::now()->format('H:i:s');
         $kunjungan = DB::select('SELECT a.`tgl_masuk`FROM ts_kunjungan a WHERE a.kode_kunjungan = ?', [$kj]);
@@ -1323,16 +1321,6 @@ class DokterController extends Controller
 
         $triase = DB::select('SELECT * FROM ts_triase
            WHERE no_rm = ? AND kode_kunjungan = ? AND STATUS= 1 ', [$norm, $kj]);
-        //    dd($triase);
-        // if($triase == NULL){
-        //     $
-        // }
-        // $dpjp = DB::select('SELECT 
-        //             a.kode_paramedis,
-        //             a.nama_paramedis
-        //             FROM mt_paramedis a
-        //             WHERE a.spesialis LIKE "%spesialis%"
-        //             AND a.act = 1');
         $dpjp = DB::select('SELECT 
                     a.kode_paramedis,
                     a.nama_paramedis
@@ -3656,8 +3644,6 @@ class DokterController extends Controller
         echo json_encode($back);
         die;
     }
-
-
     public function simpanassesdokbay(Request $request)
     {
         $a = $request->all();
@@ -4299,7 +4285,6 @@ class DokterController extends Controller
         echo json_encode($back);
         die;
     }
-
     public function returordertdp(Request $request)
     {
         $id = $request->idtdp;
@@ -4321,12 +4306,6 @@ class DokterController extends Controller
     {
         $id = $request->idtigap;
         $retin = DB::select('UPDATE erm_tindakan_kedokteran SET status = "3"  WHERE id = ? ', [$id]);
-
-
-
-
-
-
         $back = [
             'kode' => 200,
             'message' => 'Berhasil'
@@ -4338,12 +4317,6 @@ class DokterController extends Controller
     {
         $id = $request->idtigak;
         $retin = DB::select('UPDATE erm_tindakan_kedokteran SET status = "3"  WHERE id = ? ', [$id]);
-
-
-
-
-
-
         $back = [
             'kode' => 200,
             'message' => 'Berhasil'
@@ -4400,12 +4373,9 @@ class DokterController extends Controller
     public function returorderlaboratorium(Request $request)
     {
         $kj = $request->kj;
-
         $header = $request->header;
         $detail = $request->detail;
         $iddetail = $request->iddetail;
-
-
         $update = DB::select('UPDATE  ts_layanan_detail_igd
         SET satus_order = ?, keterangan = ?
         
@@ -4443,7 +4413,6 @@ class DokterController extends Controller
         echo json_encode($back);
         die;
     }
-
     public function sinkrontte(Request $request)
     {
         $now = Carbon::now()->format('Y-m-d H:i:s');
@@ -4641,8 +4610,6 @@ class DokterController extends Controller
     }
     public function validasiasssesdokbid(Request $request)
     {
-
-
         $now = Carbon::now()->format('Y-m-d H:i:s');
         // $now = Carbon::parse($assesdok[0]->tgl_asses)->format('d-M-Y');
 
@@ -4797,7 +4764,6 @@ class DokterController extends Controller
         echo json_encode($back);
         die;
     }
-
     public function updateassemen(Request $request)
     {
 
@@ -6022,7 +5988,6 @@ class DokterController extends Controller
         echo json_encode($back);
         die;
     }
-
     public function updateassesdokbid(Request $request)
     {
 
@@ -6667,8 +6632,6 @@ class DokterController extends Controller
         $norm = $request->norm;
         $unit = auth()->user()->unit;
         $name = auth()->user()->nama;
-
-
         $dt = Carbon::now()->timezone('Asia/Jakarta');
         $date = $dt->toDateString();
         $time = $dt->toTimeString();
@@ -7354,14 +7317,7 @@ class DokterController extends Controller
         $id = $request->idtdp;
         $tindakan_kedokteran = $request->tindakan_dpjp_update;
         // dd($tindakan_kedokteran);
-
         $edittin = DB::select('UPDATE erm_tindakan_kedokteran SET tindakan_kedokteran = ?  WHERE id = ?', [$tindakan_kedokteran, $id]);
-
-
-
-
-
-
         $back = [
             'kode' => 200,
             'message' => 'Berhasil'
@@ -7373,14 +7329,7 @@ class DokterController extends Controller
     {
         $id = $request->idtigap;
         $tindakan_kedokteran = $request->tindakan_30p_update;
-
         $edittin = DB::select('UPDATE erm_tindakan_kedokteran SET tiga_pertama = ?  WHERE id = ?', [$tindakan_kedokteran, $id]);
-
-
-
-
-
-
         $back = [
             'kode' => 200,
             'message' => 'Berhasil'
@@ -7392,14 +7341,7 @@ class DokterController extends Controller
     {
         $id = $request->idtigak;
         $tindakan_kedokteran = $request->tindakan_30k_update;
-
         $edittin = DB::select('UPDATE erm_tindakan_kedokteran SET tiga_kedua = ?  WHERE id = ?', [$tindakan_kedokteran, $id]);
-
-
-
-
-
-
         $back = [
             'kode' => 200,
             'message' => 'Berhasil'
@@ -7502,10 +7444,7 @@ class DokterController extends Controller
 
         $kodeunit = $request->kodeunit;
         $tanggalvisit = $request->tanggalvisit;
-
         $tanggalvisit1 = $request->tanggalvisit1;
-
-
         // $receive_items = $this->cetakpdf($kode_header, $idhed);
         $back = [
             'kode' => 200,
@@ -7521,21 +7460,13 @@ class DokterController extends Controller
     }
     public function cetakcttntransfer(Request $request)
     {
-
         $kj = $request->kj;
         $norm = $request->norm;
-
-
-
-
         // $receive_items = $this->cetakpdf($kode_header, $idhed);
         $back = [
             'kode' => 200,
             'kj' => $kj,
             'norm' => $norm,
-
-
-
         ];
         echo json_encode($back);
         die;
@@ -8950,7 +8881,6 @@ class DokterController extends Controller
 
         $pdf::Output();
     }
-
     public function cetakcatatantransfercoba($kj, $norm)
     {
         $nowwww = Carbon::now()->format('d M Y');
