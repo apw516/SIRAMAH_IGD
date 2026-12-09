@@ -107,7 +107,7 @@
         </div>
 
         <div>
-            <button type="submit" class="btn btn-primary" onclick="carimonitoringpasien()"> <i class="bi bi-search-heart"></i>
+            <button type="submit" class="btn btn-primary" onclick="carimonitoringpasienigdk()"> <i class="bi bi-search-heart"></i>
             </button>
         </div>
     </div>
@@ -146,27 +146,114 @@
                         </td>
 
 
-                   
-                        <td class="status1" style="text-align: center;">
-                              @if ($a->nama_perawat == null && $a->nama_perawat1 == null)
+                     <td class="status1" style="text-align: center;">
+                            @if ($unit == '1002')
+
+                            @if ($a->nama_perawat == null && $a->nama_perawat1 == null && $a->status == null)
                             <button class="badge badge-danger ermpreviewigdk"> belum diisi </button>
-                            @elseif($a->status == 2)
-                            <button class="badge badge-success ermpreviewigdk"> Sudah Validasi </button> | {{ $a->nama_perawat }} {{ $a->nama_perawat1 }}
+                            @elseif ($a->link_tte != NULL )
+                            <button class="badge badge-success ermpreviewigdk"> Sudah validasi </button> | {{ $a->nama_perawat }} {{ $a->nama_perawat1 }}
+                            @else
+                            <button class="badge badge-warning ermpreviewigdk"> belum validasi </button> | {{ $a->nama_perawat }} {{ $a->nama_perawat1 }}
+
+                            @endif
+                            @elseif ($unit == '1023')
+
+                            @if ($a->nama_perawat == null && $a->nama_perawat1 == null)
+                            <button class="badge badge-danger ermpreviewigdk"> belum diisi </button>
+                            @elseif ($a->tte_bidan != NULL )
+                            <button class="badge badge-success ermpreviewigdk"> Sudah validasi </button> | {{ $a->nama_perawat }} {{ $a->nama_perawat1 }}
+                            @elseif ($a->tte_bidan_bayi != NULL )
+                            <button class="badge badge-success ermpreviewigdk"> Sudah validasi </button> | {{ $a->nama_perawat }} {{ $a->nama_perawat1 }}
 
                             @else
-                            <button class="badge badge-warning ermpreviewigdk"> Belum Validasi </button> | {{ $a->nama_perawat }} {{ $a->nama_perawat1 }}
+                            <button class="badge badge-warning ermpreviewigdk"> belum validasi </button> | {{ $a->nama_perawat }} {{ $a->nama_perawat1 }}
+
                             @endif
-                        
+
+                            <!-- data igd kebidanan 1023 -->
+                            @else
+                            @if ($a->nama_perawat == null && $a->nama_perawat1 == null)
+                            <button class="badge badge-danger ermpreviewigdk"> belum diisi </button>
+                            @elseif ($a->status == 2 || $a->status_bayi == 2 )
+                            <button class="badge badge-success ermpreviewigdk"> Sudah validasi </button> | {{ $a->nama_perawat }} {{ $a->nama_perawat1 }}
+                            @else
+                            <button class="badge badge-warning ermpreviewigdk"> belum validasi </button> | {{ $a->nama_perawat }} {{ $a->nama_perawat1 }}
+
+                            @endif
+                            <!-- @if ($a->nama_perawat == null || $a->nama_perawat1 == null )
+                            <button class="badge badge-danger ermpreviewigdk"> belum diisi </button>
+                            @elseif ($a->status == 2 || $a->status_bayi == 2 )
+                            <button class="badge badge-success ermpreviewigdk"> Sudah validasi </button> | {{ $a->nama_perawat }}
+
+                            @elseif ($a->status == 1 || $a->status_bayi == 1 )
+                            <button class="badge badge-warning ermpreviewigdk"> belum validasi </button> | {{ $a->nama_perawat }} {{ $a->nama_perawat1 }}
+
+                            @endif -->
+
+                            @endif
+                            @if ($unit == '1002')
+                            @if ($a->link_tte == null )
+                            <button class="badge badge-danger "> belum TTE </button>
+
+                            @else
+                            <button class="badge badge-info "> TTE </button>
+
+                            @endif
+                            @elseif ($unit == '1023')
+                            @if ($a->tte_bidan == null )
+                            <!-- <button class="badge badge-danger "> belum TTE </button> -->
+
+                            @elseif($a->tte_bidan != null )
+                            <button class="badge badge-info "> TTE </button>
+
+                            @endif
+                            @if ($a->tte_bidan_bayi == null)
+                            <!-- <button class="badge badge-danger "> belum TTE </button> -->
+
+                            @else($a->tte_bidan_bayi != null )
+                            <button class="badge badge-info "> TTE </button>
+
+                            @endif
+                            @else
+
+                            @endif
                         </td>
                         <td class="status2" style="text-align: center;">
 
-                           @if ($a->nama_paramedis == null)
-                            <button class="badge badge-danger ermpreviewigdk"> belum diisi </button>
-                            @elseif($a->status_dokter == 2)
-                            <button class="badge badge-success ermpreviewigdk"> Sudah Validasi </button> | {{ $a->nama_paramedis }}
+                            @if ($a->tgl_asses == null)
+                            <button class="badge badge-danger ermpreviewigdk"> belum lengkap </button> {{ $a->nama_paramedis }}
+                            @elseif($a->tgl_selesai_asses == NULL)
+                            <button class="badge badge-warning ermpreviewigdk"> Belum Validasi </button> | {{ $a->nama_paramedis }}
+
+
+                            @elseif($a->tgl_selesai_asses != NULL)
+                            <button class="badge badge-success ermpreviewigdk"> Sudah Diisi </button> | {{ $a->nama_paramedis }}
+                            @endif
+                            <!-- @if ($a->nama_paramedis == null)
+                            <button class="badge badge-danger "> belum diisi </button>
+                            @elseif ($a->status_dokter == 2)
+                            <button class="badge badge-success"> Sudah validasi </button> | {{ $a->nama_perawat }}
 
                             @else
-                            <button class="badge badge-warning ermpreviewigdk"> Belum Validasi </button> | {{ $a->nama_paramedis }}
+                            <button class="badge badge-warning "> Belum Validasi </button> | {{ $a->nama_paramedis }}
+                            @endif -->
+                            @if ($unit == '1002')
+                            @if ($a->tte_dokter == null )
+                            <button class="badge badge-danger ermpreviewigdk"> belum TTE </button>
+
+                            @else
+                            <button class="badge badge-info ermpreviewigdk "> TTE </button>
+                            @endif
+                            @elseif ($unit == '1023')
+                            @if ($a->tte_dokter == null )
+                            <button class="badge badge-danger ermpreviewigdk"> belum TTE </button>
+
+                            @else
+                            <button class="badge badge-info ermpreviewigdk"> TTE </button>
+                            @endif
+                            @else
+
                             @endif
                         </td>
 
@@ -197,7 +284,7 @@
     });
 
 
-    function carimonitoringpasien() {
+    function carimonitoringpasienigdk() {
         spinner = $('#loader2');
         spinner.show();
         tglkunjungan = $('#tanggal_kunjungan').val()
@@ -209,7 +296,7 @@
                 tglkunjungan
 
             },
-            url: " {{ route('carimonitoringpasien') }}",
+            url: " {{ route('carimonitoringpasienigdk') }}",
             error: function(data) {
                 spinner.hide();
 

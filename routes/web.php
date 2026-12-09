@@ -30,9 +30,14 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', [LoginController::class, 'index']);
+Route::get('/', [LoginController::class, 'index'])->name('login.page');
 Route::post('login', [LoginController::class, 'authenticate'])->middleware('guest')->name('login');
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
+Route::get('/check-session', function () {
+    return response()->json([
+        'status' => true
+    ]);
+})->middleware('auth')->name('check.session');
 Route::get('/home', [LoginController::class, 'logout'])->name('home');
 
 
@@ -57,6 +62,8 @@ Route::group(['middleware' => ['hak_akses:18', 'auth']], function () {
 
     //cari
     Route::post('carimonitoringpasien', [MonitoringController::class, 'carimonitoringpasien'])->name('carimonitoringpasien');
+    Route::post('carimonitoringpasienigdk', [MonitoringController::class, 'carimonitoringpasienigdk'])->name('carimonitoringpasienigdk');
+
 });
 
 

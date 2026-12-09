@@ -779,6 +779,8 @@
                     <div class="card-header"></div>
                     <div class="card-body">
                         <iframe src="//192.168.2.74/smartlab_waled/his/his_report?hisno={{ $c->kode_layanan_header }}" width="1350px" height="650px"></iframe>
+                        <iframe src="//192.168.2.77/smartlab_waled/his/his_report?hisno={{ $c->kode_layanan_header }}" width="1350px" height="650px"></iframe>
+                    
                     </div>
                 </div>
                 @endforeach
@@ -800,13 +802,31 @@
                 <div class="card">
                     <div class="card-header"></div>
                     <div class="card-body">
-                        <iframe src="http://192.168.10.17/ZFP?mode=proxy&lights=on&titlebar=on#View&ris_exam_id={{ $c->acc_number }}&un=radiologi&pw=YnanEegSoQr0lxvKr59DTyTO44qTbzbn9koNCrajqCRwHCVhfQAddGf%2f4PNjqOaV" width="1100px" height="1000px"></iframe>
-                        <iframe src="http://192.168.10.17/ZFP?mode=proxy&lights=on&titlebar=on#View&ris_pat_id={{ $c->no_rm }}&un=radiologi&pw=YnanEegSoQr0lxvKr59DTyTO44qTbzbn9koNCrajqCRwHCVhfQAddGf%2f4PNjqOaV" width="100%" height="600px"></iframe>
-
-                        <iframe src="https://192.168.2.233/expertise/cetak0.php?IDs={{ $c->id_header }}&IDd={{ $c->id_detail }}&tgl_cetak={{ $c->tanggalnya }}" width="1000px" height="600px"></iframe>
+                                           <iframe src="{{$c->URL}}" width="1100px" height="1000px"></iframe>
 
                     </div>
                 </div>
+                  <div class="card card-primary card-outline mb-4">
+                <div class="card-header">
+                    <div class="card-title">Hasil Expertisi pasien {{$c->ACCESSIONNUMBER}}</div>
+                </div>
+                <form>
+                    <div class="card-body">
+                        
+                        <div class="mb-3">
+                            <label for="exampleInputEmail1" class="form-label">Pemeriksaan</label>
+                            <input type="text" value="{{$c->PROCEDURENAME}}" class="form-control" name="Norm" id="Norm" />
+
+                        </div>
+                        <div class="mb-3">
+
+                            <textarea class="form-control" id="secondary" name="secondary" rows="10">Dokter  : {{$c->APPROVER}}  &#13;&#10; &#13;&#10;Hasil :  &#13;&#10;{{$c->REPORT}} </textarea>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                    </div>
+                </form>
+            </div>
                 @endforeach
                 @endif
 
@@ -1157,7 +1177,8 @@
                     </td>
                     <td class="text-bold font-italic">Tanggal Selesai Asesmen</td>
                     <td>
-                        <input class="form-control ml-2 mb-2" type="datetime-local" value="{[$assesdok[0]->tgl_selesai_asses}}" name="tgl_selesai_asses" id="tgl_selesai_asses">
+                        <input class="form-control" type="datetime-local" value="{{$assesdok[0]->tgl_selesai_asses}}" name="tgl_selesai_asses" id="tgl_selesai_asses">
+
                     </td>
                 </tr>
                 <tr>
@@ -1552,7 +1573,7 @@
                                                     <td class="text-bold font-italic">Umur</td>
                                                     <td>
                                                         <div class="input-group">
-                                                            <input type="text" class="form-control" placeholder="Umur pasien ..." aria-label="Suhu tubuh pasien" name="usia" id="usia" aria-describedby="basic-addon2" value="{{ $ttb[0]->umur }}">
+                                                            <input type="text" class="form-control" placeholder="Umur pasien ..." aria-label="Suhu tubuh pasien" name="usia" id="usia" aria-describedby="basic-addon2" value="{{ $ttb[0]->tinggi_badan }}">
                                                             <div class="input-group-append">
                                                                 <span class="input-group-text" id="basic-addon2">th</span>
                                                             </div>
@@ -1961,7 +1982,7 @@
                 <div class="card">
                     <div class="card-header"></div>
                     <div class="card-body">
-                        <iframe src="//192.168.2.74/smartlab_waled/his/his_report?hisno={{ $c->kode_layanan_header }}" width="1350px" height="650px"></iframe>
+                        <iframe src="//192.168.2.77/smartlab_waled/his/his_report?hisno={{ $c->kode_layanan_header }}" width="1350px" height="650px"></iframe>
                     </div>
                 </div>
                 @endforeach
@@ -1980,16 +2001,29 @@
                 <h4>Tidak ada Hasil Radiologi</h4>
                 @else
                 @foreach ($cek as $c)
-                <div class="card">
-                    <div class="card-header"></div>
-                    <div class="card-body">
-                        <iframe src="http://192.168.10.17/ZFP?mode=proxy&lights=on&titlebar=on#View&ris_exam_id={{ $c->acc_number }}&un=radiologi&pw=YnanEegSoQr0lxvKr59DTyTO44qTbzbn9koNCrajqCRwHCVhfQAddGf%2f4PNjqOaV" width="1100px" height="1000px"></iframe>
-                        <iframe src="http://192.168.10.17/ZFP?mode=proxy&lights=on&titlebar=on#View&ris_pat_id={{ $c->no_rm }}&un=radiologi&pw=YnanEegSoQr0lxvKr59DTyTO44qTbzbn9koNCrajqCRwHCVhfQAddGf%2f4PNjqOaV" width="100%" height="600px"></iframe>
-
-                        <iframe src="https://192.168.2.233/expertise/cetak0.php?IDs={{ $c->id_header }}&IDd={{ $c->id_detail }}&tgl_cetak={{ $c->tanggalnya }}" width="1000px" height="600px"></iframe>
-
-                    </div>
+                    <div class="card card-primary card-outline mb-4">
+                <div class="card-header">
+                    <div class="card-title">Hasil Expertisi pasien {{$c->ACCESSIONNUMBER}}   <a href="{{ $c->URL }}" target="_blank" class="badge badge-info">
+                       LIHAT GAMBAR
+                    </a></div>
                 </div>
+                <form>
+                    <div class="card-body">
+
+                        <div class="mb-3">
+                            <label for="exampleInputEmail1" class="form-label">Pemeriksaan</label>
+                            <input type="text" value="{{$c->PROCEDURENAME}}" class="form-control" name="" id="" />
+
+                        </div>
+                        <div class="mb-3">
+
+                            <textarea class="form-control" id="" name="" rows="10">Dokter  : {{$c->APPROVER}}  &#13;&#10; &#13;&#10;Hasil :  &#13;&#10;{{$c->REPORT}} </textarea>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                    </div>
+                </form>
+            </div>
                 @endforeach
                 @endif
 

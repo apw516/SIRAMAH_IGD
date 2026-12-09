@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 
 
-class LoginController extends Controller
+class LoginController extends BaseController
 {
     public function index()
     {
@@ -20,18 +20,33 @@ class LoginController extends Controller
 
     public function authenticate(Request $request)
     {
-
         $credentials = $request->validate([
             'username' => ['required'],
             'password' => ['required'],
         ]);
 
         if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            $hak = auth()->user()->hak_akses;
-            $unit = auth()->user()->unit;
-            if ($hak == 5) {
 
+            // Regenerasi session setelah login
+            $request->session()->regenerate();
+
+            // Ambil user yang berhasil login
+            $user = Auth::user();
+
+            // Simpan session ID terbaru
+            $user->forceFill([
+                'session_id' => $request->session()->getId()
+            ])->save();
+
+            // Catat aktivitas awal
+            $request->session()->put(
+                'last_activity_at',
+                time()
+            );
+
+            $hak = $user->hak_akses;
+
+            if ($hak == 5) {
                 return redirect()->intended('asses');
             } elseif ($hak == 3) {
                 return redirect()->intended('radiologi');
@@ -55,18 +70,36 @@ class LoginController extends Controller
                 return redirect()->intended('gizi');
             } elseif ($hak == 18) {
                 return redirect()->intended('monitoring');
-            }elseif ($hak == 19) {
+            } elseif ($hak == 19) {
                 return redirect()->intended('vk');
             }
+
+            return redirect('/');
         }
+
         return back()->with('loginError', 'Login gagal !');
     }
 
-    public function logout(Request $request)
-    {
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-        return redirect('/');
+   public function logout(Request $request)
+{
+    $user = Auth::user();
+
+    if ($user) {
+
+        // Hapus session ID hanya jika cocok
+        User::where('id', $user->id)
+            ->where('session_id', $request->session()->getId())
+            ->update([
+                'session_id' => null
+            ]);
     }
+
+    Auth::logout();
+
+    $request->session()->invalidate();
+
+    $request->session()->regenerateToken();
+
+    return redirect('/');
+}
 }

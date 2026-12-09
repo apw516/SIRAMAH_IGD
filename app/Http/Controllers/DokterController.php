@@ -944,7 +944,9 @@ class DokterController extends Controller
         $cek1 = DB::select('SELECT a.no_rm, b.kode_layanan_header FROM ts_kunjungan a INNER JOIN ts_layanan_header b
         ON b.kode_kunjungan = a.kode_kunjungan
         WHERE b.kode_unit = ? AND  a.no_rm = ? ', ['3002', $norm]);
-        $cekr = DB::select('select *,date(tgl_baca) as tanggalnya,fc_acc_number_ris(id_detail) as acc_number from ts_hasil_expertisi where no_rm = ?', [$norm]);
+        // $cekr = DB::select('select *,date(tgl_baca) as tanggalnya,fc_acc_number_ris(id_detail) as acc_number from ts_hasil_expertisi where no_rm = ?', [$norm]);
+        $cekr = DB::connection('mysql3')->select('SELECT a.URL, a.ACCESSIONNUMBER, a.PROCEDURENAME,a.APPROVER, a.REPORT  from order_table a WHERE a.PID = ? AND a.STATUS IN ("CM", "AP", "FN") ORDER BY a.ADMITDATE DESC;', [$norm]);
+        // dd($cekr);
         $cekpa = DB::select('SELECT
         kode_header
         , id_header
@@ -1027,7 +1029,10 @@ class DokterController extends Controller
         $cek1 = DB::select('SELECT a.no_rm, b.kode_layanan_header FROM ts_kunjungan a INNER JOIN ts_layanan_header b
         ON b.kode_kunjungan = a.kode_kunjungan
         WHERE b.kode_unit = ? AND  a.no_rm = ? ', ['3002', $norm]);
-        $cekr = DB::select('select *,date(tgl_baca) as tanggalnya,fc_acc_number_ris(id_detail) as acc_number from ts_hasil_expertisi where no_rm = ?', [$norm]);
+        // $cekr = DB::select('select *,date(tgl_baca) as tanggalnya,fc_acc_number_ris(id_detail) as acc_number from ts_hasil_expertisi where no_rm = ?', [$norm]);
+        // $cekr = DB::connection('mysql3')->select('SELECT a.URL from order_table a WHERE a.PID = ? AND a.STATUS IN ("CM", "AP", "FN")', [$norm]);
+        $cekr = DB::connection('mysql3')->select('SELECT a.URL, a.ACCESSIONNUMBER, a.PROCEDURENAME,a.APPROVER, a.REPORT  from order_table a WHERE a.PID = ? AND a.STATUS IN ("CM", "AP", "FN") ORDER BY a.ADMITDATE DESC;', [$norm]);
+        
         $cekpa = DB::select('SELECT
         kode_header
         , id_header
@@ -1154,7 +1159,9 @@ class DokterController extends Controller
         $now = Carbon::now()->format('Y-m-d H:i:s');
 
         $cek1 = DB::select('select * from ts_layanan_header where kode_kunjungan = ? and kode_unit = ?', [$kj, '3002']);
-        $cek = DB::select('select *,date(tgl_baca) as tanggalnya,fc_acc_number_ris(id_detail) as acc_number from ts_hasil_expertisi where kode_kunjungan = ?', [$kj]);
+        // $cek = DB::select('select *,date(tgl_baca) as tanggalnya,fc_acc_number_ris(id_detail) as acc_number from ts_hasil_expertisi where kode_kunjungan = ?', [$kj]);
+        $cek = DB::connection('mysql3')->select('SELECT a.URL, a.ACCESSIONNUMBER, a.PROCEDURENAME,a.APPROVER, a.REPORT  from order_table a WHERE a.PID = ? AND a.STATUS IN ("CM", "AP", "FN") ORDER BY a.ADMITDATE DESC;', [$norm]);
+        
         $cekpa = DB::select('SELECT
         kode_header
         , id_header
@@ -1217,6 +1224,7 @@ class DokterController extends Controller
         $ttb = DB::select('SELECT subyek, tekanan_darah, frekuensi_nafas, keadaan_umum, kesadaran, frekuensi_nadi, suhu, berat_badan, GCS, SPO2, tinggi_badan FROM erm_cppt_kebidanan WHERE kode_kunjungan = ? and status = 1', [$kj]);
     
         $assesdok = DB::select('SELECT * FROM erm_cppt_dokter_kebidanan WHERE  kode_kunjungan = ? AND status = 1', [$kj]);
+        // dd($assesdok);
         $dpjp = DB::select('SELECT 
         a.kode_paramedis,
         a.nama_paramedis
@@ -1438,7 +1446,9 @@ class DokterController extends Controller
         $riwayatrekonobat = DB::select('SELECT * FROM rekonsiliasi_obat
         WHERE kode_kunjungan = ?', [$kj]);
         $cek1 = DB::select('select * from ts_layanan_header where kode_kunjungan = ? and kode_unit = ?', [$kj, '3002']);
-        $cek = DB::select('select *,date(tgl_baca) as tanggalnya,fc_acc_number_ris(id_detail) as acc_number from ts_hasil_expertisi where kode_kunjungan = ?', [$kj]);
+        // $cek = DB::select('select *,date(tgl_baca) as tanggalnya,fc_acc_number_ris(id_detail) as acc_number from ts_hasil_expertisi where kode_kunjungan = ?', [$kj]);
+        $cek = DB::connection('mysql3')->select('SELECT a.URL, a.ACCESSIONNUMBER, a.PROCEDURENAME,a.APPROVER, a.REPORT  from order_table a WHERE a.PID = ? AND a.STATUS IN ("CM", "AP", "FN") ORDER BY a.ADMITDATE DESC;', [$norm]);
+
         $cekpa = DB::select('SELECT
         kode_header
         , id_header
@@ -6044,37 +6054,55 @@ class DokterController extends Controller
 
 
         // rekonobat
-        try {
+        // try {
 
-            $rekobat = json_decode($_POST['rekobat'], true);
-            if ($rekobat == null) {
-            } else {
-                foreach ($rekobat as $nama) {
-                    $index = $nama['name'];
-                    $value = $nama['value'];
-                    $dataSet[$index] = $value;
-                    if ($index == 'kodetail') {
-                        $obatrekon[] = $dataSet;
-                    }
-                }
-                foreach ($obatrekon as $arr) {
-                    $savedetail = $arr['tinjut'];
-                    $kodetail = $arr['kodetail'];
+        //    $rekobat = json_decode($_POST['rekobat'], true);
 
+        //     $obatrekon = [];
+        //     $dataSet = [];
 
-                    $rekonsiliasiobat = DB::select('UPDATE rekonsiliasi_obat SET lanjut = ? WHERE kode_detail_obat = ? ', [$savedetail, $kodetail]);
-                    // dd($rekonsiliasiobat);
-                }
-            }
-        } catch (\Exception $e) {
-            $back = [
-                'kode' => 200,
-                // 'message' => $e->getMessage()
-                'message' => 'error Rekon Obat'
-            ];
-            echo json_encode($back);
-            die;
-        }
+        //     if (!empty($rekobat)) {
+
+        //         foreach ($rekobat as $nama) {
+        //             $index = $nama['name'];
+        //             $value = $nama['value'];
+
+        //             $dataSet[$index] = $value;
+
+        //             if ($index == 'kodetail') {
+        //                 $obatrekon[] = $dataSet;
+        //                 $dataSet = [];
+        //             }
+        //         }
+        //     }
+
+        //     // Tetap berjalan meskipun $obatrekon kosong
+        //     if (!empty($obatrekon)) {
+
+        //         foreach ($obatrekon as $arr) {
+        //             $savedetail = $arr['tinjut'] ?? null;
+        //             $kodetail = $arr['kodetail'] ?? null;
+
+        //             if ($kodetail !== null && $savedetail !== null) {
+        //                 DB::table('rekonsiliasi_obat')
+        //                     ->where('kode_detail_obat', $kodetail)
+        //                     ->update([
+        //                         'lanjut' => $savedetail
+        //                     ]);
+        //             }
+        //         }
+        //     }
+
+        //     // Proses berikutnya tetap dijalankan
+        // } catch (\Exception $e) {
+        //     $back = [
+        //         'kode' => 200,
+        //         'message' => $e->getMessage()
+        //         // 'message' => 'error Rekon Obat'
+        //     ];
+        //     echo json_encode($back);
+        //     die;
+        // }
 
 
 
@@ -20155,7 +20183,7 @@ $pdf::SetXY($startX, $startY + 15);
         FROM mt_pasien  a
         WHERE no_rm = ?', [$norm]);
         // dd($pasien);
-        $dpjp = DB::select('SELECT fc_NAMA_PARAMEDIS1(a.kode_paramedis) AS nama_dpjp,a.kode_paramedis,a.tindakan_kedokteran FROM erm_tindakan_kedokteran a WHERE kode_kunjungan = ?', [$kj]);
+        $dpjp = DB::select('SELECT fc_NAMA_PARAMEDIS1(a.kode_paramedis) AS nama_dpjp,a.kode_paramedis,a.tindakan_kedokteran FROM erm_tindakan_kedokteran a WHERE kode_kunjungan = ? AND status = 1', [$kj]);
         // dd($pasien);
         $tgllahir = Carbon::parse($pasien[0]->tgl_lahir)->format('d-m-Y');
         $kunjungan = DB::select('SELECT
@@ -20177,11 +20205,11 @@ $pdf::SetXY($startX, $startY + 15);
         $jamklr = Carbon::parse($kunjungan[0]->tgl_keluar)->format('H:i:s');
         // dd($tglmasuk, $tglklr, $kunjungan[0]);
         $triase = DB::select('SELECT * FROM ts_triase
-           WHERE no_rm = ? AND kode_kunjungan = ? AND STATUS IN (1,2) ', [$norm, $kj]);
+           WHERE no_rm = ? AND kode_kunjungan = ? AND STATUS = 1 ', [$norm, $kj]);
 
         // $assesper = DB::select('SELECT * FROM erm_cppt_perawat
         //   WHERE no_rm = ? AND kode_kunjungan = ?', [$norm, $kj]);
-        $assesper = DB::select('SELECT * FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ? AND kode_unit = ? AND status IN (1,2)', [$norm, $kj, $unit]);
+        $assesper = DB::select('SELECT * FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ? AND kode_unit = ? AND status = 1', [$norm, $kj, $unit]);
         $lanjutan = DB::select('SELECT * FROM erm_cppt_kebidanan_lanjutan WHERE no_rm = ? AND kode_kunjungan = ? AND kode_unit = ? AND status = 1', [$norm, $kj, $unit]);
         // dd($assesper);
         $tglassp = Carbon::parse($assesper[0]->tgl_input)->format('d-M-Y');
@@ -20272,11 +20300,11 @@ $pdf::SetXY($startX, $startY + 15);
         }
 
         //KEBIDANAN
-        $pdf = new FPDF('P', 'mm', 'F4');
+         $pdf = new FPDF('P', 'mm', array(210, 330));
 
-        $pdf::AddPage('P', 'letter');
+        $pdf::AddPage();
         //Awal Header kertas
-        $pdf::Rect(8, 10, 198, 260);
+        $pdf::Rect(8, 10, 198, 280);
 
         $pdf::Rect(8, 10, 101, 25);
 
@@ -22211,30 +22239,25 @@ $pdf::SetXY($startX, $startY + 15);
                 $pdf::Cell(43, 10, 'ada');
             }
 
-
-            $pdf::ln();
+            $pdf::Ln();
             $y = $pdf::GetY();
-            $pdf::SetXY(8, $y);
+            $pdf::SetX(8);
 
             $pdf::SetFont('Times', 'B', 10);
-            $pdf::Cell(198, 5, 'Riwayat Menstruasi ', 1);
+            $pdf::Cell(198, 6, 'Riwayat Menstruasi', 1, 1, 'L');
 
+            $pdf::SetFont('Times', '', 9);
 
-            $pdf::ln();
             $y = $pdf::GetY();
-            $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(10, $y);
 
-            $pdf::Cell(20, 5, 'Umur Menarrche : ' . $assesper[0]->umurmenarche . ' Th', 0);
-            $pdf::SetXY(50, $y);
+            $pdf::Cell(48, 6, 'Umur Menarche : ' . $assesper[0]->umurmenarche . ' Th', 0, 0, 'L');
 
-            $pdf::Cell(20, 5, 'Lamanya Haid : ' . $assesper[0]->lamanyahaid . ' Hari', 0);
-            $pdf::SetXY(100, $y);
+            $pdf::Cell(48, 6, 'Lamanya Haid : ' . $assesper[0]->lamanyahaid . ' Hari', 0, 0, 'L');
 
-            $pdf::Cell(20, 5, 'Banyaknya : ' . $assesper[0]->pembalut . ' Pembalut / Hr', 0);
-            $pdf::SetXY(150, $y);
+            $pdf::Cell(48, 6, 'Banyaknya : ' . $assesper[0]->pembalut . ' Pembalut/Hr', 0, 0, 'L');
 
-            $pdf::Cell(20, 5, 'Haid Terakhir : ' . $assesper[0]->haidterakhir, 0);
+            $pdf::Cell(54, 6, 'Haid Terakhir : ' . $assesper[0]->haidterakhir, 0, 1, 'L');
 
 
             $pdf::ln();
@@ -24375,12 +24398,12 @@ $pdf::SetXY($startX, $startY + 15);
                 $pdf::SetXY(113, $y - 6);
                 $pdf::Cell(43, 10, 'Ada Keterbatasan dalam Berbahasa');
             }
-            $pdf::Rect(8, 10, 198, 260);
+            $pdf::Rect(8, 10, 198, 280);
 
 
-            $pdf::AddPage('P', 'letter');
+            $pdf::AddPage();
             //Awal Header kertas
-            $pdf::Rect(8, 10, 198, 260);
+            $pdf::Rect(8, 10, 198, 280);
 
             $pdf::Rect(8, 10, 101, 25);
 
@@ -24426,7 +24449,7 @@ $pdf::SetXY($startX, $startY + 15);
             $pdf::Cell(40, 10, ':');
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(133, 20);
-            $pdf::MultiCell(70, 10, $pasien[0]->nama_px);
+            $pdf::MultiCell(70, 10, $pasien[0]->no_rm);
 
 
             $pdf::SetFont('Times', '', 10);
@@ -24759,16 +24782,19 @@ $pdf::SetXY($startX, $startY + 15);
             $pdf::Cell(198, 5, ' Kesimpulan Tindak Lanjut ' . '  Total skor >= 2, rujukke dietsien untuk asesmen   ' . '  Total skor < 2, skrining ulang', 1, 0, 'L');
 
 
-            $pdf::ln();
-            $y = $pdf::GetY();
+            // $pdf::ln();
+            // $y = $pdf::GetY();
+            $pdf::AddPage();
+            //Awal Header kertas
+            $pdf::Rect(8, 10, 198, 280);
             //skrining nyeri
             $pdf::SetFont('Times', 'B', 10);
-            $pdf::SetXY(8, $y);
+            $pdf::SetX(8);
             $pdf::Cell(198, 5, 'ASESMEN NYERI', 1, "L");
             $pdf::SetFont('Times', '', 10);
             $pdf::SetX(8);
             $pdf::MultiCell(198, 5, '  Apakah Terdapat Keluhan nyeri ??    ' . $lanjutan[0]->nyeri, 1, "L");
-
+            $pdf::ln();
 
             //penandaan gambar perawat
 
@@ -24865,7 +24891,7 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
             $y = $pdf::GetY();
             $pdf::SetFont('Times', 'B', 10);
             $pdf::SetXY(8, $y);
-            $pdf::Rect(8, 10, 198, 260);
+            $pdf::Rect(8, 10, 198, 280);
 
             $pdf::Cell(198, 5, 'RENCANA KEBIDANAN ', 1);
             $pdf::ln();
@@ -24920,7 +24946,7 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
             }
             $pdf::Cell(66, 20, '', 1, 0, 'C');
 
-            $pdf::Rect(8, 10, 198, 260);
+            $pdf::Rect(8, 10, 198, 280);
 
 
 
@@ -25075,10 +25101,9 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
         //keperawatan
       $pdf = new FPDF('P', 'mm', array(210, 330));
 
-        //catatan tf
         $pdf::AddPage();
         //Awal Header kertas
-        $pdf::Rect(8, 10, 198, 260);
+        $pdf::Rect(8, 10, 198, 280);
 
         $pdf::Rect(8, 10, 101, 25);
 
@@ -50093,7 +50118,9 @@ Aktivitas dikurangi / bertambah ' . $assesper[0]->berkurang_nyeri, 1);
         $noww = Carbon::now();
 
         // dd($norm);
-        $unit = auth()->user()->unit;
+        // $unit = auth()->user()->unit;
+        $unit = "1023";
+
 
         $now = Carbon::now()->format('Y-m-d H:i:s');
         $pasien = DB::select('SELECT 
@@ -50102,6 +50129,7 @@ Aktivitas dikurangi / bertambah ' . $assesper[0]->berkurang_nyeri, 1);
         fc_alamat(a.no_rm) AS alamat,
         a.jenis_kelamin AS jk,
         fc_umur(a.no_rm) AS umur,
+        a.nik_bpjs,
         a.tgl_lahir
         FROM mt_pasien  a
         WHERE no_rm = ?', [$norm]);
@@ -50116,7 +50144,7 @@ Aktivitas dikurangi / bertambah ' . $assesper[0]->berkurang_nyeri, 1);
        AND a.status = 1
        AND a.tindakan_kedokteran IS NOT NULL', [$kj]);
 
-        $ttb = DB::select('SELECT tekanan_darah, frekuensi_nafas, keadaan_umum, kesadaran, frekuensi_nadi, suhu, berat_badan, GCS, SPO2, umur FROM erm_cppt_kebidanan WHERE kode_kunjungan = ? AND status = 1', [$kj]);
+        $ttb = DB::select('SELECT tekanan_darah, frekuensi_nafas, keadaan_umum, kesadaran, frekuensi_nadi, suhu, berat_badan, GCS, SPO2, tinggi_badan FROM erm_cppt_kebidanan WHERE kode_kunjungan = ? AND status = 1', [$kj]);
 
         $kunjungan = DB::select('SELECT
             fc_NAMA_PARAMEDIS1(a.kode_paramedis) AS dokter,
@@ -50215,11 +50243,12 @@ Aktivitas dikurangi / bertambah ' . $assesper[0]->berkurang_nyeri, 1);
                      $tglkunjungan = '';
             $jamkunjungan = '';
         }
-        // dd($assesdok);
-        $pdf = new FPDF('P', 'mm', 'F4');
-        $pdf::AddPage('P', 'letter');
+        // dokter kebidanan
+        $pdf = new FPDF('P', 'mm', array(210, 330));
+
+        $pdf::AddPage();
         //Awal Header kertas
-        $pdf::Rect(8, 10, 198, 260);
+        $pdf::Rect(8, 10, 198, 280);
 
         $pdf::Rect(8, 10, 101, 25);
 
@@ -50243,39 +50272,39 @@ Aktivitas dikurangi / bertambah ' . $assesper[0]->berkurang_nyeri, 1);
         $pdf::Rect(109, 10, 97, 30);
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(110, 11);
-        $pdf::Cell(40, 10, 'NO. RM');
+        $pdf::Cell(40, 10, 'Nama');
         $pdf::SetXY(131, 11);
         $pdf::Cell(45, 10, ':');
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(133, 11);
-        $pdf::MultiCell(70, 10, $pasien[0]->no_rm);
+        $pdf::MultiCell(70, 10, $pasien[0]->nama_px);
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(110, 16);
-        $pdf::MultiCell(40, 10, 'Nama ');
+        $pdf::MultiCell(40, 10, 'Tgl. Lahir ');
         $pdf::SetXY(131, 16);
         $pdf::Cell(40, 10, ':');
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(133, 16);
-        $pdf::Cell(50, 10, $pasien[0]->nama_px);
+        $pdf::Cell(50, 10, $tgllahir);
 
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(110, 20);
-        $pdf::Cell(40, 10, 'Tgl. Lahir');
+        $pdf::Cell(40, 10, 'NO. RM');
         $pdf::SetXY(131, 20);
         $pdf::Cell(40, 10, ':');
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(133, 20);
-        $pdf::MultiCell(70, 10, $tgllahir);
+        $pdf::MultiCell(70, 10, $pasien[0]->nama_px);
 
 
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(110, 25);
-        $pdf::Cell(40, 10, 'Jenis Kelamin');
+        $pdf::Cell(40, 10, 'NIK');
         $pdf::SetXY(131, 25);
         $pdf::Cell(40, 10, ':');
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(133, 25);
-        $pdf::MultiCell(70, 10, $pasien[0]->jk);
+        $pdf::MultiCell(70, 10, $pasien[0]->nik_bpjs);
         $pdf::Rect(8, 35, 101, 5);
         $pdf::SetFont('Times', 'B', 10);
         $pdf::SetXY(10, 35);

@@ -1100,7 +1100,9 @@
                 <div class="card">
                     <div class="card-header"></div>
                     <div class="card-body">
-                        <iframe src="//192.168.2.74/smartlab_waled/his/his_report?hisno={{ $c->kode_layanan_header }}" width="1350px" height="650px"></iframe>
+                        <iframe src="http://192.168.2.74/smartlab_waled/his/his_report?hisno={{ $c->kode_layanan_header }}" width="1350px" height="650px"></iframe>
+                        <iframe src="http://192.168.2.77/smartlab_waled/his/his_report?hisno={{ $c->kode_layanan_header }}" width="1350px" height="650px"></iframe>
+
                     </div>
                 </div>
                 @endforeach
@@ -1119,16 +1121,29 @@
                 <h4>Tidak ada Hasil Radiologi</h4>
                 @else
                 @foreach ($cek as $c)
-                <div class="card">
-                    <div class="card-header"></div>
-                    <div class="card-body">
-                        <iframe src="http://192.168.10.17/ZFP?mode=proxy&lights=on&titlebar=on#View&ris_exam_id={{ $c->acc_number }}&un=radiologi&pw=YnanEegSoQr0lxvKr59DTyTO44qTbzbn9koNCrajqCRwHCVhfQAddGf%2f4PNjqOaV" width="1100px" height="1000px"></iframe>
-                        <iframe src="http://192.168.10.17/ZFP?mode=proxy&lights=on&titlebar=on#View&ris_pat_id={{ $c->no_rm }}&un=radiologi&pw=YnanEegSoQr0lxvKr59DTyTO44qTbzbn9koNCrajqCRwHCVhfQAddGf%2f4PNjqOaV" width="100%" height="600px"></iframe>
-
-                        <iframe src="https://192.168.2.233/expertise/cetak0.php?IDs={{ $c->id_header }}&IDd={{ $c->id_detail }}&tgl_cetak={{ $c->tanggalnya }}" width="1000px" height="600px"></iframe>
-
-                    </div>
+                     <div class="card card-primary card-outline mb-4">
+                <div class="card-header">
+                    <div class="card-title">Hasil Expertisi pasien {{$c->ACCESSIONNUMBER}}   <a href="{{ $c->URL }}" target="_blank" class="badge badge-info">
+                       LIHAT GAMBAR
+                    </a></div>
                 </div>
+                <form>
+                    <div class="card-body">
+
+                        <div class="mb-3">
+                            <label for="exampleInputEmail1" class="form-label">Pemeriksaan</label>
+                            <input type="text" value="{{$c->PROCEDURENAME}}" class="form-control" name="" id="" />
+
+                        </div>
+                        <div class="mb-3">
+
+                            <textarea class="form-control" id="" name="" rows="10">Dokter  : {{$c->APPROVER}}  &#13;&#10; &#13;&#10;Hasil :  &#13;&#10;{{$c->REPORT}} </textarea>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                    </div>
+                </form>
+            </div>
                 @endforeach
                 @endif
 
@@ -14524,16 +14539,31 @@
 
 
     <div class="col-md-12">
-        <div type="button" class="btn  btn-success updateasses" style="margin-top: 20px;">
-            UPDATE
-        </div>
+       <!-- @if(
+    $nama != $assesdok[0]->nama_paramedis &&
+    $nama != $assesdok[0]->nama_paramedis2
+)
+    <div type="button" class="btn btn-success" style="margin-top: 20px;">
+        HAND OVER
+    </div>
+    <div class="">
+    <label for=""> Waktu Hand Over</label>
+     <input class="form-control" type="datetime-local" value="" name="tgl_ho" id="tgl_ho">
+    </div>
 
-        <div type="button" class="btn  btn-info ml-2 validasiasssesdok" style="margin-top: 20px;">
-            TTE
-        </div>
-        <div type="button" class="btn  btn-info ml-2 sinkrontte" style="margin-top: 20px;">
-            Singkronisasi TTE
-        </div>
+@else -->
+    <div type="button" class="btn btn-success updateasses" style="margin-top: 20px;">
+        UPDATE
+    </div>
+
+    <div type="button" class="btn btn-info ml-2 validasiasssesdok" style="margin-top: 20px;">
+        TTE
+    </div>
+
+    <div type="button" class="btn btn-info ml-2 sinkrontte" style="margin-top: 20px;">
+        Sinkronisasi TTE
+    </div>
+<!-- @endif -->
 
 
     </div>

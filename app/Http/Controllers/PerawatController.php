@@ -1310,10 +1310,10 @@ class PerawatController extends Controller
         $norm = $request->norm;
 
         $alasanplg  = DB::select('SELECT * FROM mt_alasan_pulang');
-        $assesper = DB::select('SELECT * FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ? AND status IN (1,2)', [$norm, $kj]);
+        $assesper = DB::select('SELECT * FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
         $lanjutan = DB::select('SELECT * FROM erm_cppt_kebidanan_lanjutan WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
         // dd($lanjutan);
-        $tindakan = DB::select('SELECT * FROM erm_tindakan_keperawatan WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1 ORDER BY waktu_tindakan ASC;', [$norm, $kj]);
+        $tindakan = DB::select('SELECT * FROM erm_tindakan_keperawatan WHERE no_rm = ? AND kode_kunjungan = ? AND kode_unit = "1023" AND status = 1 ORDER BY waktu_tindakan ASC;', [$norm, $kj]);
         $obatplg = DB::select('SELECT * FROM erm_obat_pulang_igd WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
         $partus = DB::select('SELECT * FROM riwayat_partus WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
 
@@ -3297,6 +3297,8 @@ class PerawatController extends Controller
 
                 'gcs' => $request->gcs,
                 'pupil' => $request->pupil,
+                'urine' => $request->urine,
+
                 'spo2' => $request->spo2,
 
                 'nyeri' => $request->nyeri,

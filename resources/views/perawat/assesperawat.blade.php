@@ -388,16 +388,36 @@
     });
 </script>
 <script>
-    $(document).ready(function() {
+   $(document).ready(function() {
+
         let idleTimer;
+
         const idleLimit = 300000; // 5 menit
 
         function resetIdleTimer() {
+
             clearTimeout(idleTimer);
 
             idleTimer = setTimeout(function() {
+
                 window.location.href = "{{ route('logout') }}";
+
             }, idleLimit);
+        }
+
+        function checkSession() {
+
+            $.ajax({
+                url: "{{ route('check.session') }}",
+                type: "GET",
+                cache: false,
+
+                error: function(xhr) {
+                    if (xhr.status === 401 || xhr.status === 419) {
+                        window.location.href = "{{ route('login.page') }}";
+                    }
+                }
+            });
         }
 
         $(document).on(
@@ -408,6 +428,9 @@
         );
 
         resetIdleTimer();
+
+        setInterval(checkSession, 5000);
+
     });
 </script>
 @endsection
