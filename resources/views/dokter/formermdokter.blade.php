@@ -6,7 +6,6 @@
 <input type="text" name="kj" id="kj" value="{{ $kj }}" hidden>
 <input type="text" name="norm" id="norm" value="{{ $norm }}" hidden>
 <input type="text" name="unit" id="unit" value="{{ $unit }}" hidden>
-
 @if ($unit == '1002')
 <div class="card-header">
     <h3 class="card-title">ASESMEN AWAL MEDIS INSTALASI GAWAT DARURAT (IGD)</h3>
@@ -20,12 +19,8 @@
                 RIWAYAT ASSESMEN DOKTER
             </a></div>
     </div>
-
-
 </div>
-
 <div class="card-body">
-
     <div class="card">
         <div class="card-header text-bold bg-warning" style="text-align: center;">
             <div class="row">
@@ -46,10 +41,8 @@
 
         <!-- cppt perawat -->
         <div id="cpptperawat" class="modallp">
-
             <!-- Modal content -->
             <div class="modal-content" style="margin-bottom: 30px">
-
                 <span class="closeep float-right">&times;</span>
                 @if ($assesper == null)
                 <h1> belum ada CPPT</h1>
@@ -113,7 +106,6 @@
                 <div class="card-header" style="background-color: rgba(110, 245, 137, 0.745)">
                     <i class="bi bi-book mr-1 ml-1"></i>(O) OBYEKTIF
                 </div>
-
                 <div class="card-header bg-secondary">
                     <i class="bi bi-book mr-1 ml-1"></i>Tanda - tanda Vital
                 </div>
@@ -225,7 +217,6 @@
                 <div class="card-header bg-secondary">
                     <i class="bi bi-book mr-1 ml-1"></i>PEMERIKSAAN FISIK
                 </div>
-
                 <table class="table">
                     <tbody>
                         <tr>
@@ -400,11 +391,9 @@
                         </tr>
                     </tbody>
                 </table>
-
                 <div class="card-header bg-secondary">
                     <i class="bi bi-book mr-1 ml-1"></i>PSIKOSOSIAL, EKONOMI DAN SPIRTUAL
                 </div>
-
                 <table class="table">
                     <tbody>
                         <tr>
@@ -506,7 +495,6 @@
 
                     </tbody>
                 </table>
-
                 <table class="table">
                     <tbody>
                         <tr>
@@ -1081,15 +1069,11 @@
                         </tr>
                     </tbody>
                 </table>
-
                 @endif
-
             </div>
-
         </div>
         <!-- hasillab -->
         <div id="hasillab" class="modal">
-
             <!-- Modal content -->
             <div class="modal-content" style="margin-bottom: 30px">
                 <span class="close float-right">&times;</span>
@@ -1100,9 +1084,7 @@
                 <div class="card">
                     <div class="card-header"></div>
                     <div class="card-body">
-                        <iframe src="http://192.168.2.74/smartlab_waled/his/his_report?hisno={{ $c->kode_layanan_header }}" width="1350px" height="650px"></iframe>
-                        <iframe src="http://192.168.2.77/smartlab_waled/his/his_report?hisno={{ $c->kode_layanan_header }}" width="1350px" height="650px"></iframe>
-
+                        <iframe src="//192.168.2.74/smartlab_waled/his/his_report?hisno={{ $c->kode_layanan_header }}" width="1350px" height="650px"></iframe>
                     </div>
                 </div>
                 @endforeach
@@ -1112,38 +1094,23 @@
         </div>
         <!-- hasilradiologi -->
         <div id="hasilradioo" class="modall">
-
             <!-- Modal content -->
             <div class="modal-content" style="margin-bottom: 30px">
-
                 <span class="closee float-right">&times;</span>
                 @if ($cek == null)
                 <h4>Tidak ada Hasil Radiologi</h4>
                 @else
                 @foreach ($cek as $c)
-                     <div class="card card-primary card-outline mb-4">
-                <div class="card-header">
-                    <div class="card-title">Hasil Expertisi pasien {{$c->ACCESSIONNUMBER}}   <a href="{{ $c->URL }}" target="_blank" class="badge badge-info">
-                       LIHAT GAMBAR
-                    </a></div>
-                </div>
-                <form>
+                <div class="card">
+                    <div class="card-header"></div>
                     <div class="card-body">
+                        <iframe src="http://192.168.10.17/ZFP?mode=proxy&lights=on&titlebar=on#View&ris_exam_id={{ $c->acc_number }}&un=radiologi&pw=YnanEegSoQr0lxvKr59DTyTO44qTbzbn9koNCrajqCRwHCVhfQAddGf%2f4PNjqOaV" width="1100px" height="1000px"></iframe>
+                        <iframe src="http://192.168.10.17/ZFP?mode=proxy&lights=on&titlebar=on#View&ris_pat_id={{ $c->no_rm }}&un=radiologi&pw=YnanEegSoQr0lxvKr59DTyTO44qTbzbn9koNCrajqCRwHCVhfQAddGf%2f4PNjqOaV" width="100%" height="600px"></iframe>
 
-                        <div class="mb-3">
-                            <label for="exampleInputEmail1" class="form-label">Pemeriksaan</label>
-                            <input type="text" value="{{$c->PROCEDURENAME}}" class="form-control" name="" id="" />
+                        <iframe src="https://192.168.2.233/expertise/cetak0.php?IDs={{ $c->id_header }}&IDd={{ $c->id_detail }}&tgl_cetak={{ $c->tanggalnya }}" width="1000px" height="600px"></iframe>
 
-                        </div>
-                        <div class="mb-3">
-
-                            <textarea class="form-control" id="" name="" rows="10">Dokter  : {{$c->APPROVER}}  &#13;&#10; &#13;&#10;Hasil :  &#13;&#10;{{$c->REPORT}} </textarea>
-                        </div>
                     </div>
-                    <div class="card-footer">
-                    </div>
-                </form>
-            </div>
+                </div>
                 @endforeach
                 @endif
 
@@ -1207,7 +1174,6 @@
 
         </div>
         @if ($assesdok == null)
-
         <table class="table">
             <tbody>
                 <tr>
@@ -2319,7 +2285,6 @@
         <input type="text" name="kp" id="kp" value="{{ $kp }}" hidden>
         <input type="text" name="counter" id="counter" value="{{ $counter }}" hidden>
         <!-- Tindak Lanjut -->
-
         <div class="accordion" id="accordionExample30">
             <div class="card">
                 <div class="card-header bg-secondary" id="headingOne">
@@ -2428,7 +2393,6 @@
         </div>
     </div>
 </div>
-
 <!-- cara keluar Pasien  -->
 <div class="accordion" id="accordionExample3">
     <div class="card">
@@ -2465,9 +2429,7 @@
         </div>
     </div>
 </div>
-
 <!-- Keadaan Pasien  -->
-
 <div class="accordion" id="accordionExample4">
     <div class="card">
         <div class="card-header bg-secondary" id="headingOne">
@@ -2500,7 +2462,6 @@
         </div>
     </div>
 </div>
-
 <!-- KPO -->
 <div class="accordion" id="accordionExample8">
     <div class="card">
@@ -2531,7 +2492,6 @@
         </div>
     </div>
 </div>
-
 <!-- laboratorium -->
 <div class="accordion" id="accordionExample5">
     <div class="card">
@@ -2620,8 +2580,6 @@
         </div>
     </div>
 </div>
-</div>
-
 
 <!-- radiologi -->
 <div class="accordion" id="accordionExample6">
@@ -2709,16 +2667,11 @@
         </div>
     </div>
 </div>
-
 <div class="row">
-
     <div class="col-md-12">
-
-
         <div type="button" class="btn float-right btn-success simpanasses mt-3 mb-3 mr-3">
             SIMPAN
         </div>
-
     </div>
 </div>
 @elseif($assesdok[0]->status == 2)
@@ -3298,7 +3251,6 @@
     </div>
 </div>
 <!-- resume triase  -->
-
 <div class="formtriase">
     <!-- triases view  -->
     @if ($triase == NULL)
@@ -7917,78 +7869,6 @@
 <input type="text" name="ku" id="ku" value="{{ $ku }}" hidden>
 <input type="text" name="kp" id="kp" value="{{ $kp }}" hidden>
 <input type="text" name="counter" id="counter" value="{{ $counter }}" hidden>
-
-<!-- <table class="table">
-                    <tbody>
-                        <tr>
-                            <td class="text-bold font-italic">SUBJEK</td>
-                            <td colspan="">
-
-                                <textarea class="form-control" id="subject" name="subject" placeholder="Ketik SUBJECT ..."></textarea>
-
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-bold font-italic">OBJEK</td>
-                            <td colspan="">
-                                <h4>Primary Survey</h4>
-                                <textarea class="form-control" id="primary" name="primary" rows="5">Airways : &#13;&#10;Breathing :  &#13;&#10;Circulation :  &#13;&#10;Disability :  &#13;&#10;Expose : </textarea>
-
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-bold font-italic"></td>
-                            <td colspan="">
-                                <h4>Secondary Survey</h4>
-                                <textarea class="form-control" id="secondary" name="secondary" rows="10">Kepala : &#13;&#10;Telinga :  &#13;&#10;Hidung :  &#13;&#10;Mata :  &#13;&#10;Thorax : &#13;&#10;P : &#13;&#10;C : &#13;&#10;Punggung : &#13;&#10;Abd : &#13;&#10;Eks : </textarea>
-
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-bold font-italic">ASSESMEN</td>
-                            <td colspan="">
-
-                                <textarea class="form-control" id="assesmen" name="assesmen" placeholder="Ketik ASSESMEN ..."></textarea>
-
-                            </td>
-                        </tr>
-
-
-                    </tbody>
-                </table>
-                <div class="row">
-                    <div class="col-sm-4">
-
-                        <div class="form-group">
-                            <center>
-                                <h3>Evaluasi 30 menit pertama</h3>
-                            </center>
-                            <textarea class="form-control" id="tigap" name="tigap" rows="4" placeholder=""></textarea>
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-
-                        <div class="form-group">
-                            <center>
-                                <h3>Evaluasi 30 menit kedua</h3>
-                            </center>
-                            <textarea class="form-control" id="tigak" name="tigak" rows="4" placeholder=""></textarea>
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="form-group">
-                            <label>DIAGNOSA</label>
-                            <input class="form-control form-control-sm @error('diagnosa') is-invalid @enderror" name="diagnosa" id="diagnosa" required />
-                            @error('unit')
-                            <small id="emailHelp" class="form-text text-danger">
-                                {{ $message }}</small>
-                            @enderror
-                        </div>
-
-                    </div>
-                </div> -->
-<!-- Tindak Lanjut -->
-
 <div class="accordion" id="accordionExample30">
     <div class="card">
         <div class="card-header bg-secondary" id="headingOne">
@@ -8095,10 +7975,6 @@
         </table>
     </div>
 </div>
-</div>
-</div>
-<!-- Cara Keluar -->
-
 <div class="accordion" id="accordionExample3">
     <div class="card">
         <div class="card-header bg-secondary" id="headingOne">
@@ -8135,9 +8011,7 @@
         </div>
     </div>
 </div>
-
 <!-- Keadaan Pasien  -->
-
 <div class="accordion" id="accordionExample4">
     <div class="card">
         <div class="card-header bg-secondary" id="headingOne">
@@ -8165,8 +8039,6 @@
         </div>
     </div>
 </div>
-
-
 <!-- KPO -->
 <div class="accordion" id="accordionExample8">
     <div class="card">
@@ -8252,9 +8124,6 @@
         </div>
     </div>
 </div>
-
-
-
 <!-- laboratorium -->
 <div class="accordion" id="accordionExample5">
     <div class="card">
@@ -8374,8 +8243,6 @@
         </div>
     </div>
 </div>
-
-
 <!-- radiologi -->
 <div class="accordion" id="accordionExample6">
     <div class="card">
@@ -9084,27 +8951,21 @@
     </div>
 </div>
 <!-- resume triase  -->
-
 <div class="formtriase">
     <!-- triases view  -->
     @if ($triase == NULL)
-
     <h1> belum ada triase</h1>
     @else
     @if ($triase[0]->jenis_triase == 'dewasa')
     <!-- resume triase dewasa  -->
     <div class="accordion mt-3 mb-2" id="accordionExample">
-
         <div class="card-header bg-secondary" id="headingOne">
             <h2 class="mb-0">
                 <button class="btn btn-link btn-block text-left text-light font-weight" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                     <i class="bi bi-ticket-detailed mr-1 ml-1"></i> Triase (ATS : Australian Triage Scale)
                     DEWASA
-
                 </button>
                 <input hidden type="text" class="form-control" id="jenistriase" name="jenistriase" value="dewasa">
-
-
             </h2>
         </div>
 
@@ -13949,78 +13810,6 @@
 <input type="text" name="ku" id="ku" value="{{ $ku }}" hidden>
 <input type="text" name="kp" id="kp" value="{{ $kp }}" hidden>
 <input type="text" name="counter" id="counter" value="{{ $counter }}" hidden>
-
-<!-- <table class="table">
-                    <tbody>
-                        <tr>
-                            <td class="text-bold font-italic">SUBJEK</td>
-                            <td colspan="">
-
-                                <textarea class="form-control" id="subject" name="subject" placeholder="Ketik SUBJECT ..."></textarea>
-
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-bold font-italic">OBJEK</td>
-                            <td colspan="">
-                                <h4>Primary Survey</h4>
-                                <textarea class="form-control" id="primary" name="primary" rows="5">Airways : &#13;&#10;Breathing :  &#13;&#10;Circulation :  &#13;&#10;Disability :  &#13;&#10;Expose : </textarea>
-
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-bold font-italic"></td>
-                            <td colspan="">
-                                <h4>Secondary Survey</h4>
-                                <textarea class="form-control" id="secondary" name="secondary" rows="10">Kepala : &#13;&#10;Telinga :  &#13;&#10;Hidung :  &#13;&#10;Mata :  &#13;&#10;Thorax : &#13;&#10;P : &#13;&#10;C : &#13;&#10;Punggung : &#13;&#10;Abd : &#13;&#10;Eks : </textarea>
-
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="text-bold font-italic">ASSESMEN</td>
-                            <td colspan="">
-
-                                <textarea class="form-control" id="assesmen" name="assesmen" placeholder="Ketik ASSESMEN ..."></textarea>
-
-                            </td>
-                        </tr>
-
-
-                    </tbody>
-                </table>
-                <div class="row">
-                    <div class="col-sm-4">
-
-                        <div class="form-group">
-                            <center>
-                                <h3>Evaluasi 30 menit pertama</h3>
-                            </center>
-                            <textarea class="form-control" id="tigap" name="tigap" rows="4" placeholder=""></textarea>
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-
-                        <div class="form-group">
-                            <center>
-                                <h3>Evaluasi 30 menit kedua</h3>
-                            </center>
-                            <textarea class="form-control" id="tigak" name="tigak" rows="4" placeholder=""></textarea>
-                        </div>
-                    </div>
-                    <div class="col-sm-4">
-                        <div class="form-group">
-                            <label>DIAGNOSA</label>
-                            <input class="form-control form-control-sm @error('diagnosa') is-invalid @enderror" name="diagnosa" id="diagnosa" required />
-                            @error('unit')
-                            <small id="emailHelp" class="form-text text-danger">
-                                {{ $message }}</small>
-                            @enderror
-                        </div>
-
-                    </div>
-                </div> -->
-<!-- Tindak Lanjut -->
-
 <div class="accordion" id="accordionExample30">
     <div class="card">
         <div class="card-header bg-secondary" id="headingOne">
@@ -14197,8 +13986,6 @@
         </div>
     </div>
 </div>
-
-
 <!-- KPO -->
 <div class="accordion" id="accordionExample8">
     <div class="card">
@@ -14284,9 +14071,6 @@
         </div>
     </div>
 </div>
-
-
-
 <!-- laboratorium -->
 <div class="accordion" id="accordionExample5">
     <div class="card">
@@ -14411,8 +14195,6 @@
         </div>
     </div>
 </div>
-
-
 <!-- radiologi -->
 <div class="accordion" id="accordionExample6">
     <div class="card">
@@ -14534,53 +14316,22 @@
         </div>
     </div>
 </div>
-
 <div class="row ml-3 mb-2">
-
-
     <div class="col-md-12">
-       <!-- @if(
-    $nama != $assesdok[0]->nama_paramedis &&
-    $nama != $assesdok[0]->nama_paramedis2
-)
-    <div type="button" class="btn btn-success" style="margin-top: 20px;">
-        HAND OVER
+        <div type="button" class="btn  btn-success updateasses" style="margin-top: 20px;">
+            UPDATE
+        </div>
+        <div type="button" class="btn  btn-info ml-2 validasiasssesdok" style="margin-top: 20px;">
+            TTE
+        </div>
+        <div type="button" class="btn  btn-info ml-2 sinkrontte" style="margin-top: 20px;">
+            Singkronisasi TTE
+        </div>
     </div>
-    <div class="">
-    <label for=""> Waktu Hand Over</label>
-     <input class="form-control" type="datetime-local" value="" name="tgl_ho" id="tgl_ho">
-    </div>
-
-@else -->
-    <div type="button" class="btn btn-success updateasses" style="margin-top: 20px;">
-        UPDATE
-    </div>
-
-    <div type="button" class="btn btn-info ml-2 validasiasssesdok" style="margin-top: 20px;">
-        TTE
-    </div>
-
-    <div type="button" class="btn btn-info ml-2 sinkrontte" style="margin-top: 20px;">
-        Sinkronisasi TTE
-    </div>
-<!-- @endif -->
-
-
-    </div>
-
-
 </div>
-
 </div>
-
-
-
 @endif
-
-
-
 <!-- igd kebidanan tanpa isi  -->
-
 @else
 <input type="text" name="ku" id="ku" value="{{ $ku }}" hidden>
 <input type="text" name="kp" id="kp" value="{{ $kp }}" hidden>
@@ -14588,8 +14339,6 @@
 <input type="text" name="kelas" id="kelas" value="{{ $kelas }}" hidden>
 <input type="text" name="kj" id="kj" value="{{ $kj }}" hidden>
 <input type="text" name="norm" id="norm" value="{{ $norm }}" hidden>
-
-
 <div class="card-body">
     <div type="button" class="btn btn-secondary formdewasadok ml-3 mb-3" style="margin-top: 20px;">
         FORM IBU
@@ -14598,26 +14347,16 @@
         FORM NEONATUS
     </div>
 </div>
-
-
-
-
-
 <div class="formigkdok">
-
 </div>
-
 @endif
-
 </div>
-
 </div>
 </div>
 </div>
 <!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0/select2.min.css" rel="stylesheet" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0/select2.min.js"></script> -->
 <script src="{{ asset('public/marker/markerjs2.js') }}"></script>
-
 <script>
     function showMarkerArea(target) {
         const markerArea = new markerjs2.MarkerArea(target);
@@ -14651,9 +14390,6 @@
         var kelas = $('#kelas').val()
         var kj = $('#kj').val()
         var norm = $('#norm').val()
-
-
-
         $.ajax({
             type: "post",
             data: {
@@ -14663,9 +14399,6 @@
                 kelas: $('#kelas').val(),
                 kj: $('#kj').val(),
                 norm: $('#norm').val(),
-
-
-
             },
             url: '<?= route('triaseanakk') ?>',
             error: function(data) {
@@ -14679,7 +14412,6 @@
             }
         });
     });
-
     $(".triasedewasaa").click(function() {
         spinner = $('#loader2');
         spinner.show();
@@ -14688,9 +14420,6 @@
         var kelas = $('#kelas').val()
         var kj = $('#kj').val()
         var norm = $('#norm').val()
-
-
-
         $.ajax({
             type: "post",
             data: {
@@ -14722,9 +14451,6 @@
         var kp = $('#kp').val()
         var kelas = $('#kelas').val()
         var kj = $('#kj').val()
-
-
-
         $.ajax({
             type: "post",
             data: {
@@ -14903,15 +14629,11 @@
     });
 </script>
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
-
-
-
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
     document.getElementById('tanggalperiksapenunjang').valueAsDate = new Date()
     document.getElementById('tanggalperiksapenunjang1').valueAsDate = new Date()
     $(document).ready(function() {
-
         $('.selectdpjp').select2({
             width: '100%'
         });
@@ -15011,9 +14733,6 @@
         namatindakan = $(this).attr('namatindakandok')
         tarif = $(this).attr('tariftin')
         id = $(this).attr('id')
-
-
-
         // e.preventDefault();
         if (x < max_fields) { //max input box allowed
             x++; //text box increment
@@ -15065,7 +14784,6 @@
             })
         }
     });
-
     $('#tableradio').on('click', '.pilihlayanan1', function() {
         var max_fields = 10; //maximum input boxes allowed
         var wrapper = $(".input_fields_wrap1"); //Fields wrapper
@@ -15098,11 +14816,9 @@
             })
         }
     });
-
     function myFunction() {
         document.getElementById("myDropdown").classList.toggle("show");
     }
-
     function filterFunction() {
         var input, filter, ul, li, a, i;
         input = document.getElementById("diagnosa");
@@ -15118,12 +14834,6 @@
             }
         }
     }
-    // $(document).ready(function() {
-    //     $('#nama_paramedis').select2({
-    //         placeholder: "Pilih opsi...",
-    //         allowClear: true
-    //     });
-    // });
     $(document).ready(function() {
         var maxField = 10; //Input fields increment limitation
         var addButton = $('#add_button'); //Add button selector
@@ -15324,19 +15034,13 @@
         })
         return false;
     });
-
     $(".returordergp").click(function() {
         var data = $('.formerm').serializeArray();
         var $row = $(this).closest("tr");
         var ddetail = $row.find(".ddetail").text();
         var dheader = $row.find(".dheader").text();
         var idddetail = $row.find(".idddetail").text();
-
-
-
-
         var norm = $('#norm').val()
-
         var kj = $('#kj').val()
 
 
@@ -15703,10 +15407,6 @@
     $(".returordertdp").click(function() {
         var $row = $(this).closest("tr");
         var idtdp = $row.find(".idtdp").text();
-
-
-
-
         // var sumberdata = $("#sumberdata:checked").val();
         Swal.fire({
             title: "Yakin Retur Tindakan?",
@@ -15904,7 +15604,6 @@
         })
         return false;
     });
-
     $(".sinkrontte").click(function() {
         var data = $('.formerm').serializeArray();
 
@@ -16293,7 +15992,6 @@
             confirmButtonText: 'Ya',
             cancelButtonColor: '#d33',
             cancelButtonText: "Batal"
-
         }).then(result => {
             //jika klik ya maka arahkan ke proses.php
             if (result.isConfirmed) {
@@ -16309,13 +16007,6 @@
                         rekobat: JSON.stringify(rekobat),
                         tindakandpjp: JSON.stringify(tindakandpjp),
                         tindakanraber: JSON.stringify(tindakanraber),
-
-                        // tindakandpjptigap: JSON.stringify(tindakandpjptigap),
-                        // tindakandpjptigak: JSON.stringify(tindakandpjptigak),
-
-                        // tindakangp: JSON.stringify(tindakangp),
-
-                        //triase
                         kategoritriase: $("#kategoritriase:checked").val(),
                         // bedah : $("#bedah:checked").val(),
                         // obgyn : $("#obgyn:checked").val(),
@@ -17128,915 +16819,7 @@
         })
         return false;
     });
-
-    // $(".simpanassesauto").click(function() {
-    //     var gambar = document.getElementById("myCanvas2");
-
-    //     var ctx1 = gambar.getContext("2d");
-    //     var img1 = document.getElementById("gambarnya2");
-    //     ctx1.drawImage(img1, 10, 10);
-    //     var dataUrl1 = gambar.toDataURL();
-    //     $('#gambarcoret1').val(dataUrl1)
-    //     gambar1 = $('#gambarcoret1').val()
-    //     // var data = $('.formtindakandokter').serializeArray();
-    //     var tindakandpjp = $('.formtindakandpjp').serializeArray();
-    //     var tindakanraber = $('.formtindakanraber').serializeArray();
-
-
-    //     // var tindakandpjptigap = $('.form30pdpjp').serializeArray();
-    //     // var tindakandpjptigak = $('.form30kdpjp').serializeArray();
-
-
-    //     // var tindakangp = $('.formtindakangp').serializeArray();
-    //     var datalab = $('.formlab').serializeArray();
-
-    //     var datarad = $('.formradio').serializeArray();
-    //     var rekobat = $('.formtinjutobat').serializeArray();
-    //     //triase
-    //     var kategoritriase = $("#kategoritriase:checked").val();
-    //     var jenisats = $("#jenisats:checked").val();
-    //     var jenistriase = $('#jenistriase').val();
-
-    //     var kesadaran_1 = $("#kesadaran_1:checked").val();
-    //     var kesadaran_2 = $("#kesadaran_2:checked").val();
-    //     var kesadaran_3 = $("#kesadaran_3").val();
-    //     var keluhan_triase = $("#keluhan_triase").val();
-    //     var pemfis_triase = $("#pemfis_triase").val();
-    //     var diagnosa_triase = $("#diagnosa_triase").val();
-    //     var talak_triase = $("#talak_triase").val();
-    //     var tinjut_triase = $("#tinjut_triase").val();
-    //     var si_triase = $("#si_triase").val();
-    //     var spsi1 = $("#spsi1:checked").val();
-    //     var spsi2 = $("#spsi2:checked").val();
-    //     var spsi3 = $("#spsi3:checked").val();
-    //     var spsi4 = $("#spsi4:checked").val();
-    //     var spsi5 = $("#spsi5:checked").val();
-    //     var spsi6 = $("#spsi6:checked").val();
-    //     var spsi7 = $("#spsi7:checked").val();
-    //     var spsi8 = $("#spsi8:checked").val();
-    //     var spsi9 = $("#spsi9").val();
-    //     var spsi = $("#spsi:checked").val();
-    //     //kesadaran var kesadaran1=$("#kesadaran1:checked").val(); 
-    //     var kesadaran2 = $("#kesadaran2:checked").val();
-    //     var kesadaran3 = $("#kesadaran3:checked").val();
-    //     var kesadaran4 = $("#kesadaran4:checked").val();
-    //     var kesadaran5 = $("#kesadaran5:checked").val();
-    //     var kesadaran6 = $("#kesadaran6:checked").val();
-    //     var kesadaran7 = $("#kesadaran7:checked").val();
-    //     var kesadaran8 = $("#kesadaran8:checked").val();
-    //     var kesadaran9 = $("#kesadaran9:checked").val();
-    //     var kesadaran10 = $("#kesadaran10:checked").val();
-    //     var kesadaran11 = $("#kesadaran11:checked").val();
-    //     var kesadaran12 = $("#kesadaran12:checked").val();
-    //     //jalannafas var jalannafas1=$("#jalannafas1:checked").val();
-    //     var jalannafas2 = $("#jalannafas2:checked").val();
-    //     var jalannafas3 = $("#jalannafas3:checked").val();
-    //     var jalannafas4 = $("#jalannafas4:checked").val();
-    //     var jalannafas5 = $("#jalannafas5:checked").val();
-    //     //pernafasan var upaya1=$("#upaya1:checked").val(); 
-    //     var upaya2 = $("#upaya2:checked").val();
-    //     var upaya3 = $("#upaya3:checked").val();
-    //     var upaya4 = $("#upaya4:checked").val();
-    //     var upaya5 = $("#upaya5:checked").val();
-    //     var upaya6 = $("#upaya6:checked").val();
-    //     var upaya7 = $("#upaya7:checked").val();
-    //     var upaya8 = $("#upaya8:checked").val();
-    //     //sirkulasi var sirkulasi1=$("#sirkulasi1:checked").val(); 
-    //     var sirkulasi2 = $("#sirkulasi2:checked").val();
-    //     var sirkulasi3 = $("#sirkulasi3:checked").val();
-    //     var sirkulasi4 = $("#sirkulasi4:checked").val();
-    //     var sirkulasi5 = $("#sirkulasi5:checked").val();
-    //     var sirkulasi6 = $("#sirkulasi6:checked").val();
-    //     var sirkulasi7 = $("#sirkulasi7:checked").val();
-    //     var sirkulasi8 = $("#sirkulasi8:checked").val();
-    //     var sirkulasi9 = $("#sirkulasi9:checked").val();
-    //     var sirkulasi10 = $("#sirkulasi10:checked").val();
-    //     var sirkulasi11 = $("#sirkulasi11:checked").val();
-    //     var sirkulasi12 = $("#sirkulasi12:checked").val();
-    //     var sirkulasi13 = $("#sirkulasi13:checked").val();
-    //     var sirkulasi14 = $("#sirkulasi14:checked").val();
-    //     var sirkulasi15 = $("#sirkulasi15:checked").val();
-    //     var sirkulasi16 = $("#sirkulasi16:checked").val();
-    //     var sirkulasi17 = $("#sirkulasi17:checked").val();
-    //     var sirkulasi18 = $("#sirkulasi18:checked").val();
-    //     var sirkulasi19 = $("#sirkulasi19:checked").val();
-    //     var sirkulasi20 = $("#sirkulasi20:checked").val();
-    //     var sirkulasi21 = $("#sirkulasi21:checked").val();
-    //     var sirkulasi22 = $("#sirkulasi22:checked").val();
-    //     var sirkulasi23 = $("#sirkulasi23:checked").val();
-    //     var sirkulasi24 = $("#sirkulasi24:checked").val();
-    //     var sirkulasi25 = $("#sirkulasi25:checked").val();
-    //     //gejalaspesifik var gejala1=$("#gejala1:checked").val(); 
-    //     var gejala1 = $("#gejala1:checked").val();
-
-    //     var gejala2 = $("#gejala2:checked").val();
-    //     var gejala3 = $("#gejala3:checked").val();
-    //     var gejala4 = $("#gejala4:checked").val();
-    //     var gejala5 = $("#gejala5:checked").val();
-    //     var gejala6 = $("#gejala6:checked").val();
-    //     var gejala7 = $("#gejala7:checked").val();
-    //     var gejala8 = $("#gejala8:checked").val();
-    //     var gejala9 = $("#gejala9:checked").val();
-    //     var gejala10 = $("#gejala10:checked").val();
-    //     var gejala11 = $("#gejala11:checked").val();
-    //     var gejala12 = $("#gejala12:checked").val();
-    //     var gejala13 = $("#gejala13:checked").val();
-    //     var gejala14 = $("#gejala14:checked").val();
-    //     var gejala15 = $("#gejala15:checked").val();
-    //     var gejala15 = $("#gejala15:checked").val();
-    //     var gejala17 = $("#gejala17:checked").val();
-    //     var gejala18 = $("#gejala18:checked").val();
-    //     var gejala19 = $("#gejala19:checked").val();
-    //     var gejala20 = $("#gejala20:checked").val();
-    //     var gejala21 = $("#gejala21:checked").val();
-    //     var gejala22 = $("#gejala22:checked").val();
-    //     var gejala23 = $("#gejala23:checked").val();
-    //     var gejala24 = $("#gejala24:checked").val();
-    //     var gejala25 = $("#gejala25:checked").val();
-    //     var gejala26 = $("#gejala26:checked").val();
-    //     var gejala27 = $("#gejala27:checked").val();
-    //     var gejala28 = $("#gejala28:checked").val();
-    //     var gejala29 = $("#gejala29:checked").val();
-    //     var ats1lain = $('#ats1lain').val()
-    //     var ats2lain = $('#ats2lain').val()
-    //     var ats3lain = $('#ats3lain').val()
-    //     var ats4lain = $('#ats4lain').val()
-    //     var ats5lain = $('#ats5lain').val()
-
-    //     //triase
-    //     var ku = $('#ku').val()
-    //     var sumberdata = $('#sumberdata:checked').val()
-    //     var macamkasus = $('#macamkasus:checked').val()
-    //     var trauma = $('#trauma').val()
-    //     var tgl_msk_skrining = $('#tgl_msk_skrining').val()
-    //     var tgl_kunjungan = $('#tgl_kunjungan').val()
-    //     var tgl_input_triase = $('#tgl_input_triase').val()
-    //     var tgl_selesai_triase = $('#tgl_selesai_triase').val()
-    //     var tgl_selesai_asses = $('#tgl_selesai_asses').val()
-    //     var tgl_asses = $('#tgl_asses').val()
-    //     var tgl_plg = $('#tgl_plg').val()
-
-
-    //     var subject = $('#subyek').val()
-    //     var objek = $('#objek').val()
-    //     var primary = $('#primary').val()
-    //     var secondary = $('#secondary').val()
-    //     var anamnesa = $('#anamnesa').val()
-    //     var riwayatpenyakit = $('#riwayatpenyakit').val()
-
-    //     var diagnosa = $('#diagnosa').val()
-    //     var namadpjp = $('#namadpjp').val()
-    //     var kodedpjp = $('#kodedpjp').val()
-
-    //     var talaksana = $('#talaksana').val()
-    //     var talaksanadpjp = $('#talaksanadpjp').val()
-
-    //     var tigap = $('#tigap').val()
-    //     var tigak = $('#tigak').val()
-    //     var edukasi = $('#edukasi').val()
-
-    //     var norm = $('#norm').val()
-    //     var kj = $('#kj').val()
-    //     var kp = $('#kp').val()
-    //     var counter = $('#counter').val()
-    //     var tglmasuk = $('#tglmasuk').val()
-    //     var alpul = $('#alpul').val()
-    //     var alpul1 = $('#alpul1').val()
-    //     var kopul = $('#kopul').val()
-    //     var kopul1 = $('#kopul1').val()
-    //     var tinjutt = $('#tinjutt').val()
-    //     var jammasukk = $('#jammasukk').val()
-    //     var jamper = $('#jamper').val()
-    //     var stabil = $('#stabil').val()
-    //     var tidakstabil = $('#tidakstabil').val()
-    //     var keputusanruangoperasi = $('#keputusanruangoperasi').val()
-    //     var keputusankamarjenazah = $('#keputusankamarjenazah').val()
-    //     var keputusanpulang = $('#keputusanpulang').val()
-    //     var indikasiklinislab = $('#indikasiklinislab').val()
-    //     var indikasiklinisrad = $('#indikasiklinisrad').val()
-
-
-    //     $.ajax({
-    //         async: true,
-    //         type: 'post',
-    //         dataType: 'json',
-    //         data: {
-    //             _token: "{{ csrf_token() }}",
-    //             // data: JSON.stringify(data),
-    //             tindakandpjp: JSON.stringify(tindakandpjp),
-    //             tindakanraber: JSON.stringify(tindakanraber),
-
-
-    //             // tindakandpjptigap: JSON.stringify(tindakandpjptigap),
-    //             // tindakandpjptigak: JSON.stringify(tindakandpjptigak),
-
-
-    //             // tindakangp: JSON.stringify(tindakangp),
-    //             datalab: JSON.stringify(datalab),
-
-    //             datarad: JSON.stringify(datarad),
-    //             rekobat: JSON.stringify(rekobat),
-    //             //triase
-    //             kategoritriase: $("#kategoritriase:checked").val(),
-    //             // bedah : $("#bedah:checked").val(),
-    //             // obgyn : $("#obgyn:checked").val(),
-    //             // anak : $("#anak:checked").val(),
-    //             jenisats: $("#jenisats:checked").val(),
-    //             jenistriase: $('#jenistriase').val(),
-    //             gambar1: $('#gambarcoret1').val(),
-
-    //             kesadaran_1: $("#kesadaran_1:checked").val(),
-    //             kesadaran_2: $("#kesadaran_2:checked").val(),
-    //             kesadaran_3: $("#kesadaran_3").val(),
-    //             keluhan_triase: $("#keluhan_triase").val(),
-    //             pemfis_triase: $("#pemfis_triase").val(),
-    //             diagnosa_triase: $("#diagnosa_triase").val(),
-    //             talak_triase: $("#talak_triase").val(),
-    //             tinjut_triase: $("#tinjut_triase").val(),
-    //             si_triase: $("#si_triase").val(),
-    //             spsi1: $("#spsi1:checked").val(),
-    //             spsi2: $("#spsi2:checked").val(),
-    //             spsi3: $("#spsi3:checked").val(),
-    //             spsi4: $("#spsi4:checked").val(),
-    //             spsi5: $("#spsi5:checked").val(),
-    //             spsi6: $("#spsi6:checked").val(),
-    //             spsi7: $("#spsi7:checked").val(),
-    //             spsi8: $("#spsi8:checked").val(),
-    //             spsi9: $("#spsi9").val(),
-    //             spsi: $("#spsi:checked").val(),
-    //             //kesadaran
-    //             kesadaran1: $("#kesadaran1:checked").val(),
-    //             kesadaran2: $("#kesadaran2:checked").val(),
-    //             kesadaran3: $("#kesadaran3:checked").val(),
-    //             kesadaran4: $("#kesadaran4:checked").val(),
-    //             kesadaran5: $("#kesadaran5:checked").val(),
-    //             kesadaran6: $("#kesadaran6:checked").val(),
-    //             kesadaran7: $("#kesadaran7:checked").val(),
-    //             kesadaran8: $("#kesadaran8:checked").val(),
-    //             kesadaran9: $("#kesadaran9:checked").val(),
-    //             kesadaran10: $("#kesadaran10:checked").val(),
-    //             kesadaran11: $("#kesadaran11:checked").val(),
-    //             kesadaran12: $("#kesadaran12:checked").val(),
-
-    //             //jalannafas
-    //             jalannafas1: $("#jalannafas1:checked").val(),
-    //             jalannafas2: $("#jalannafas2:checked").val(),
-    //             jalannafas3: $("#jalannafas3:checked").val(),
-    //             jalannafas4: $("#jalannafas4:checked").val(),
-    //             jalannafas5: $("#jalannafas5:checked").val(),
-
-    //             //pernafasan
-    //             upaya1: $("#upaya1:checked").val(),
-    //             upaya2: $("#upaya2:checked").val(),
-    //             upaya3: $("#upaya3:checked").val(),
-    //             upaya4: $("#upaya4:checked").val(),
-    //             upaya5: $("#upaya5:checked").val(),
-    //             upaya6: $("#upaya6:checked").val(),
-    //             upaya7: $("#upaya7:checked").val(),
-    //             upaya8: $("#upaya8:checked").val(),
-
-    //             //sirkulasi
-    //             sirkulasi1: $("#sirkulasi1:checked").val(),
-    //             sirkulasi2: $("#sirkulasi2:checked").val(),
-    //             sirkulasi3: $("#sirkulasi3:checked").val(),
-    //             sirkulasi4: $("#sirkulasi4:checked").val(),
-    //             sirkulasi5: $("#sirkulasi5:checked").val(),
-    //             sirkulasi6: $("#sirkulasi6:checked").val(),
-    //             sirkulasi7: $("#sirkulasi7:checked").val(),
-    //             sirkulasi8: $("#sirkulasi8:checked").val(),
-    //             sirkulasi9: $("#sirkulasi9:checked").val(),
-    //             sirkulasi10: $("#sirkulasi10:checked").val(),
-    //             sirkulasi11: $("#sirkulasi11:checked").val(),
-    //             sirkulasi12: $("#sirkulasi12:checked").val(),
-    //             sirkulasi13: $("#sirkulasi13:checked").val(),
-    //             sirkulasi14: $("#sirkulasi14:checked").val(),
-    //             sirkulasi15: $("#sirkulasi15:checked").val(),
-    //             sirkulasi16: $("#sirkulasi16:checked").val(),
-    //             sirkulasi17: $("#sirkulasi17:checked").val(),
-    //             sirkulasi18: $("#sirkulasi18:checked").val(),
-    //             sirkulasi19: $("#sirkulasi19:checked").val(),
-    //             sirkulasi20: $("#sirkulasi20:checked").val(),
-    //             sirkulasi21: $("#sirkulasi21:checked").val(),
-    //             sirkulasi22: $("#sirkulasi22:checked").val(),
-    //             sirkulasi23: $("#sirkulasi23:checked").val(),
-    //             sirkulasi24: $("#sirkulasi24:checked").val(),
-    //             sirkulasi25: $("#sirkulasi25:checked").val(),
-
-    //             //gejalaspesifik
-    //             gejala1: $("#gejala1:checked").val(),
-    //             gejala2: $("#gejala2:checked").val(),
-    //             gejala3: $("#gejala3:checked").val(),
-    //             gejala4: $("#gejala4:checked").val(),
-    //             gejala5: $("#gejala5:checked").val(),
-    //             gejala6: $("#gejala6:checked").val(),
-    //             gejala7: $("#gejala7:checked").val(),
-    //             gejala8: $("#gejala8:checked").val(),
-    //             gejala9: $("#gejala9:checked").val(),
-    //             gejala10: $("#gejala10:checked").val(),
-    //             gejala11: $("#gejala11:checked").val(),
-    //             gejala12: $("#gejala12:checked").val(),
-    //             gejala13: $("#gejala13:checked").val(),
-    //             gejala14: $("#gejala14:checked").val(),
-    //             gejala15: $("#gejala15:checked").val(),
-    //             gejala16: $("#gejala16:checked").val(),
-    //             gejala17: $("#gejala17:checked").val(),
-    //             gejala18: $("#gejala18:checked").val(),
-    //             gejala19: $("#gejala19:checked").val(),
-    //             gejala20: $("#gejala20:checked").val(),
-    //             gejala21: $("#gejala21:checked").val(),
-    //             gejala22: $("#gejala22:checked").val(),
-    //             gejala23: $("#gejala23:checked").val(),
-    //             gejala24: $("#gejala24:checked").val(),
-    //             gejala25: $("#gejala25:checked").val(),
-    //             gejala26: $("#gejala26:checked").val(),
-    //             gejala27: $("#gejala27:checked").val(),
-    //             gejala28: $("#gejala28:checked").val(),
-    //             gejala29: $("#gejala29:checked").val(),
-    //             ats1lain: $('#ats1lain').val(),
-    //             ats2lain: $('#ats2lain').val(),
-    //             ats3lain: $('#ats3lain').val(),
-    //             ats4lain: $('#ats4lain').val(),
-    //             ats5lain: $('#ats5lain').val(),
-
-
-    //             //triase
-    //             sumberdata: $('#sumberdata:checked').val(),
-    //             macamkasus: $('#macamkasus:checked').val(),
-    //             trauma: $('#trauma').val(),
-    //             tgl_msk_skrining: $('#tgl_msk_skrining').val(),
-    //             tgl_kunjungan: $('#tgl_kunjungan').val(),
-    //             tgl_input_triase: $('#tgl_input_triase').val(),
-    //             tgl_selesai_triase: $('#tgl_selesai_triase').val(),
-    //             tgl_selesai_asses: $('#tgl_selesai_asses').val(),
-    //             tgl_asses: $('#tgl_asses').val(),
-    //             tgl_plg: $('#tgl_plg').val(),
-
-
-    //             subject: $('#subyek').val(),
-    //             objek: $('#objek').val(),
-    //             anamnesa: $('#anamnesa').val(),
-    //             diagnosa: $('#diagnosa').val(),
-    //             namadpjp: $('#namadpjp').val(),
-    //             kodedpjp: $('#kodedpjp').val(),
-    //             talaksana: $('#talaksana').val(),
-    //             talaksanadpjp: $('#talaksanadpjp').val(),
-    //             riwayatpenyakit: $('#riwayatpenyakit').val(),
-
-    //             tigap: $('#tigap').val(),
-    //             tigak: $('#tigak').val(),
-    //             edukasi: $('#edukasi').val(),
-
-    //             norm: $('#norm').val(),
-    //             counter: $('#counter').val(),
-    //             kj: $('#kj').val(),
-    //             alpul: $('#alpul').val(),
-    //             alpul1: $('#alpul1').val(),
-    //             kopul: $('#kopul').val(),
-    //             kopul1: $('#kopul1').val(),
-    //             ku: $('#ku').val(),
-    //             kp: $('#kp').val(),
-    //             primary: $('#primary').val(),
-    //             secondary: $('#secondary').val(),
-    //             tglmasuk: $('#tglmasuk').val(),
-    //             tinjutt: $('#tinjutt').val(),
-    //             jammasukk: $('#jammasukk').val(),
-    //             jamper: $('#jamper').val(),
-    //             stabil: $('#stabil').val(),
-    //             tidakstabil: $('#tidakstabil').val(),
-    //             keputusanruangoperasi: $('#keputusanruangoperasi').val(),
-    //             keputusankamarjenazah: $('#keputusankamarjenazah').val(),
-    //             keputusanpulang: $('#keputusanpulang').val(),
-    //             indikasiklinislab: $('#indikasiklinislab').val(),
-    //             indikasiklinisrad: $('#indikasiklinisrad').val()
-    //         },
-    //         url: '<?= route('simpanassesmen') ?>',
-
-    //         error: function(data) {
-    //             Swal.fire({
-    //                 icon: 'error',
-    //                 title: 'Oops...',
-    //                 text: 'Sepertinya ada masalah ...',
-    //                 footer: ''
-    //             })
-    //         },
-    //         success: function(data) {
-    //             console.log(data)
-    //             if (data.kode == 500) {
-    //                 Swal.fire({
-    //                     icon: 'error',
-    //                     title: 'Oops...',
-    //                     text: data.message,
-    //                     footer: ''
-    //                 })
-    //             } else {
-    //                 Swal.fire({
-    //                     icon: 'success',
-    //                     title: 'OK',
-    //                     text: 'data berhasil disimpan',
-    //                     footer: ''
-    //                 })
-
-    //                 dashboard();
-
-    //             }
-    //         }
-    //     });
-    // });
-    // $("updateassesauto").click(function() {
-    //     var gambar = document.getElementById("myCanvas2");
-
-    //     var ctx1 = gambar.getContext("2d");
-    //     var img1 = document.getElementById("gambarnya2");
-    //     ctx1.drawImage(img1, 10, 10);
-    //     var dataUrl1 = gambar.toDataURL();
-    //     $('#gambarcoret1').val(dataUrl1)
-    //     gambar1 = $('#gambarcoret1').val()
-    //     // var data = $('.formtindakandokter').serializeArray();
-    //     var tindakandpjp = $('.formtindakandpjp').serializeArray();
-    //     var tindakanraber = $('.formtindakanraber').serializeArray();
-
-
-    //     // var tindakandpjptigap = $('.form30pdpjp').serializeArray();
-    //     // var tindakandpjptigak = $('.form30kdpjp').serializeArray();
-
-
-    //     // var tindakangp = $('.formtindakangp').serializeArray();
-    //     var datalab = $('.formlab').serializeArray();
-
-    //     var datarad = $('.formradio').serializeArray();
-    //     var rekobat = $('.formtinjutobat').serializeArray();
-    //     //triase
-    //     var kategoritriase = $("#kategoritriase:checked").val();
-    //     var jenisats = $("#jenisats:checked").val();
-    //     var jenistriase = $('#jenistriase').val();
-
-    //     var kesadaran_1 = $("#kesadaran_1:checked").val();
-    //     var kesadaran_2 = $("#kesadaran_2:checked").val();
-    //     var kesadaran_3 = $("#kesadaran_3").val();
-    //     var keluhan_triase = $("#keluhan_triase").val();
-    //     var pemfis_triase = $("#pemfis_triase").val();
-    //     var diagnosa_triase = $("#diagnosa_triase").val();
-    //     var talak_triase = $("#talak_triase").val();
-    //     var tinjut_triase = $("#tinjut_triase").val();
-    //     var si_triase = $("#si_triase").val();
-    //     var spsi1 = $("#spsi1:checked").val();
-    //     var spsi2 = $("#spsi2:checked").val();
-    //     var spsi3 = $("#spsi3:checked").val();
-    //     var spsi4 = $("#spsi4:checked").val();
-    //     var spsi5 = $("#spsi5:checked").val();
-    //     var spsi6 = $("#spsi6:checked").val();
-    //     var spsi7 = $("#spsi7:checked").val();
-    //     var spsi8 = $("#spsi8:checked").val();
-    //     var spsi9 = $("#spsi9").val();
-    //     var spsi = $("#spsi:checked").val();
-    //     //kesadaran var kesadaran1=$("#kesadaran1:checked").val(); 
-    //     var kesadaran2 = $("#kesadaran2:checked").val();
-    //     var kesadaran3 = $("#kesadaran3:checked").val();
-    //     var kesadaran4 = $("#kesadaran4:checked").val();
-    //     var kesadaran5 = $("#kesadaran5:checked").val();
-    //     var kesadaran6 = $("#kesadaran6:checked").val();
-    //     var kesadaran7 = $("#kesadaran7:checked").val();
-    //     var kesadaran8 = $("#kesadaran8:checked").val();
-    //     var kesadaran9 = $("#kesadaran9:checked").val();
-    //     var kesadaran10 = $("#kesadaran10:checked").val();
-    //     var kesadaran11 = $("#kesadaran11:checked").val();
-    //     var kesadaran12 = $("#kesadaran12:checked").val();
-    //     //jalannafas var jalannafas1=$("#jalannafas1:checked").val();
-    //     var jalannafas2 = $("#jalannafas2:checked").val();
-    //     var jalannafas3 = $("#jalannafas3:checked").val();
-    //     var jalannafas4 = $("#jalannafas4:checked").val();
-    //     var jalannafas5 = $("#jalannafas5:checked").val();
-    //     //pernafasan var upaya1=$("#upaya1:checked").val(); 
-    //     var upaya2 = $("#upaya2:checked").val();
-    //     var upaya3 = $("#upaya3:checked").val();
-    //     var upaya4 = $("#upaya4:checked").val();
-    //     var upaya5 = $("#upaya5:checked").val();
-    //     var upaya6 = $("#upaya6:checked").val();
-    //     var upaya7 = $("#upaya7:checked").val();
-    //     var upaya8 = $("#upaya8:checked").val();
-    //     //sirkulasi var sirkulasi1=$("#sirkulasi1:checked").val(); 
-    //     var sirkulasi2 = $("#sirkulasi2:checked").val();
-    //     var sirkulasi3 = $("#sirkulasi3:checked").val();
-    //     var sirkulasi4 = $("#sirkulasi4:checked").val();
-    //     var sirkulasi5 = $("#sirkulasi5:checked").val();
-    //     var sirkulasi6 = $("#sirkulasi6:checked").val();
-    //     var sirkulasi7 = $("#sirkulasi7:checked").val();
-    //     var sirkulasi8 = $("#sirkulasi8:checked").val();
-    //     var sirkulasi9 = $("#sirkulasi9:checked").val();
-    //     var sirkulasi10 = $("#sirkulasi10:checked").val();
-    //     var sirkulasi11 = $("#sirkulasi11:checked").val();
-    //     var sirkulasi12 = $("#sirkulasi12:checked").val();
-    //     var sirkulasi13 = $("#sirkulasi13:checked").val();
-    //     var sirkulasi14 = $("#sirkulasi14:checked").val();
-    //     var sirkulasi15 = $("#sirkulasi15:checked").val();
-    //     var sirkulasi16 = $("#sirkulasi16:checked").val();
-    //     var sirkulasi17 = $("#sirkulasi17:checked").val();
-    //     var sirkulasi18 = $("#sirkulasi18:checked").val();
-    //     var sirkulasi19 = $("#sirkulasi19:checked").val();
-    //     var sirkulasi20 = $("#sirkulasi20:checked").val();
-    //     var sirkulasi21 = $("#sirkulasi21:checked").val();
-    //     var sirkulasi22 = $("#sirkulasi22:checked").val();
-    //     var sirkulasi23 = $("#sirkulasi23:checked").val();
-    //     var sirkulasi24 = $("#sirkulasi24:checked").val();
-    //     var sirkulasi25 = $("#sirkulasi25:checked").val();
-    //     //gejalaspesifik var gejala1=$("#gejala1:checked").val(); 
-    //     var gejala1 = $("#gejala1:checked").val();
-
-    //     var gejala2 = $("#gejala2:checked").val();
-    //     var gejala3 = $("#gejala3:checked").val();
-    //     var gejala4 = $("#gejala4:checked").val();
-    //     var gejala5 = $("#gejala5:checked").val();
-    //     var gejala6 = $("#gejala6:checked").val();
-    //     var gejala7 = $("#gejala7:checked").val();
-    //     var gejala8 = $("#gejala8:checked").val();
-    //     var gejala9 = $("#gejala9:checked").val();
-    //     var gejala10 = $("#gejala10:checked").val();
-    //     var gejala11 = $("#gejala11:checked").val();
-    //     var gejala12 = $("#gejala12:checked").val();
-    //     var gejala13 = $("#gejala13:checked").val();
-    //     var gejala14 = $("#gejala14:checked").val();
-    //     var gejala15 = $("#gejala15:checked").val();
-    //     var gejala15 = $("#gejala15:checked").val();
-    //     var gejala17 = $("#gejala17:checked").val();
-    //     var gejala18 = $("#gejala18:checked").val();
-    //     var gejala19 = $("#gejala19:checked").val();
-    //     var gejala20 = $("#gejala20:checked").val();
-    //     var gejala21 = $("#gejala21:checked").val();
-    //     var gejala22 = $("#gejala22:checked").val();
-    //     var gejala23 = $("#gejala23:checked").val();
-    //     var gejala24 = $("#gejala24:checked").val();
-    //     var gejala25 = $("#gejala25:checked").val();
-    //     var gejala26 = $("#gejala26:checked").val();
-    //     var gejala27 = $("#gejala27:checked").val();
-    //     var gejala28 = $("#gejala28:checked").val();
-    //     var gejala29 = $("#gejala29:checked").val();
-    //     var ats1lain = $('#ats1lain').val()
-    //     var ats2lain = $('#ats2lain').val()
-    //     var ats3lain = $('#ats3lain').val()
-    //     var ats4lain = $('#ats4lain').val()
-    //     var ats5lain = $('#ats5lain').val()
-
-    //     //triase
-    //     var ku = $('#ku').val()
-    //     var sumberdata = $('#sumberdata:checked').val()
-    //     var macamkasus = $('#macamkasus:checked').val()
-    //     var trauma = $('#trauma').val()
-    //     var tgl_msk_skrining = $('#tgl_msk_skrining').val()
-    //     var tgl_kunjungan = $('#tgl_kunjungan').val()
-    //     var tgl_input_triase = $('#tgl_input_triase').val()
-    //     var tgl_selesai_triase = $('#tgl_selesai_triase').val()
-    //     var tgl_selesai_asses = $('#tgl_selesai_asses').val()
-    //     var tgl_asses = $('#tgl_asses').val()
-    //     var tgl_plg = $('#tgl_plg').val()
-
-
-    //     var subject = $('#subyek').val()
-    //     var objek = $('#objek').val()
-    //     var primary = $('#primary').val()
-    //     var secondary = $('#secondary').val()
-    //     var anamnesa = $('#anamnesa').val()
-    //     var riwayatpenyakit = $('#riwayatpenyakit').val()
-
-    //     var diagnosa = $('#diagnosa').val()
-    //     var namadpjp = $('#namadpjp').val()
-    //     var kodedpjp = $('#kodedpjp').val()
-
-    //     var talaksana = $('#talaksana').val()
-    //     var talaksanadpjp = $('#talaksanadpjp').val()
-
-    //     var tigap = $('#tigap').val()
-    //     var tigak = $('#tigak').val()
-    //     var edukasi = $('#edukasi').val()
-
-    //     var norm = $('#norm').val()
-    //     var kj = $('#kj').val()
-    //     var kp = $('#kp').val()
-    //     var counter = $('#counter').val()
-    //     var tglmasuk = $('#tglmasuk').val()
-    //     var alpul = $('#alpul').val()
-    //     var alpul1 = $('#alpul1').val()
-    //     var kopul = $('#kopul').val()
-    //     var kopul1 = $('#kopul1').val()
-    //     var tinjutt = $('#tinjutt').val()
-    //     var jammasukk = $('#jammasukk').val()
-    //     var jamper = $('#jamper').val()
-    //     var stabil = $('#stabil').val()
-    //     var tidakstabil = $('#tidakstabil').val()
-    //     var keputusanruangoperasi = $('#keputusanruangoperasi').val()
-    //     var keputusankamarjenazah = $('#keputusankamarjenazah').val()
-    //     var keputusanpulang = $('#keputusanpulang').val()
-    //     var indikasiklinislab = $('#indikasiklinislab').val()
-    //     var indikasiklinisrad = $('#indikasiklinisrad').val()
-
-
-    //     $.ajax({
-    //         async: true,
-    //         type: 'post',
-    //         dataType: 'json',
-    //         data: {
-    //             _token: "{{ csrf_token() }}",
-    //             // data: JSON.stringify(data),
-    //             tindakandpjp: JSON.stringify(tindakandpjp),
-    //             tindakanraber: JSON.stringify(tindakanraber),
-
-
-    //             // tindakandpjptigap: JSON.stringify(tindakandpjptigap),
-    //             // tindakandpjptigak: JSON.stringify(tindakandpjptigak),
-
-
-    //             // tindakangp: JSON.stringify(tindakangp),
-    //             datalab: JSON.stringify(datalab),
-
-    //             datarad: JSON.stringify(datarad),
-    //             rekobat: JSON.stringify(rekobat),
-    //             //triase
-    //             kategoritriase: $("#kategoritriase:checked").val(),
-    //             // bedah : $("#bedah:checked").val(),
-    //             // obgyn : $("#obgyn:checked").val(),
-    //             // anak : $("#anak:checked").val(),
-    //             jenisats: $("#jenisats:checked").val(),
-    //             jenistriase: $('#jenistriase').val(),
-    //             gambar1: $('#gambarcoret1').val(),
-
-    //             kesadaran_1: $("#kesadaran_1:checked").val(),
-    //             kesadaran_2: $("#kesadaran_2:checked").val(),
-    //             kesadaran_3: $("#kesadaran_3").val(),
-    //             keluhan_triase: $("#keluhan_triase").val(),
-    //             pemfis_triase: $("#pemfis_triase").val(),
-    //             diagnosa_triase: $("#diagnosa_triase").val(),
-    //             talak_triase: $("#talak_triase").val(),
-    //             tinjut_triase: $("#tinjut_triase").val(),
-    //             si_triase: $("#si_triase").val(),
-    //             spsi1: $("#spsi1:checked").val(),
-    //             spsi2: $("#spsi2:checked").val(),
-    //             spsi3: $("#spsi3:checked").val(),
-    //             spsi4: $("#spsi4:checked").val(),
-    //             spsi5: $("#spsi5:checked").val(),
-    //             spsi6: $("#spsi6:checked").val(),
-    //             spsi7: $("#spsi7:checked").val(),
-    //             spsi8: $("#spsi8:checked").val(),
-    //             spsi9: $("#spsi9").val(),
-    //             spsi: $("#spsi:checked").val(),
-    //             //kesadaran
-    //             kesadaran1: $("#kesadaran1:checked").val(),
-    //             kesadaran2: $("#kesadaran2:checked").val(),
-    //             kesadaran3: $("#kesadaran3:checked").val(),
-    //             kesadaran4: $("#kesadaran4:checked").val(),
-    //             kesadaran5: $("#kesadaran5:checked").val(),
-    //             kesadaran6: $("#kesadaran6:checked").val(),
-    //             kesadaran7: $("#kesadaran7:checked").val(),
-    //             kesadaran8: $("#kesadaran8:checked").val(),
-    //             kesadaran9: $("#kesadaran9:checked").val(),
-    //             kesadaran10: $("#kesadaran10:checked").val(),
-    //             kesadaran11: $("#kesadaran11:checked").val(),
-    //             kesadaran12: $("#kesadaran12:checked").val(),
-
-    //             //jalannafas
-    //             jalannafas1: $("#jalannafas1:checked").val(),
-    //             jalannafas2: $("#jalannafas2:checked").val(),
-    //             jalannafas3: $("#jalannafas3:checked").val(),
-    //             jalannafas4: $("#jalannafas4:checked").val(),
-    //             jalannafas5: $("#jalannafas5:checked").val(),
-
-    //             //pernafasan
-    //             upaya1: $("#upaya1:checked").val(),
-    //             upaya2: $("#upaya2:checked").val(),
-    //             upaya3: $("#upaya3:checked").val(),
-    //             upaya4: $("#upaya4:checked").val(),
-    //             upaya5: $("#upaya5:checked").val(),
-    //             upaya6: $("#upaya6:checked").val(),
-    //             upaya7: $("#upaya7:checked").val(),
-    //             upaya8: $("#upaya8:checked").val(),
-
-    //             //sirkulasi
-    //             sirkulasi1: $("#sirkulasi1:checked").val(),
-    //             sirkulasi2: $("#sirkulasi2:checked").val(),
-    //             sirkulasi3: $("#sirkulasi3:checked").val(),
-    //             sirkulasi4: $("#sirkulasi4:checked").val(),
-    //             sirkulasi5: $("#sirkulasi5:checked").val(),
-    //             sirkulasi6: $("#sirkulasi6:checked").val(),
-    //             sirkulasi7: $("#sirkulasi7:checked").val(),
-    //             sirkulasi8: $("#sirkulasi8:checked").val(),
-    //             sirkulasi9: $("#sirkulasi9:checked").val(),
-    //             sirkulasi10: $("#sirkulasi10:checked").val(),
-    //             sirkulasi11: $("#sirkulasi11:checked").val(),
-    //             sirkulasi12: $("#sirkulasi12:checked").val(),
-    //             sirkulasi13: $("#sirkulasi13:checked").val(),
-    //             sirkulasi14: $("#sirkulasi14:checked").val(),
-    //             sirkulasi15: $("#sirkulasi15:checked").val(),
-    //             sirkulasi16: $("#sirkulasi16:checked").val(),
-    //             sirkulasi17: $("#sirkulasi17:checked").val(),
-    //             sirkulasi18: $("#sirkulasi18:checked").val(),
-    //             sirkulasi19: $("#sirkulasi19:checked").val(),
-    //             sirkulasi20: $("#sirkulasi20:checked").val(),
-    //             sirkulasi21: $("#sirkulasi21:checked").val(),
-    //             sirkulasi22: $("#sirkulasi22:checked").val(),
-    //             sirkulasi23: $("#sirkulasi23:checked").val(),
-    //             sirkulasi24: $("#sirkulasi24:checked").val(),
-    //             sirkulasi25: $("#sirkulasi25:checked").val(),
-
-    //             //gejalaspesifik
-    //             gejala1: $("#gejala1:checked").val(),
-    //             gejala2: $("#gejala2:checked").val(),
-    //             gejala3: $("#gejala3:checked").val(),
-    //             gejala4: $("#gejala4:checked").val(),
-    //             gejala5: $("#gejala5:checked").val(),
-    //             gejala6: $("#gejala6:checked").val(),
-    //             gejala7: $("#gejala7:checked").val(),
-    //             gejala8: $("#gejala8:checked").val(),
-    //             gejala9: $("#gejala9:checked").val(),
-    //             gejala10: $("#gejala10:checked").val(),
-    //             gejala11: $("#gejala11:checked").val(),
-    //             gejala12: $("#gejala12:checked").val(),
-    //             gejala13: $("#gejala13:checked").val(),
-    //             gejala14: $("#gejala14:checked").val(),
-    //             gejala15: $("#gejala15:checked").val(),
-    //             gejala16: $("#gejala16:checked").val(),
-    //             gejala17: $("#gejala17:checked").val(),
-    //             gejala18: $("#gejala18:checked").val(),
-    //             gejala19: $("#gejala19:checked").val(),
-    //             gejala20: $("#gejala20:checked").val(),
-    //             gejala21: $("#gejala21:checked").val(),
-    //             gejala22: $("#gejala22:checked").val(),
-    //             gejala23: $("#gejala23:checked").val(),
-    //             gejala24: $("#gejala24:checked").val(),
-    //             gejala25: $("#gejala25:checked").val(),
-    //             gejala26: $("#gejala26:checked").val(),
-    //             gejala27: $("#gejala27:checked").val(),
-    //             gejala28: $("#gejala28:checked").val(),
-    //             gejala29: $("#gejala29:checked").val(),
-    //             ats1lain: $('#ats1lain').val(),
-    //             ats2lain: $('#ats2lain').val(),
-    //             ats3lain: $('#ats3lain').val(),
-    //             ats4lain: $('#ats4lain').val(),
-    //             ats5lain: $('#ats5lain').val(),
-
-
-    //             //triase
-    //             sumberdata: $('#sumberdata:checked').val(),
-    //             macamkasus: $('#macamkasus:checked').val(),
-    //             trauma: $('#trauma').val(),
-    //             tgl_msk_skrining: $('#tgl_msk_skrining').val(),
-    //             tgl_kunjungan: $('#tgl_kunjungan').val(),
-    //             tgl_input_triase: $('#tgl_input_triase').val(),
-    //             tgl_selesai_triase: $('#tgl_selesai_triase').val(),
-    //             tgl_selesai_asses: $('#tgl_selesai_asses').val(),
-    //             tgl_asses: $('#tgl_asses').val(),
-    //             tgl_plg: $('#tgl_plg').val(),
-
-
-    //             subject: $('#subyek').val(),
-    //             objek: $('#objek').val(),
-    //             anamnesa: $('#anamnesa').val(),
-    //             diagnosa: $('#diagnosa').val(),
-    //             namadpjp: $('#namadpjp').val(),
-    //             kodedpjp: $('#kodedpjp').val(),
-    //             talaksana: $('#talaksana').val(),
-    //             talaksanadpjp: $('#talaksanadpjp').val(),
-    //             riwayatpenyakit: $('#riwayatpenyakit').val(),
-
-    //             tigap: $('#tigap').val(),
-    //             tigak: $('#tigak').val(),
-    //             edukasi: $('#edukasi').val(),
-
-    //             norm: $('#norm').val(),
-    //             counter: $('#counter').val(),
-    //             kj: $('#kj').val(),
-    //             alpul: $('#alpul').val(),
-    //             alpul1: $('#alpul1').val(),
-    //             kopul: $('#kopul').val(),
-    //             kopul1: $('#kopul1').val(),
-    //             ku: $('#ku').val(),
-    //             kp: $('#kp').val(),
-    //             primary: $('#primary').val(),
-    //             secondary: $('#secondary').val(),
-    //             tglmasuk: $('#tglmasuk').val(),
-    //             tinjutt: $('#tinjutt').val(),
-    //             jammasukk: $('#jammasukk').val(),
-    //             jamper: $('#jamper').val(),
-    //             stabil: $('#stabil').val(),
-    //             tidakstabil: $('#tidakstabil').val(),
-    //             keputusanruangoperasi: $('#keputusanruangoperasi').val(),
-    //             keputusankamarjenazah: $('#keputusankamarjenazah').val(),
-    //             keputusanpulang: $('#keputusanpulang').val(),
-    //             indikasiklinislab: $('#indikasiklinislab').val(),
-    //             indikasiklinisrad: $('#indikasiklinisrad').val()
-    //         },
-    //         url: '<?= route('updateassemen') ?>',
-
-    //         error: function(data) {
-    //             Swal.fire({
-    //                 icon: 'error',
-    //                 title: 'Oops...',
-    //                 text: 'Sepertinya ada masalah ...',
-    //                 footer: ''
-    //             })
-    //         },
-    //         success: function(data) {
-    //             console.log(data)
-    //             if (data.kode == 500) {
-    //                 Swal.fire({
-    //                     icon: 'error',
-    //                     title: 'Oops...',
-    //                     text: data.message,
-    //                     footer: ''
-    //                 })
-    //             } else {
-    //                 Swal.fire({
-    //                     icon: 'success',
-    //                     title: 'OK',
-    //                     text: 'data berhasil disimpan',
-    //                     footer: ''
-    //                 })
-
-    //                 dashboard();
-
-    //             }
-    //         }
-    //     });
-    // });
-
-
-
-    // $(".returorderrad").click(function() {
-    //     var $row = $(this).closest("tr");
-    //     var kodepenjamin = $row.find(".kodepenjamin").text();
-    //     var kodekunjungan = $row.find(".kodekunjungan").text();
-    //     var counter = $row.find(".counter").text();
-    //     var qty = $row.find(".qty").text();
-    //     var statuspembayaran = $row.find(".statuspembayaran").text();
-    //     var alamat = $row.find(".alamat").text();
-    //     var iddet = $row.find(".iddet").text();
-    //     var accnumber = $row.find(".accnumber").text();
-    //     var idlayanandetail = $row.find(".idlayanandetail").text();
-    //     var kodeheader = $row.find(".kodeheader").text();
-    //     var idhed = $row.find(".idhed").text();
-    //     var tglinput = $row.find(".tgl_input").text();
-    //     var norm = $row.find(".norm").text();
-    //     var namatarif = $row.find(".namatarif").text();
-
-    //     var gt = $row.find(".gt").text();
-    //     Swal.fire({
-    //         title: "Yakin RETUR data?",
-    //         icon: 'warning',
-    //         showCancelButton: true,
-    //         confirmButtonColor: '#3085d6',
-    //         confirmButtonText: 'Ya',
-    //         cancelButtonColor: '#d33',
-    //         cancelButtonText: "Batal"
-
-    //     }).then(result => {
-    //         //jika klik ya maka arahkan ke proses.php
-    //         if (result.isConfirmed) {
-    //             $.ajax({
-    //                 async: true,
-    //                 type: 'post',
-    //                 dataType: 'json',
-    //                 data: {
-    //                     _token: "{{ csrf_token() }}",
-    //                     kodepenjamin,
-    //                     kodekunjungan,
-    //                     counter,
-    //                     qty,
-    //                     statuspembayaran,
-    //                     alamat,
-    //                     iddet,
-    //                     accnumber,
-    //                     idlayanandetail,
-    //                     kodeheader,
-    //                     idhed,
-    //                     tglinput,
-    //                     norm,
-    //                     namatarif,
-    //                     gt
-    //                 },
-
-    //                 error: function(data) {
-    //                     spinner.hide()
-    //                     Swal.fire({
-    //                         icon: 'error',
-    //                         title: 'Ooops....',
-    //                         text: 'Sepertinya ada masalah......',
-    //                         footer: ''
-    //                     })
-    //                 },
-    //                 success: function(data) {
-    //                     spinner.hide()
-    //                     Swal.fire({
-    //                         icon: 'success',
-    //                         title: 'OK',
-    //                         text: data.message,
-    //                         footer: ''
-    //                     })
-    //                     ambildata()
-    //                 }
-    //             });
-    //         }
-    //     })
-    //     return false;
-    // });
-
-
+   
     //hasil lab
     // Get the modal
     var modal = document.getElementById("hasillab");

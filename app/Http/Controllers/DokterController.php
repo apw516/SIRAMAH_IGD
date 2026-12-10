@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Carbon\Carbon;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
-
+use Barryvdh\Snappy\Facades\SnappyPdf;
 
 use function Laravel\Prompts\select;
 
@@ -500,35 +500,6 @@ class DokterController extends Controller
             AND a.tgl_masuk < ?
             AND a.status_kunjungan NOT IN (8,11)
             AND a.kode_unit = ?', [$now, $tgl_masuk_1, $unit]);
-        // if ($pasienigd == null) {
-
-        //     $pasienigd = DB::select('SELECT DISTINCT
-        // e.diagnosa_kerja AS DIAGX
-        // ,a.no_rm
-        // ,IFNULL(d.nama_perawat,"") AS nama_perawat
-        // ,IFNULL(e.nama_paramedis,"") AS nama_paramedis
-        // ,IFNULL(e.nama_paramedis2,"") AS nama_paramedis2
-
-        // ,fc_nama_px(a.no_rm) AS nama_px
-        // ,a.tgl_masuk
-        // ,fc_NAMA_PARAMEDIS1(a.kode_paramedis) nama_dpjp
-        // ,a.kode_penjamin
-        // ,a.kode_kunjungan
-        // ,a.kelas
-        // ,a.kelas AS KELAS_UNIT
-        // ,a.counter
-        // ,b.jenis_kelamin
-
-        // FROM ts_kunjungan a
-        // INNER JOIN mt_pasien b ON b.no_rm = a.no_rm
-        // LEFT OUTER JOIN di_pasien_diagnosa_frunit c ON c.kode_kunjungan = a.kode_kunjungan 
-        // LEFT OUTER JOIN erm_cppt_perawat d ON d.kode_kunjungan = a.kode_kunjungan
-        // LEFT OUTER JOIN	erm_cppt_dokter e ON e.kode_kunjungan = a.kode_kunjungan
-        // where Date(a.tgl_masuk) = ?
-        // and a.status_kunjungan NOT IN (8,11)
-        // and a.kode_unit = ?', [$now, $unit]);
-        // }
-
         return view(
             'dokter.asses',
             [
@@ -1417,12 +1388,8 @@ class DokterController extends Controller
         $counter = $request->counter;
         $unit = $request->unit;
         // dd($unit);
-
         $nama = auth()->user()->nama;
         $kgp = auth()->user()->kode_paramedis;
-
-
-
         $now = Carbon::now()->format('Y-m-d H:i:s');
         $time = Carbon::now()->format('H:i:s');
         $kunjungan = DB::select('SELECT a.`tgl_masuk`FROM ts_kunjungan a WHERE a.kode_kunjungan = ?', [$kj]);
@@ -1562,12 +1529,10 @@ class DokterController extends Controller
             AND b.act = 1 
             AND b.kelas_tarif = 1');
 
-
         $diagnosa = DB::select('SELECT * FROM mt_jenis_diagnosa_medis');
         $alasanplg  = DB::select('SELECT * FROM mt_alasan_pulang');
         $ttv = DB::select('SELECT tekanan_darah, sumber_data, frekuensi_nafas, keadaan_umum, kesadaran, frekuensi_nadi, suhu, berat_badan, umur, GCS, SPO2 FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
-        $assesdok = DB::select('SELECT * FROM erm_cppt_dokter WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
-
+        $assesdok = DB::select('SELECT * FROM erm_cppt_dokter WHERE no_rm = ? AND kode_kunjungan = ? order by id DESC', [$norm, $kj]);        
         // $tindakan = DB::select('SELECT * FROM erm_tindakan_kedokteran WHERE no_rm = ? AND kode_kunjungan = ?', [$norm, $kj]);
         // $assesper = DB::select('SELECT * FROM erm_cppt_perawat
         //   WHERE no_rm = ? AND kode_kunjungan = ?', [$request->norm, $request->kj]);
@@ -1576,16 +1541,7 @@ class DokterController extends Controller
 
         $triase = DB::select('SELECT * FROM ts_triase
            WHERE no_rm = ? AND kode_kunjungan = ? AND STATUS= 1 ', [$norm, $kj]);
-        //    dd($triase);
-        // if($triase == NULL){
-        //     $
-        // }
-        // $dpjp = DB::select('SELECT 
-        //             a.kode_paramedis,
-        //             a.nama_paramedis
-        //             FROM mt_paramedis a
-        //             WHERE a.spesialis LIKE "%spesialis%"
-        //             AND a.act = 1');
+    
         $dpjp = DB::select('SELECT 
                     a.kode_paramedis,
                     a.nama_paramedis
@@ -1597,8 +1553,8 @@ class DokterController extends Controller
         a.id,
         a.status_raber,
         a.tindakan_kedokteran
-     FROM erm_tindakan_kedokteran a
-     WHERE a.kode_kunjungan = ?
+        FROM erm_tindakan_kedokteran a
+        WHERE a.kode_kunjungan = ?
        AND a.status = 1
        AND a.tindakan_kedokteran IS NOT NULL', [$kj]);
         $riwayattindakandpjp30p = DB::select('SELECT 
@@ -1619,6 +1575,7 @@ class DokterController extends Controller
        AND a.tiga_kedua IS NOT NULL ', [$kj]);
         // dd($riwayattindakandpjp);
         $tindakanigd = DB::select("CALL SP_PANGGIL_TARIF_TINDAKAN_RS_2024_IGD('1','','')");
+
         $riwayatordergp = DB::select('SELECT
         a.no_rm,
         a.kode_layanan_header,
@@ -1637,27 +1594,19 @@ class DokterController extends Controller
         AND b.satus_order = "1"', ['1002', $request->kj]);
         $ruang = DB::select('SELECT kode_unit,nama_unit FROM mt_unit WHERE kode_unit  LIKE "%20%" AND act = 1');
         // dd($unit);
-        return view(
-            'dokter.formermdokter',
-            [
+        return view('ermdokter_V2.indexdokter',[
                 'title' => 'SiRAMAH DOKTER',
                 'layananlab' => $layananlab,
                 'riwayattindakandpjp' => $riwayattindakandpjp,
-
                 'riwayattindakandpjp30p' => $riwayattindakandpjp30p,
                 'riwayattindakandpjp30k' => $riwayattindakandpjp30k,
-
                 'kunjungan' => $kunjungan,
                 'tgl_msk_skrining' => $tgl_msk_skrining,
-
-
-
                 'riwayatobat' => $riwayatobat,
                 'tindakanigd' => $tindakanigd,
                 'ruang' => $ruang,
                 'riwayatrekonobat' => $riwayatrekonobat,
                 'riwayatordergp' => $riwayatordergp,
-
                 'layanan' => $layanan,
                 'diagnosa' => $diagnosa,
                 'alasanpulang' => $alasanplg,
@@ -1665,7 +1614,6 @@ class DokterController extends Controller
                 'kritislab' => $kritislab,
                 'kritisrad' => $kritisrad,
                 'assesdok' => $assesdok,
-
                 'kelas' => $kelas,
                 'kp' => $kp,
                 'ku' => $ku,
@@ -1675,7 +1623,6 @@ class DokterController extends Controller
                 'norm' => $norm,
                 'nama' => $nama,
                 'kgp' => $kgp,
-
                 'triase' => $triase,
                 'time' => $time,
                 'assesper' => $assesper,
@@ -1684,14 +1631,64 @@ class DokterController extends Controller
                 'cek' => $cek,
                 'cekpa' => $cekpa,
                 'riwayatorderrad' => $riwayatorderrad,
-                // 'tindakan' => $tindakan,
                 'dpjp' => $dpjp,
-
                 'riwayatorderlab' => $riwayatorderlab
+            ]);
+        // return view(
+        //     'dokter.formermdokter',
+        //     [
+        //         'title' => 'SiRAMAH DOKTER',
+        //         'layananlab' => $layananlab,
+        //         'riwayattindakandpjp' => $riwayattindakandpjp,
+
+        //         'riwayattindakandpjp30p' => $riwayattindakandpjp30p,
+        //         'riwayattindakandpjp30k' => $riwayattindakandpjp30k,
+
+        //         'kunjungan' => $kunjungan,
+        //         'tgl_msk_skrining' => $tgl_msk_skrining,
 
 
-            ]
-        );
+
+        //         'riwayatobat' => $riwayatobat,
+        //         'tindakanigd' => $tindakanigd,
+        //         'ruang' => $ruang,
+        //         'riwayatrekonobat' => $riwayatrekonobat,
+        //         'riwayatordergp' => $riwayatordergp,
+
+        //         'layanan' => $layanan,
+        //         'diagnosa' => $diagnosa,
+        //         'alasanpulang' => $alasanplg,
+        //         'ttv' => $ttv,
+        //         'kritislab' => $kritislab,
+        //         'kritisrad' => $kritisrad,
+        //         'assesdok' => $assesdok,
+
+        //         'kelas' => $kelas,
+        //         'kp' => $kp,
+        //         'ku' => $ku,
+        //         'unit' => $unit,
+        //         'kj' => $kj,
+        //         'now' => $now,
+        //         'norm' => $norm,
+        //         'nama' => $nama,
+        //         'kgp' => $kgp,
+
+        //         'triase' => $triase,
+        //         'time' => $time,
+        //         'assesper' => $assesper,
+        //         'counter' => $counter,
+        //         'cek1' => $cek1,
+        //         'cek' => $cek,
+        //         'cekpa' => $cekpa,
+        //         'riwayatorderrad' => $riwayatorderrad,
+        //         // 'tindakan' => $tindakan,
+        //         'dpjp' => $dpjp,
+
+        //         'riwayatorderlab' => $riwayatorderlab
+
+
+        //     ]
+        // );
     }
 
     public function caridiagnosa(Request $request)
@@ -2276,7 +2273,6 @@ class DokterController extends Controller
 
         //triase
         try {
-
             $triase = ts_triase::create([
                 'no_rm' => $norm,
                 'kode_kunjungan' => $kj,
@@ -5195,82 +5191,64 @@ class DokterController extends Controller
 
         //assesmentdokter
         try {
-            $cekcpp = DB::select('SELECT status FROM erm_cppt_dokter WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
-            //ada
-            if ($cekcpp[0]->status == 1) {
-                $cekcpp = DB::select('UPDATE erm_cppt_dokter SET status = "3"  WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
-
-                $assesmen = erm_cppt_dokter::create([
-                    'id_cppt_dokter' => $user,
-                    'tgl_kunjungan' => $request->tglmasuk,
-                    'tgl_input' => $request->tgl_input,
-                    'tgl_asses' => $request->tgl_asses,
-                    'tgl_selesai_asses' => $request->tgl_selesai_asses,
-
-
-                    'tgl_plg' => $request->tgl_plg,
-
-                    'kode_unit' => $unit,
-                    'kode_kunjungan' => $request->kj,
-                    'no_rm' => $request->norm,
-                    'sumber_data' => $request->sumberdata,
-                    'macam_kasus' => $request->macamkasus,
-                    'keluhan_utama' => $request->subject,
-                    'trauma' => $request->trauma,
-                    'anamnesa' => $request->anamnesa,
-                    'tata_laksana' => $request->talaksana,
-                    'tata_laksana_dpjp' => $request->talaksanadpjp,
-                    // 'kode_dpjp' => $request->kodedpjp,
-                    // 'nama_dpjp' => $request->namadpjp,
-                    'riwayat_penyakit' => $request->riwayatpenyakit,
-                    'tiga_pertama' => $request->tigap,
-                    'tiga_kedua' => $request->tigak,
-                    'edukasi' => $request->edukasi,
-
-                    'diagnosa_kerja' => $request->diagnosa,
-                    'keputusan_ruang' => $request->tinjutt,
-                    'jam_ruang' => $request->jammasukk,
-                    'kirim_ruang' => $request->jamper,
-                    'stabil' => $request->stabil,
-                    'tidak_stabil' => $request->tidakstabil,
-                    'jam_ro' => $request->keputusanruangoperasi,
-                    'jam_km' => $request->keputusankamarjenazah,
-                    'jam_plg' => $request->keputusanpulang,
-
-
-
-
-                    'cara_pulang' => $request->alpul . ' ' . $request->alpul1,
-                    'keadaan_pulang' => $request->kopul . ' ' . $request->kopul1,
-                    'primary_survey' => $request->primary,
-                    'secondary_survey' => $request->secondary,
-                    'pemfis_sistemik_1' => $request->pemfis_sistemik_1,
-                    'pemfis_sistemik_2' => $request->pemfis_sistemik_2,
-                    'pemfis_sistemik_3' => $request->pemfis_sistemik_3,
-                    'pemfis_mata' => $request->pemfis_mata,
-                    'pemfis_bahu' => $request->pemfis_bahu,
-                    'pemfis_leher' => $request->pemfis_leher,
-                    'pemfis_dada' => $request->pemfis_dada,
-                    'pemfis_perut' => $request->pemfis_perut,
-                    'pemfis_punggung' => $request->pemfis_punggung,
-                    'pemfis_tangan' => $request->pemfis_tangan,
-                    'pemfis_kaki' => $request->pemfis_kaki,
-                    'pemfis_lainya' => $request->pemfis_lainya,
-
-                    'kode_paramedis2' => $kp,
-                    'nama_paramedis2' => $name,
-                    'is_ranap' => $kondisi,
-                    'status' => '1',
-                    'create_at' => $now
-
-
-                ]);
-            }
-
-            // $update = DB::select('UPDATE erm_cppt_dokter SET id_cppt_dokter = ?, tgl_input_2 = ?, sumber_data = ?, macam_kasus = ?, keluhan_utama = ?, trauma = ?,anamnesa = ?,tata_laksana = ?,  riwayat_penyakit = ?, tiga_pertama = ?, tiga_kedua = ?, diagnosa_kerja = ?,cara_pulang = ? ,keadaan_pulang = ?, primary_survey = ?,secondary_survey = ?, kode_paramedis_2 = ?, nama_paramedis2 = ?, is_ranap = ?, status = 2 WHERE no_rm = ? AND kode_kunjungan = ?', [$user, $now, $request->sumberdata, $request->macamkasus, $request->subject, $request->trauma, $request->anamnesa, $request->talaksana, $request->riwayatpenyakit, $request->tigap, $request->tigak, $request->diagnosa, $request->alpul . ' ' . $request->alpul1, $request->kopul . ' ' . $request->kopul1, $request->primary, $request->secondary, $kp, $name, $kondisi, $norm, $kj]);
-
-
-            // $updatee = DB::select('UPDATE ts_kunjungan SET diagx = ? WHERE no_rm = ? AND kode_kunjungan = ?', [$request->anamnesa, $norm, $kj]);
+            $assesmen = erm_cppt_dokter::updateOrCreate(
+                    [
+                        'kode_kunjungan' => $request->kj,
+                    ],
+                    [
+                        'id_cppt_dokter'     => $user,
+                        'tgl_kunjungan'      => $request->tglmasuk,
+                        'tgl_input'          => $request->tgl_input,
+                        'tgl_asses'          => $request->tgl_asses,
+                        'tgl_selesai_asses'  => $request->tgl_selesai_asses,
+                        'tgl_plg'            => $request->tgl_plg,
+                        'kode_unit'          => $unit,
+                        'no_rm'              => $request->norm,
+                        'sumber_data'        => $request->sumberdata,
+                        'macam_kasus'        => $request->macamkasus,
+                        'keluhan_utama'      => $request->subject,
+                        'trauma'             => $request->trauma,
+                        'anamnesa'           => $request->anamnesa,
+                        'tata_laksana'       => $request->talaksana,
+                        'tata_laksana_dpjp'  => $request->talaksanadpjp,
+                        // 'kode_dpjp' => $request->kodedpjp,
+                        // 'nama_dpjp' => $request->namadpjp,
+                        'riwayat_penyakit'   => $request->riwayatpenyakit,
+                        'tiga_pertama'       => $request->tigap,
+                        'tiga_kedua'         => $request->tigak,
+                        'edukasi'            => $request->edukasi,
+                        'diagnosa_kerja'     => $request->diagnosa,
+                        'keputusan_ruang'    => $request->tinjutt,
+                        'jam_ruang'          => $request->jammasukk,
+                        'kirim_ruang'        => $request->jamper,
+                        'stabil'             => $request->stabil,
+                        'tidak_stabil'       => $request->tidakstabil,
+                        'jam_ro'             => $request->keputusanruangoperasi,
+                        'jam_km'             => $request->keputusankamarjenazah,
+                        'jam_plg'            => $request->keputusanpulang,
+                        'cara_pulang'        => trim($request->alpul . ' ' . $request->alpul1),
+                        'keadaan_pulang'     => trim($request->kopul . ' ' . $request->kopul1),
+                        'primary_survey'     => $request->primary,
+                        'secondary_survey'   => $request->secondary,
+                        'pemfis_sistemik_1'  => $request->pemfis_sistemik_1,
+                        'pemfis_sistemik_2'  => $request->pemfis_sistemik_2,
+                        'pemfis_sistemik_3'  => $request->pemfis_sistemik_3,
+                        'pemfis_mata'        => $request->pemfis_mata,
+                        'pemfis_bahu'        => $request->pemfis_bahu,
+                        'pemfis_leher'       => $request->pemfis_leher,
+                        'pemfis_dada'        => $request->pemfis_dada,
+                        'pemfis_perut'       => $request->pemfis_perut,
+                        'pemfis_punggung'    => $request->pemfis_punggung,
+                        'pemfis_tangan'      => $request->pemfis_tangan,
+                        'pemfis_kaki'        => $request->pemfis_kaki,
+                        'pemfis_lainya'      => $request->pemfis_lainya,
+                        'kode_paramedis2'    => $kp,
+                        'nama_paramedis2'    => $name,
+                        'is_ranap'           => $kondisi,
+                        'status'             => '1',
+                        'create_at'          => $now,
+                    ]
+                );
         } catch (\Exception $e) {
             $back = [
                 'kode' => 200,
@@ -5288,23 +5266,18 @@ class DokterController extends Controller
 
         //triase
         try {
-            $cekcpp = DB::select('SELECT status FROM ts_triase WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
-            //ada
-     
-            if ($cekcpp[0]->status == 1) {
-                $cekcpp = DB::select('UPDATE ts_triase SET status = "3"  WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
-
-                 $triase = ts_triase::create([
-                'no_rm' => $norm,
+          $triase = ts_triase::updateOrCreate(
+            [
                 'kode_kunjungan' => $kj,
+            ],
+            [
+                'no_rm' => $norm,
                 'keluhan_utama' => $request->keluhan_triase,
                 'pemeriksaan_fisik' => $request->pemfis_triase,
                 'diagnosa_triase' => $request->diagnosa_triase,
                 'tata_laksana' => $request->talak_triase,
                 'tindak_lanjut' => $request->tinjut_triase,
                 'sumber_informasi' => $request->si_triase,
-                'kategori_triase' => $request->kategoritriase,
-                'pemeriksaan_triase' => $request->jenisats,
                 'kategori_triase' => $request->kategoritriase,
                 'pemeriksaan_triase' => $request->jenisats,
                 'kesadaran_1' => $request->kesadaran_1,
@@ -5373,7 +5346,6 @@ class DokterController extends Controller
                 'sirkulasi24' => $request->sirkulasi24,
                 'sirkulasi25' => $request->sirkulasi25,
                 'sirkulasi26' => $request->sirkulasi26,
-
                 'gejala_respirasi1' => $request->gejala1,
                 'gejala_respirasi2' => $request->gejala2,
                 'gejala_respirasi3' => $request->gejala3,
@@ -5414,15 +5386,15 @@ class DokterController extends Controller
                 'kardio9' => $request->kardio9,
                 'kardio10' => $request->kardio10,
                 'kardio11' => $request->kardio11,
-                'pernafasan1 ' => $request->pernafasan1,
-                'pernafasan2 ' => $request->pernafasan2,
-                'pernafasan3 ' => $request->pernafasan3,
-                'pernafasan4 ' => $request->pernafasan4,
-                'pernafasan5 ' => $request->pernafasan5,
-                'pernafasan6 ' => $request->pernafasan6,
-                'pernafasan7 ' => $request->pernafasan7,
-                'pernafasan8 ' => $request->pernafasan8,
-                'pernafasan9 ' => $request->pernafasan9,
+                'pernafasan1' => $request->pernafasan1,
+                'pernafasan2' => $request->pernafasan2,
+                'pernafasan3' => $request->pernafasan3,
+                'pernafasan4' => $request->pernafasan4,
+                'pernafasan5' => $request->pernafasan5,
+                'pernafasan6' => $request->pernafasan6,
+                'pernafasan7' => $request->pernafasan7,
+                'pernafasan8' => $request->pernafasan8,
+                'pernafasan9' => $request->pernafasan9,
                 'pernafasan10' => $request->pernafasan10,
                 'pernafasan11' => $request->pernafasan11,
                 'pernafasan12' => $request->pernafasan12,
@@ -5433,16 +5405,15 @@ class DokterController extends Controller
                 'pernafasan17' => $request->pernafasan17,
                 'pernafasan18' => $request->pernafasan18,
                 'pernafasan19' => $request->pernafasan19,
-
-                'lain1 ' => $request->lain1,
-                'lain2 ' => $request->lain2,
-                'lain3 ' => $request->lain3,
-                'lain4 ' => $request->lain4,
-                'lain5 ' => $request->lain5,
-                'lain6 ' => $request->lain6,
-                'lain7 ' => $request->lain7,
-                'lain8 ' => $request->lain8,
-                'lain9 ' => $request->lain9,
+                'lain1' => $request->lain1,
+                'lain2' => $request->lain2,
+                'lain3' => $request->lain3,
+                'lain4' => $request->lain4,
+                'lain5' => $request->lain5,
+                'lain6' => $request->lain6,
+                'lain7' => $request->lain7,
+                'lain8' => $request->lain8,
+                'lain9' => $request->lain9,
                 'lain10' => $request->lain10,
                 'lain11' => $request->lain11,
                 'lain12' => $request->lain12,
@@ -5456,21 +5427,15 @@ class DokterController extends Controller
                 'ats5lain' => $request->ats5lain,
                 'tg_entri_triase' => $request->tgl_input_triase,
                 'tgl_selesai_triase' => $request->tgl_selesai_triase,
-
                 'kode_paramedis' => $kp,
                 'jenis_triase' => $request->jenistriase,
                 'penandaan_gambar' => $request->gambar1,
                 'nama_dokter' => $name,
                 'status' => 1,
                 'tgl_masuk_triase' => $request->tgl_msk_skrining,
-                'create_at' => $now
-
-            ]);
-            }
-
-            // $update = DB::select('UPDATE ts_triase
-            //   SET status = 3
-            //   WHERE status = 1 AND no_rm = ? AND kode_kunjungan = ? ', [$norm, $kj]);
+                'create_at' => $now,
+            ]
+        );
         } catch (\Throwable $e) {
             dd([
                 'message' => $e->getMessage(),
@@ -24985,17 +24950,82 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
         die;
     }
 
-
     public function cetakassesmenperawat($kj, $norm)
+    {
+        $pasien = DB::select('SELECT 
+            a.nama_px,
+            a.no_rm,
+            fc_alamat(a.no_rm) AS alamat,
+            a.jenis_kelamin AS jk,
+            fc_umur(a.no_rm) AS umur,
+            a.nik_bpjs,
+            a.tgl_lahir
+            FROM mt_pasien a
+            WHERE no_rm = ?', [$norm]);
+
+        $tgllahir = !empty($pasien[0]->tgl_lahir) ? Carbon::parse($pasien[0]->tgl_lahir)->format('d-m-Y') : '-';
+
+        $kunjungan = DB::select('SELECT
+            fc_NAMA_PARAMEDIS1(a.kode_paramedis) AS dokter,
+            fc_NAMA_PENJAMIN(a.no_rm) AS penjamin,
+            b.diag_00 AS diagnosa,
+            a.tgl_masuk,
+            a.tgl_keluar
+        FROM ts_kunjungan a
+        LEFT JOIN di_pasien_diagnosa_frunit b
+            ON b.kode_kunjungan = a.kode_kunjungan
+        WHERE a.no_rm = ?
+        AND a.kode_kunjungan = ?', [$norm, $kj]);
+
+        $tglmasuk = !empty($kunjungan[0]->tgl_masuk) ? Carbon::parse($kunjungan[0]->tgl_masuk)->format('d-m-Y') : '-';
+        $jammasuk = !empty($kunjungan[0]->tgl_masuk) ? Carbon::parse($kunjungan[0]->tgl_masuk)->format('H:i:s') : '-';
+
+        $assesper = DB::select('SELECT * FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
+        $tglassp = !empty($assesper[0]->tgl_input) ? Carbon::parse($assesper[0]->tgl_input)->format('d-M-Y') : '-';
+        $jamassp = !empty($assesper[0]->tgl_input) ? Carbon::parse($assesper[0]->tgl_input)->format('H:i:s') : '-';
+
+        // Generate QR Code dalam format Base64 agar mudah dibaca DomPDF tanpa simpan file sementara
+        $linkTte = $assesper[0]->link_tte ?? null;
+        // dd('ok');
+        $qrCodeBase64 = null;
+        if (!empty($linkTte)) {
+            // $qrCodeBase64 = base64_encode(QrCode::format('png')->size(150)->generate($linkTte));
+            $qrCodeBase64 = base64_encode(QrCode::format('svg')->size(90)->margin(1)->generate($linkTte));
+
+        }
+
+        $ttv = DB::select('SELECT tekanan_darah, tinggi_badan, sumber_data, SPO2, frekuensi_nafas, keadaan_umum, kesadaran, frekuensi_nadi, suhu, berat_badan, umur FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
+
+        $tindakanp = DB::select('SELECT a.*, DATE_FORMAT(a.tgl_input, "%Y-%m-%d") AS tgl_plan 
+            FROM erm_tindakan_keperawatan a 
+            WHERE a.no_rm = ? AND a.kode_kunjungan = ? AND a.status = 1 
+            ORDER BY DATE(a.tgl_input) ASC, a.waktu_tindakan ASC', [$norm, $kj]);
+
+        // Data yang akan dikirim ke View
+        $data = [
+            'pasien'       => $pasien[0] ?? null,
+            'tgllahir'     => $tgllahir,
+            'tglmasuk'     => $tglmasuk,
+            'jammasuk'     => $jammasuk,
+            'assesper'     => $assesper[0] ?? null,
+            'tglassp'      => $tglassp,
+            'jamassp'      => $jamassp,
+            'ttv'          => $ttv[0] ?? null,
+            'tindakanp'    => $tindakanp,
+            'qrCodeBase64' => $qrCodeBase64,
+        ];
+        // dd($data);
+        // Load View dan atur ukuran kertas (F4 / 210mm x 330mm dalam satuan point: 595.28 x 935.43)
+      $pdf = SnappyPdf::loadView('reporting.asesmen_perawat_igd', $data)
+        ->setPaper('a4', 'portrait');
+        return $pdf->stream('Asesmen_Keperawatan_IGD_' . $norm . '.pdf');
+    }
+    public function cetakassesmenperawat1($kj, $norm)
     {
         $nowwww = Carbon::now()->format('d M Y');
         $noww = Carbon::now();
-
-
-
         // $unit = auth()->user()->unit;
         $unit = '1002';
-
         $now = Carbon::now()->format('Y-m-d H:i:s');
         $pasien = DB::select('SELECT 
         a.nama_px,
@@ -25097,22 +25127,17 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
             $pdf::Cell($checkbox_size, $checkbox_size, $check, 1, 0);
             $pdf::SetFont($ori_font_family, $ori_font_style, $ori_font_size);
         }
-
         //keperawatan
-      $pdf = new FPDF('P', 'mm', array(210, 330));
-
+        $pdf = new FPDF('P', 'mm', array(210, 330));
         $pdf::AddPage();
         //Awal Header kertas
         $pdf::Rect(8, 10, 198, 280);
-
         $pdf::Rect(8, 10, 101, 25);
-
         $pdf::Image('public/img/rsss.png', 10, 11, 15, 20);
         $pdf::SetFont('Times', 'B', 10);
         $pdf::SetXY(150, 3);
         $pdf::Cell(40, 10, 'RM.04.01.1-IGD/REV.02/19');
         $pdf::SetFont('Times', 'B', 12);
-
         $pdf::SetXY(27, 11);
         $pdf::Cell(40, 5, 'PEMERINTAH KABUPATEN CIREBON');
         $pdf::SetFont('Times', 'B', 12);
@@ -25123,7 +25148,6 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
         $pdf::Cell(40, 5, 'Jl. Prabu Kiansantang No. 4 ');
         $pdf::SetXY(25.5, 22);
         $pdf::Cell(40, 5, 'Telp. 0231 - 661126 Fax. 0231 - 664091 Cirebon ');
-
         $pdf::Rect(109, 10, 97, 30);
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(110, 11);
@@ -25141,7 +25165,6 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(133, 16);
         $pdf::Cell(50, 10, $tgllahir );
-
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(110, 20);
         $pdf::Cell(40, 10, 'Norm');
@@ -25150,8 +25173,6 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(133, 20);
         $pdf::MultiCell(70, 10, $pasien[0]->no_rm);
-
-
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(110, 25);
         $pdf::Cell(40, 10, 'NIK');
@@ -25160,28 +25181,10 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(133, 25);
         $pdf::MultiCell(70, 10, $pasien[0]->nik_bpjs);
-
-        // $pdf::SetFont('Times', '', 10);
-        // $pdf::SetXY(110, 30);
-        // $pdf::Cell(40, 10, 'Jenis Kelamin');
-        // $pdf::SetXY(131, 30);
-        // $pdf::Cell(40, 10, ':');
-        // $pdf::SetFont('Times', '', 10);
-        // $pdf::SetXY(133, 30);
-        // $pdf::MultiCell(70, 10, $pasien[0]->nik_bpjs);
-        //Skrining Pasien
-
         $pdf::Rect(8, 35, 101, 5);
         $pdf::SetFont('Times', 'B', 12);
         $pdf::SetXY(25, 35);
         $pdf::Cell(240, 5, 'ASESMEN KEPERAWATAN IGD');
-        //kotak sumber data
-        // $pdf::Rect(8, 40, 198, 21);
-        // $pdf::Rect(48, 39, 158, 10);
-
-
-
-        //isi sumber data
         $pdf::SetFont('Times', '', 11);
         $pdf::SetXY(10, 38);
         $pdf::MultiCell(40, 10, 'Tangaal Kunjungan');
@@ -25194,7 +25197,6 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
         $pdf::Cell(43, 10, $tglmasuk);
         $pdf::SetXY(74, 38);
         $pdf::Cell(43, 10, $jammasuk . ' WIB');
-
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(120, 38);
         $pdf::Cell(40, 10, 'Tanggal Assesmen');
@@ -25207,19 +25209,14 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
         $pdf::MultiCell(70, 10, $tglassp);
         $pdf::SetXY(177, 38);
         $pdf::MultiCell(70, 10, $jamassp . ' WIB');
-
-
-
         if ($assesper[0]->sumber_data == 'Pasien Sendiri') {
             $pdf::SetXY(45, 46);
-
             checkbox($pdf, True);
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(10, 42);
             $pdf::MultiCell(40, 10, 'Sumber Data');
             $pdf::SetXY(41, 42);
             $pdf::Cell(40, 10, ':');
-
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(47, 42);
             $pdf::Cell(43, 10, $assesper[0]->sumber_data);
@@ -25231,72 +25228,54 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
             $pdf::MultiCell(40, 10, 'Sumber Data');
             $pdf::SetXY(41, 42);
             $pdf::Cell(40, 10, ':');
-
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(47, 42);
             $pdf::Cell(43, 10, 'Pasien Sendiri');
         }
         if ($assesper[0]->sumber_data == 'Keluarga') {
             $pdf::SetXY(74, 46);
-
             checkbox($pdf, True);
-
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(76, 42);
             $pdf::Cell(43, 10, 'Keluarga / Alloanamnese');
         } else {
             $pdf::SetXY(74, 46);
             checkbox($pdf, False);
-
-
             $pdf::SetFont('Times', '', 10);
             $pdf::SetXY(76, 42);
             $pdf::Cell(43, 10, 'Keluarga / Alloanamnese');
         }
-
-
-
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(10, 46);
         $pdf::MultiCell(40, 10, 'Asal Masuk');
         $pdf::SetXY(41, 46);
         $pdf::Cell(40, 10, ':');
-
         if ($assesper[0]->asal_masuk == 'Non Rujukan') {
             $pdf::SetXY(45, 50);
-
             checkbox($pdf, True);
             $pdf::SetFont('Times', '', 10);
-
             $pdf::SetXY(47, 46);
             $pdf::Cell(43, 10, $assesper[0]->asal_masuk);
         } else {
             $pdf::SetXY(45, 50);
-
             checkbox($pdf, False);
             $pdf::SetFont('Times', '', 10);
-
             $pdf::SetXY(47, 46);
             $pdf::Cell(43, 10, 'Non Rujukan');
         }
         if ($assesper[0]->asal_masuk == 'Rujukan') {
             $pdf::SetXY(74, 50);
-
             checkbox($pdf, True);
             $pdf::SetFont('Times', '', 10);
-
             $pdf::SetXY(76, 46);
             $pdf::Cell(43, 10, $assesper[0]->asal_masuk);
         } else {
             $pdf::SetXY(74, 50);
-
             checkbox($pdf, False);
             $pdf::SetFont('Times', '', 10);
-
             $pdf::SetXY(76, 46);
             $pdf::Cell(43, 10, 'Rujukan');
         }
-
         $pdf::SetFont('Times', '', 11);
         $pdf::SetXY(10, 50);
         $pdf::MultiCell(40, 10, 'Cara Masuk');
@@ -25304,74 +25283,47 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
         $pdf::Cell(40, 10, ':');
         if ($assesper[0]->cara_masuk == 'Jalan Kaki') {
             $pdf::SetXY(45, 54);
-
             checkbox($pdf, True);
             $pdf::SetFont('Times', '', 10);
-
             $pdf::SetXY(47, 50);
             $pdf::Cell(43, 10, $assesper[0]->cara_masuk);
         } else {
             $pdf::SetXY(45, 54);
-
             checkbox($pdf, False);
             $pdf::SetFont('Times', '', 10);
-
             $pdf::SetXY(47, 50);
             $pdf::Cell(43, 10, 'Jalan Kaki');
         }
         if ($assesper[0]->cara_masuk == 'Kursi Roda') {
             $pdf::SetXY(74, 54);
-
             checkbox($pdf, True);
             $pdf::SetFont('Times', '', 10);
-
             $pdf::SetXY(76, 50);
             $pdf::Cell(43, 10, $assesper[0]->cara_masuk);
         } else {
             $pdf::SetXY(74, 54);
-
             checkbox($pdf, False);
             $pdf::SetFont('Times', '', 10);
-
             $pdf::SetXY(76, 50);
             $pdf::Cell(43, 10, 'Kursi Roda');
         }
 
         if ($assesper[0]->cara_masuk == 'Brankar') {
             $pdf::SetXY(97, 54);
-
             checkbox($pdf, True);
             $pdf::SetFont('Times', '', 10);
-
             $pdf::SetXY(99, 50);
             $pdf::Cell(43, 10, $assesper[0]->cara_masuk);
         } else {
             $pdf::SetXY(97, 54);
-
             checkbox($pdf, False);
             $pdf::SetFont('Times', '', 10);
-
             $pdf::SetXY(99, 50);
             $pdf::Cell(43, 10, 'Brankar');
         }
-
-
-
-        // $pdf::ln();
-        // $pdf::SetFont('Times', 'B', 10);
-        // $pdf::SetX(8);
-        // $pdf::MultiCell(20, 5, 'SUBYEK (anamnesa)',1);
-        // $pdf::SetFont('Times', '', 10);
-        // $pdf::SetX(28);
-
-        // $pdf::MultiCell(178, 5,  $assesper[0]->keluhan_utama,1);
         $pdf::ln();
-
         $y = $pdf::GetY();
         $pdf::Rect(8, $y, 20, 10);
-        // $pdf::Rect(28, $y, 178, 10);
-
-
         $pdf::SetFont('Times', 'B', 9);
         $pdf::SetXY(8, $y);
         $pdf::Cell(20, 5, 'SUBJEKTIF ', 0, 0, 'L');
@@ -25479,12 +25431,6 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
 
         $pdf::SetXY(119, $y);
         $pdf::Cell(70, 5, $ttv[0]->suhu . $cel);
-
-
-
-
-
-
         $pdf::SetFont('Times', '', 10);
         $pdf::SetXY(155, $y);
         $pdf::Cell(40, 5, 'SpO2');
@@ -26159,7 +26105,6 @@ Aktivitas dikurangi / bertambah ' . $lanjutan[0]->berkurangnyeri, 1);
             $pdf::SetXY(131, $y - 5);
             $pdf::Cell(43, 10, 'Tidak Ada');
         }
-
 
         $pdf::ln();
         $y = $pdf::GetY();

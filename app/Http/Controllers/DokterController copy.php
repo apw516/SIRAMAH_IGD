@@ -728,22 +728,15 @@ class DokterController extends Controller
         $kp = $request->kp;
         $ku = $request->ku;
         $counter = $request->counter;
-
         $kelas = $request->kelas;
         $tglmasuk = $request->tglmasuk;
         $unit =  $request->unit;
-
-
         $ttv = DB::select('SELECT tekanan_darah, keadaan_umum, kesadaran, frekuensi_nafas, frekuensi_nadi, suhu, berat_badan, umur, GCS, spo2 FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
         $ttvb = DB::select('SELECT tekanan_darah, keadaan_umum, kesadaran, frekuensi_nafas, frekuensi_nadi, suhu, berat_badan, umur, GCS, SPO2 FROM erm_cppt_kebidanan WHERE no_rm = ? AND kode_kunjungan = ?', [$norm, $kj]);
         $ttvc = DB::select('SELECT tekanan_darah, frekuensi_nafas, frekuensi_nadi, suhu, berat_badan, umur, keadaan_umum, kesadaran, gcs, spo2 FROM erm_cppt_kebidanan_bayi WHERE no_rm = ? AND kode_kunjungan = ?', [$norm, $kj]);
 
-        $cek = DB::select('SELECT
-      fc_nama_unit1(kode_unit) AS nama_unit
-      ,a.*
-
-      FROM assesmen_dokters a
-      WHERE  id_pasien = ?', [$norm]);
+        $cek = DB::select('SELECT fc_nama_unit1(kode_unit) AS nama_unit,a.* FROM assesmen_dokters a
+        WHERE  id_pasien = ?', [$norm]);
         $cek1 = DB::select('SELECT a.no_rm, b.kode_layanan_header FROM ts_kunjungan a INNER JOIN ts_layanan_header b
         ON b.kode_kunjungan = a.kode_kunjungan
         WHERE b.kode_unit = ? AND  a.no_rm = ? ', ['3002', $norm]);
@@ -763,22 +756,10 @@ class DokterController extends Controller
         , diagnostik_pasca_bedah
         , tgl_baca
          FROM ts_hasil_expertisi_pa WHERE no_rm = ?', [$norm]);
-
-        //    if (count($cek1) == 0) {
-        //        echo "<h4 class='text-danger'> Tidak Ada Hasil Laboratorium ...</h5>";
-        //    } else {
-        //     //    return view('dokter.hasillab', compact(
-        //     //        ['cek']
-        //     //    ));
-        //    }
-
-        return view(
-            'dokter.ermdokterview',
-            [
-                'title' => 'ERM DOKTER',
+        return view('ermdokter_V2.indexdokter',compact([
+ 'title' => 'ERM DOKTER',
                 'cek' => $cek,
                 'cekpa' => $cekpa,
-
                 'cek1' => $cek1,
                 'cekr' => $cekr,
                 'norm' => $norm,
@@ -789,15 +770,36 @@ class DokterController extends Controller
                 'ttv' => $ttv,
                 'ttvb' => $ttvb,
                 'ttvc' => $ttvc,
-
                 'kelas' => $kelas,
                 'kp' => $kp,
                 'ku' => $ku,
                 'counter' => $counter,
                 'unit' => $unit
+        ]));
+        // return view(
+        //     'dokter.ermdokterview',
+        //     [
+        //         'title' => 'ERM DOKTER',
+        //         'cek' => $cek,
+        //         'cekpa' => $cekpa,
+        //         'cek1' => $cek1,
+        //         'cekr' => $cekr,
+        //         'norm' => $norm,
+        //         'namapx' => $namapx,
+        //         'jk' => $jk,
+        //         'kj' => $kj,
+        //         'tglmasuk' => $tglmasuk,
+        //         'ttv' => $ttv,
+        //         'ttvb' => $ttvb,
+        //         'ttvc' => $ttvc,
+        //         'kelas' => $kelas,
+        //         'kp' => $kp,
+        //         'ku' => $ku,
+        //         'counter' => $counter,
+        //         'unit' => $unit
 
-            ]
-        );
+        //     ]
+        // );
     }
     public function icare(Request $request)
     {

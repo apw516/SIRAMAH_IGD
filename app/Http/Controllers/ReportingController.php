@@ -655,14 +655,14 @@ class ReportingController extends Controller
 
         $pdf::cell(5, 5, "1.", 0, "", "C");
         $pdf::cell(65, 5, "Jumlah Pasien Baru", 0, "", "L");
-        $pdf::cell(15, 5, "=  ". $hasil[0]->PXBARU, 0, "", "L");
+        $pdf::cell(15, 5, "=  " . $hasil[0]->PXBARU, 0, "", "L");
         $pdf::cell(5, 5, "7.", 0, "", "C");
         $pdf::cell(65, 5, "Jumlah Pasien Terbanyak", 0, "", "L");
         $pdf::cell(15, 5, "=  ", 0, "", "L");
         $pdf::Ln();
         $pdf::cell(5, 5, "2.", 0, "", "C");
         $pdf::cell(65, 5, "Jumlah Pasien LAMA", 0, "", "L");
-        $pdf::cell(15, 5, "=  ". $hasil[0]->PXLAMA, 0, "", "L");
+        $pdf::cell(15, 5, "=  " . $hasil[0]->PXLAMA, 0, "", "L");
         $pdf::cell(5, 5, "8.", 0, "", "C");
         $pdf::cell(65, 5, "Jam Mulai Pelayanan", 0, "", "L");
         $pdf::cell(15, 5, "=  ", 0, "", "L");
@@ -676,14 +676,14 @@ class ReportingController extends Controller
         $pdf::Ln();
         $pdf::cell(5, 5, "4.", 0, "", "C");
         $pdf::cell(65, 5, "Jumlah Pasien Laki - laki", 0, "", "L");
-        $pdf::cell(15, 5, "=  ". $hasil[0]->PXLK, 0, "", "L");
+        $pdf::cell(15, 5, "=  " . $hasil[0]->PXLK, 0, "", "L");
         $pdf::cell(5, 5, "", 0, "", "C");
         $pdf::cell(65, 5, "- Dokter UMUM", 0, "", "L");
         $pdf::cell(15, 5, "=  ", 0, "", "L");
         $pdf::Ln();
         $pdf::cell(5, 5, "5.", 0, "", "C");
         $pdf::cell(65, 5, "Jumlah Pasien Perempuan", 0, "", "L");
-        $pdf::cell(15, 5, "=  ". $hasil[0]->PXPR, 0, "", "L");
+        $pdf::cell(15, 5, "=  " . $hasil[0]->PXPR, 0, "", "L");
         $pdf::cell(5, 5, " ", 0, "", "C");
         $pdf::cell(65, 5, "- Dokter Spesialis", 0, "", "L");
         $pdf::cell(15, 5, "=  ", 0, "", "L");
@@ -776,5 +776,63 @@ class ReportingController extends Controller
                 );
             echo json_encode($arr_result);
         }
+    }
+    public function get_now()
+    {
+        $dt = Carbon::now()->timezone('Asia/Jakarta');
+        $date = $dt->toDateString();
+        $time = $dt->toTimeString();
+        $now = $date . ' ' . $time;
+        return $now;
+    }
+    public function get_date()
+    {
+        $dt = Carbon::now()->timezone('Asia/Jakarta');
+        $date = $dt->toDateString();
+        $now = $date;
+        return $now;
+    }
+    public function ambilhasilradiologi(Request $request)
+    {
+        $rm = $request->norm;
+        $DATA = db::connection('mysql3')->select('select * from order_table where PID = ?', [$rm]);
+        // dd($DATA);
+        $hasil_rad = DB::select('SELECT * FROM ts_hasil_expertisi WHERE no_rm = ? ORDER BY id DESC', [$rm]);
+        $date = $this->get_date();
+        return view('reporting.view_hasil_penunjang_rad', compact([
+            'hasil_rad',
+            'rm',
+            'date',
+            'DATA'
+        ]));
+    }
+    public function ambilhasillaborat(Request $request)
+    {
+        $rm = $request->norm;
+        $ts_kunjungan = db::select('select counter from ts_kunjungan where no_rm = ? and status_kunjungan != 8 ORDER BY kode_kunjungan DESC limit 8', [$rm]);
+        $hasil_lab = db::select("CALL LIHAT_HASIL_LAB_SPESIAL(?)", [$rm]);
+        return view('reporting.view_hasil_lab', [
+            'hasil_lab' => $hasil_lab,
+            'rm' => $rm
+        ]);
+    }
+    public function lihathasilpenunjang_lab(Request $request)
+    {
+        $rm = $request->norm;
+        $ts_kunjungan = db::select('select counter from ts_kunjungan where no_rm = ? and status_kunjungan != 8 ORDER BY kode_kunjungan DESC limit 8', [$rm]);
+        $hasil_lab = db::select("CALL LIHAT_HASIL_LAB_XXX(?)", [$rm]);
+        return view('reporting.view_hasil_penunjang_lab', compact([
+            'hasil_lab',
+            'rm'
+        ]));
+    }
+    public function lihathasilpenunjang_lab_PA(Request $request)
+    {
+        $rm = $request->norm;
+        $hasil_pa = DB::select('SELECT * FROM ts_hasil_expertisi_pa  WHERE no_rm = ? and validasi = ? ', [$rm, 2]);
+        return view('reporting.view_hasil_penunjang_pa', compact([
+            'hasil_pa',
+            'rm'
+        ]));
     }
 }

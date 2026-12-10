@@ -33,11 +33,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [LoginController::class, 'index'])->name('login.page');
 Route::post('login', [LoginController::class, 'authenticate'])->middleware('guest')->name('login');
 Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
-Route::get('/check-session', function () {
-    return response()->json([
-        'status' => true
-    ]);
-})->middleware('auth')->name('check.session');
+// Route::get('/check-session', function () {
+//     return response()->json([
+//         'status' => true
+//     ]);
+// })->middleware('auth')->name('check.session');
+
 Route::get('/home', [LoginController::class, 'logout'])->name('home');
 
 
@@ -488,7 +489,11 @@ Route::group(['middleware' => ['hak_akses:16', 'auth']], function () {
     Route::get('/keuangan', [KeuanganController::class, 'index'])->name('keuangan');
     Route::get('/bukukas', [KeuanganController::class, 'bukukas'])->name('bukukas');
     Route::get('/rab', [KeuanganController::class, 'rab'])->name('rab');
-});
+    });
+Route::post('/ambilhasilradiologi', [ReportingController::class, 'ambilhasilradiologi'])->name('ambilhasilradiologi');
+Route::post('/ambilhasillaborat', [ReportingController::class, 'ambilhasillaborat'])->name('ambilhasillaborat');
+Route::post('/lihathasilpenunjang_lab', [ReportingController::class, 'lihathasilpenunjang_lab'])->name('lihathasilpenunjang_lab');
+Route::post('/lihathasilpenunjang_lab_PA', [ReportingController::class, 'lihathasilpenunjang_lab_PA'])->name('lihathasilpenunjang_lab_PA');
 
 
 //petugas GIZI

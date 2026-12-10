@@ -369,7 +369,6 @@
             data: {
                 _token: " {{ csrf_token() }}",
                 unit,
-
                 tglkunjungan
 
             },

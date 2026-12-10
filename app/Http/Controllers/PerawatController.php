@@ -87,12 +87,8 @@ class PerawatController extends Controller
         $menu = 'assesperawat';
         $user = auth()->user()->nama;
         $unit = auth()->user()->unit;
-
-
-
         $now = Carbon::now()->format('Y-m-d');
         $tgl_masuk_1 = date('Ymd', strtotime('+1 days', strtotime($now)));
-
         if ($unit == '1023') {
             $pasienigd = DB::select('SELECT 
                         e.diagnosis AS DIAGX,
@@ -195,62 +191,6 @@ class PerawatController extends Controller
                     AND a.tgl_masuk < ?
                     AND a.kode_unit = ?
                     AND a.status_kunjungan NOT IN (8, 11)', [$now, $tgl_masuk_1, $unit]);
-            // dd($pasienigd);
-            //     $pasienigd = DB::select('SELECT 
-            //         e.diagnosa_kerja AS DIAGX,
-            //         a.no_rm,
-            //         "" AS nama_perawat,
-            //         IFNULL(d.nama_bidan, IFNULL(d.nama_bidan,"")) AS nama_perawat,
-            //         d.status,
-            //         e.status as status_dokter,
-
-            //         IFNULL(e.nama_paramedis2, IFNULL(e.nama_paramedis,"")) AS nama_paramedis,
-            //         fc_nama_px(a.no_rm) AS nama_px,
-            //         a.tgl_masuk,
-            //         fc_NAMA_PARAMEDIS1(a.kode_paramedis) AS nama_dpjp,
-            //         a.kode_penjamin,
-            //         a.kode_kunjungan,
-            //         a.kelas,
-            //         a.kelas AS KELAS_UNIT,
-            //         a.counter,
-            //         b.jenis_kelamin
-
-            //     FROM ts_kunjungan a
-            //     INNER JOIN mt_pasien b ON b.no_rm = a.no_rm
-
-            //     -- FIX PERAWAT (optional tapi disarankan)
-            //     LEFT JOIN (
-            //         SELECT d1.*
-            //         FROM erm_cppt_kebidanan d1
-            //         INNER JOIN (
-            //             SELECT kode_kunjungan, MAX(id) AS max_id
-            //             FROM erm_cppt_kebidanan
-            //             WHERE STATUS NOT IN (2,3)
-            //             GROUP BY kode_kunjungan
-            //         ) d2 
-            //         ON d1.kode_kunjungan = d2.kode_kunjungan 
-            //         AND d1.id = d2.max_id
-            //     ) d ON d.kode_kunjungan = a.kode_kunjungan
-
-            //     -- FIX DOKTER (INI KUNCI)
-            //     LEFT JOIN (
-            //         SELECT e1.*
-            //         FROM erm_cppt_dokter e1
-            //         INNER JOIN (
-            //             SELECT kode_kunjungan, MAX(id) AS max_id
-            //             FROM erm_cppt_dokter
-            //             WHERE STATUS NOT IN (2,3)
-
-            //             GROUP BY kode_kunjungan
-            //         ) e2 
-            //         ON e1.kode_kunjungan = e2.kode_kunjungan 
-            //         AND e1.id = e2.max_id
-            //     ) e ON e.kode_kunjungan = a.kode_kunjungan
-
-            //     WHERE a.tgl_masuk >= ?
-            //     AND a.tgl_masuk < ?
-            //     AND a.status_kunjungan NOT IN (8,11)
-            //     AND a.kode_unit = ?', [$now, $tgl_masuk_1, $unit]);
         } else {
             $pasienigd = DB::select('SELECT 
                 e.diagnosa_kerja AS DIAGX,
@@ -314,93 +254,6 @@ class PerawatController extends Controller
             AND a.status_kunjungan NOT IN (8,11)
             AND a.kode_unit = ?', [$now, $tgl_masuk_1, $unit]);
         }
-        // dd($pasienigd);
-        // $pasienigd = DB::select("CALL WSP_PANGGIL_PASIEN_RAWAT_JALAN_NONIGD_PLUS_SEP('','','','$unit','$now')");
-        // $pasienigd = DB::select("CALL WSP_PANGGIL_PASIEN_RAWAT_JALAN_NONIGD_PLUS_SEP('','','','$unit','$now')");
-
-        // $pasienigd = DB::select('SELECT DISTINCT
-        // e.diagnosa_kerja AS DIAGX
-        // ,a.no_rm
-        // ,IFNULL(d.nama_perawat,"") AS nama_perawat
-        // ,IFNULL(d.nama_perawat1,"") AS nama_perawat1
-        // ,IFNULL(e.nama_paramedis,"") AS nama_paramedis
-        // ,fc_nama_px(a.no_rm) AS nama_px
-        // ,a.tgl_masuk
-        // ,fc_NAMA_PARAMEDIS1(a.kode_paramedis) nama_dpjp
-        // ,a.kode_penjamin
-        // ,a.kode_kunjungan
-        // ,a.kelas
-        // ,a.kelas AS KELAS_UNIT
-        // ,a.counter
-        // ,b.jenis_kelamin
-
-        // FROM ts_kunjungan a
-        // INNER JOIN mt_pasien b ON b.no_rm = a.no_rm
-        // LEFT OUTER JOIN di_pasien_diagnosa_frunit c ON c.kode_kunjungan = a.kode_kunjungan 
-        // LEFT OUTER JOIN erm_cppt_perawat d ON d.kode_kunjungan = a.kode_kunjungan
-        // LEFT OUTER JOIN	erm_cppt_dokter e ON e.kode_kunjungan = a.kode_kunjungan
-        // where Date(a.tgl_masuk) = ?
-        // AND a.status_kunjungan NOT IN (8,11)
-        // and d.status NOT IN (2,3)
-        // and a.kode_unit = ?
-
-
-        // UNION
-        // SELECT DISTINCT
-        // e.diagnosa_kerja AS DIAGX
-        // ,a.no_rm
-        // ,IFNULL(d.nama_perawat,"") AS nama_perawat
-        // ,IFNULL(d.nama_perawat1,"") AS nama_perawat1
-
-        // ,IFNULL(e.nama_paramedis,"") AS nama_paramedis
-        // ,fc_nama_px(a.no_rm) AS nama_px
-        // ,a.tgl_masuk
-        // ,fc_NAMA_PARAMEDIS1(a.kode_paramedis) nama_dpjp
-        // ,a.kode_penjamin
-        // ,a.kode_kunjungan
-        // ,a.kelas
-        // ,a.kelas AS KELAS_UNIT
-        // ,a.counter
-        // ,b.jenis_kelamin
-
-        // FROM ts_kunjungan a
-        // INNER JOIN mt_pasien b ON b.no_rm = a.no_rm
-        // LEFT OUTER JOIN di_pasien_diagnosa_frunit c ON c.kode_kunjungan = a.kode_kunjungan 
-        // LEFT OUTER JOIN erm_cppt_perawat d ON d.kode_kunjungan = a.kode_kunjungan
-        // LEFT OUTER JOIN	erm_cppt_dokter e ON e.kode_kunjungan = a.kode_kunjungan
-        // where Date(a.tgl_masuk) = ?
-        // and a.status_kunjungan NOT IN (8,11)
-        // and a.kode_unit = ?', [$now, $unit, $now, $unit]);
-
-        // if ($pasienigd == null) {
-
-        //     $pasienigd = DB::select('SELECT DISTINCT
-        // e.diagnosa_kerja AS DIAGX
-        // ,a.no_rm
-        // ,IFNULL(d.nama_perawat,"") AS nama_perawat
-        // ,IFNULL(d.nama_perawat1,"") AS nama_perawat1
-
-        // ,IFNULL(e.nama_paramedis,"") AS nama_paramedis
-        // ,fc_nama_px(a.no_rm) AS nama_px
-        // ,a.tgl_masuk
-        // ,fc_NAMA_PARAMEDIS1(a.kode_paramedis) nama_dpjp
-        // ,a.kode_penjamin
-        // ,a.kode_kunjungan
-        // ,a.kelas
-        // ,a.kelas AS KELAS_UNIT
-        // ,a.counter
-        // ,b.jenis_kelamin
-
-        // FROM ts_kunjungan a
-        // INNER JOIN mt_pasien b ON b.no_rm = a.no_rm
-        // LEFT OUTER JOIN di_pasien_diagnosa_frunit c ON c.kode_kunjungan = a.kode_kunjungan 
-        // LEFT OUTER JOIN erm_cppt_perawat d ON d.kode_kunjungan = a.kode_kunjungan
-        // LEFT OUTER JOIN	erm_cppt_dokter e ON e.kode_kunjungan = a.kode_kunjungan
-        // where Date(a.tgl_masuk) = ?
-        // and a.status_kunjungan NOT IN (8,11)
-        // and a.kode_unit = ?', [$now, $unit]);
-        // }
-        // dd($pasienigd);
         return view(
             'perawat.assesperawat',
             [
@@ -1270,14 +1123,12 @@ class PerawatController extends Controller
 
         // dd($assesper);
         $tindakan = DB::select('SELECT a.*,
-    DATE_FORMAT(a.tgl_input, "%Y-%m-%d") AS tgl_plan  FROM erm_tindakan_keperawatan a WHERE a.no_rm = ? AND a.kode_kunjungan = ? AND a.status = 1 ORDER BY waktu_tindakan ASC;', [$norm, $kj]);
+        DATE_FORMAT(a.tgl_input, "%Y-%m-%d") AS tgl_plan  FROM erm_tindakan_keperawatan a WHERE a.no_rm = ? AND a.kode_kunjungan = ? AND a.status = 1 ORDER BY waktu_tindakan ASC;', [$norm, $kj]);
         $trp = DB::select('SELECT anamnesa_triase, diagnosa_triase, rekomendasi FROM erm_cppt_kebidanan_lanjutan WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
         $trb = DB::select('SELECT anamnesa_triase, diagnosa_triase FROM erm_cppt_kebidanan_bayi WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
 
         return view(
             'perawat.formermperawat',
-            // 'perawat.perbaikan',
-
             [
                 'title' => 'SiRAMAH PERAWAT',
                 'unit' => $unit,
@@ -1293,10 +1144,6 @@ class PerawatController extends Controller
                 'norm' => $norm,
 
                 'kj' => $kj
-
-
-
-
             ]
         );
     }
@@ -4125,7 +3972,6 @@ class PerawatController extends Controller
     public function updateassemenperawat(Request $request)
     {
         $a = $request->all();
-
         $tekanandarah = $request->tekanandarah;
         $frekuensinadi = $request->frekuensinadi;
         $frekuensinafas = $request->frekuensinafas;
@@ -4136,38 +3982,27 @@ class PerawatController extends Controller
         $obyektif = $request->objek;
         $assesment = $request->assesmen;
         $planning = $request->rencanaasuhan;
-
         $kj = $request->kj;
         $norm = $request->norm;
         $kesadaran = $request->kesadaran;
         $keadaanumum = $request->keadaanumum;
-
         $now = Carbon::now()->format('Y-m-d');
-
         $user = auth()->user()->id_simrs;
         $name = auth()->user()->nama;
-
         $kp = auth()->user()->kode_paramedis;
         try {
-            $cekcpp = DB::select('SELECT status, link_tte, no_berkas FROM erm_cppt_perawat WHERE no_rm = ? AND kode_kunjungan = ? AND status = 1', [$norm, $kj]);
-            // dd($cekcpp);
-
-
-
-
-            //ada
-            if ($cekcpp[0]->status == 1) {
-                $cekcpp = DB::select('UPDATE erm_cppt_perawat SET status = "3"  WHERE no_rm = ? AND kode_kunjungan = ?', [$norm, $kj]);
-                $assesmen = erm_cppt_perawat::create([
-                    'sumber_data' =>  $request->sumberdata,
-                    'sumber_data_1' =>  $request->sumberdata1,
-
-                    'asal_masuk' =>  $request->asalmasuk,
-                    'cara_masuk' =>  $request->caramasuk,
-                    'keluhan_utama' =>  $request->subyek,
+            $assesmen = erm_cppt_perawat::updateOrCreate(
+                [
+                    'kode_kunjungan' => $request->kj,
+                ],
+                [
+                    'sumber_data' => $request->sumberdata,
+                    'sumber_data_1' => $request->sumberdata1,
+                    'asal_masuk' => $request->asalmasuk,
+                    'cara_masuk' => $request->caramasuk,
+                    'keluhan_utama' => $request->subyek,
                     'tgl_input' => $request->tgl_input,
                     'tgl_plg' => $request->tgl_plg,
-
                     'tgl_kunjungan' => $request->tglmasuk,
                     'tekanan_darah' => $request->tekanandarah,
                     'frekuensi_nadi' => $request->frekuensinadi,
@@ -4175,7 +4010,6 @@ class PerawatController extends Controller
                     'suhu' => $request->suhutubuh,
                     'berat_badan' => $request->beratbadan,
                     'tinggi_badan' => $request->tinggibadan,
-
                     'umur' => $request->usia,
                     'keadaan_umum' => $request->keadaanumum,
                     'kesadaran' => $request->kesadaran,
@@ -4183,64 +4017,55 @@ class PerawatController extends Controller
                     'SPO2' => $request->spo2,
                     'kode_unit' => '1002',
                     'no_rm' => $request->norm,
-                    'kode_kunjungan' => $request->kj,
                     'kode_paramedis' => $kp,
                     'subyektif' => $request->subyek,
-                    'pupil' =>  $request->pupil,
-                    'pupil_1' =>  $request->pupil1,
-                    'pupil_2' =>  $request->pupil2,
-                    'pupil_3' =>  $request->pupil3,
-                    'pupil_4' =>  $request->pupil4,
-                    'pupil_5' =>  $request->pupil5,
-                    'tekanan_intrakranial' =>  $request->intra,
-                    'tekanan_intrakranial_1' =>  $request->intra1,
-                    'tekanan_intrakranial_2' =>  $request->intra2,
-                    'tekanan_intrakranial_3' =>  $request->intra3,
-                    'tekanan_intrakranial_4' =>  $request->intra4,
-                    'tekanan_intrakranial_5' =>  $request->intra5,
-                    'tekanan_intrakranial_6' =>  $request->intra6,
-
-                    'neuro_sensorik' =>  $request->neuro,
-                    'neuro_sensorik_1' =>  $request->neuro1,
-                    'neuro_sensorik_2' =>  $request->neuro2,
-                    'neuro_sensorik_3' =>  $request->neuro3,
-
-                    'muskolo_skletal' =>  $request->muskolo,
-                    'muskolo_skletal_1' =>  $request->muskolo1,
-                    'muskolo_skletal_2' =>  $request->muskolo2,
-                    'muskolo_skletal_3' =>  $request->muskolo3,
-                    'muskolo_skletal_4' =>  $request->muskolo4,
-
-                    'integumen' =>  $request->intergumen,
-                    'integumen_1' =>  $request->intergumen1,
-                    'integumen_2' =>  $request->intergumen2,
-                    'integumen_3' =>  $request->intergumen3,
-                    'integumen_4' =>  $request->intergumen4,
-                    'integumen_5' =>  $request->intergumen5,
-
-                    'turgor_kulit' =>  $request->turgor,
-                    'turgor_kulit_1' =>  $request->turgor1,
-                    'turgor_kulit_2' =>  $request->turgor2,
-
-                    'edema' =>  $request->edema,
-                    'edema_1' =>  $request->edema1,
-                    'edema_2' =>  $request->edema2,
-                    'edema_3' =>  $request->edema3,
-                    'edema_4' =>  $request->edema4,
-
-                    'mukosa_mulut' =>  $request->mukosa,
-                    'mukosa_mulut_1' =>  $request->mukosa1,
-                    'mukosa_mulut_2' =>  $request->mukosa2,
-
-                    'pendarahan' =>  $request->pendarahan,
-                    'jumlah_pendarahan' =>  $request->jumlahdarah,
-                    'introksikasi' =>  $request->introksikasi,
-                    'introksikasi_1' =>  $request->introksikasi1,
-                    'introksikasi_2' =>  $request->introksikasi2,
-                    'introksikasi_3' =>  $request->introksikasi3,
-                    'introksikasi_4' =>  $request->introksikasi4,
-                    'introksikasi_5' =>  $request->introksikasi5,
-
+                    'pupil' => $request->pupil,
+                    'pupil_1' => $request->pupil1,
+                    'pupil_2' => $request->pupil2,
+                    'pupil_3' => $request->pupil3,
+                    'pupil_4' => $request->pupil4,
+                    'pupil_5' => $request->pupil5,
+                    'tekanan_intrakranial' => $request->intra,
+                    'tekanan_intrakranial_1' => $request->intra1,
+                    'tekanan_intrakranial_2' => $request->intra2,
+                    'tekanan_intrakranial_3' => $request->intra3,
+                    'tekanan_intrakranial_4' => $request->intra4,
+                    'tekanan_intrakranial_5' => $request->intra5,
+                    'tekanan_intrakranial_6' => $request->intra6,
+                    'neuro_sensorik' => $request->neuro,
+                    'neuro_sensorik_1' => $request->neuro1,
+                    'neuro_sensorik_2' => $request->neuro2,
+                    'neuro_sensorik_3' => $request->neuro3,
+                    'muskolo_skletal' => $request->muskolo,
+                    'muskolo_skletal_1' => $request->muskolo1,
+                    'muskolo_skletal_2' => $request->muskolo2,
+                    'muskolo_skletal_3' => $request->muskolo3,
+                    'muskolo_skletal_4' => $request->muskolo4,
+                    'integumen' => $request->intergumen,
+                    'integumen_1' => $request->intergumen1,
+                    'integumen_2' => $request->intergumen2,
+                    'integumen_3' => $request->intergumen3,
+                    'integumen_4' => $request->intergumen4,
+                    'integumen_5' => $request->intergumen5,
+                    'turgor_kulit' => $request->turgor,
+                    'turgor_kulit_1' => $request->turgor1,
+                    'turgor_kulit_2' => $request->turgor2,
+                    'edema' => $request->edema,
+                    'edema_1' => $request->edema1,
+                    'edema_2' => $request->edema2,
+                    'edema_3' => $request->edema3,
+                    'edema_4' => $request->edema4,
+                    'mukosa_mulut' => $request->mukosa,
+                    'mukosa_mulut_1' => $request->mukosa1,
+                    'mukosa_mulut_2' => $request->mukosa2,
+                    'pendarahan' => $request->pendarahan,
+                    'jumlah_pendarahan' => $request->jumlahdarah,
+                    'introksikasi' => $request->introksikasi,
+                    'introksikasi_1' => $request->introksikasi1,
+                    'introksikasi_2' => $request->introksikasi2,
+                    'introksikasi_3' => $request->introksikasi3,
+                    'introksikasi_4' => $request->introksikasi4,
+                    'introksikasi_5' => $request->introksikasi5,
                     'bab_frekuensi' => $request->BABF,
                     'bab_konsistensi' => $request->BABK,
                     'bab_warna' => $request->BABKW,
@@ -4263,7 +4088,6 @@ class PerawatController extends Controller
                     'rasa_nyeri_7' => $request->rasanyeri7,
                     'rasa_nyeri_8' => $request->rasanyeri8,
                     'rasa_nyeri_9' => $request->rasanyeri9,
-
                     'sering_nyeri' => $request->seringnyeri,
                     'serring_nyeri' => $request->serringnyeri,
                     'berkurang_nyeri' => $request->berkurangnyeri,
@@ -4329,15 +4153,9 @@ class PerawatController extends Controller
                     'kolaborasi_14' => $request->kolaborasi14,
                     'kolaborasi_15' => $request->kolaborasi15,
                     'status' => '1',
-                    'nama_perawat1' => $name
-                ]);
-
-
-
-
-
-                // dd($assesmen);
-            }
+                    'nama_perawat1' => $name,
+                ]
+            );
         } catch (\Exception $e) {
             $back = [
                 'kode' => 200,
@@ -4346,7 +4164,6 @@ class PerawatController extends Controller
             echo json_encode($back);
             die;
         }
-
         try {
             $rekon = json_decode($_POST['tindakan'], true);
             if ($rekon == null) {
@@ -4370,9 +4187,7 @@ class PerawatController extends Controller
                         'waktu_tindakan' => $arr['waktu'],
                         'tgl_input' => $now,
                         'user' => $name,
-
                         'status' => 1
-
                     ];
                     $tindakanperawat = erm_tindakan_keperawatan::create($savedetail);
                 }
@@ -4385,7 +4200,6 @@ class PerawatController extends Controller
             echo json_encode($back);
             die;
         }
-
 
         $back = [
             'kode' => 200,
